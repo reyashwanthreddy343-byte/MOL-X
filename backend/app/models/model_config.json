@@ -1,0 +1,35 @@
+{
+  "pocket_dim": 8,
+  "mol_dim": 256,
+  "hidden": 512,
+  "output_dim": 4,
+  "dropout": 0.3,
+  "output_names": [
+    "qed_norm",
+    "logp_norm",
+    "affinity_norm",
+    "lipinski"
+  ],
+  "total_train_molecules": 1111,
+  "best_val_loss": 0.0298,
+  "validation_metrics": {
+    "QED": {
+      "r2": 0.7385,
+      "pearson_r": 0.8622
+    },
+    "LogP": {
+      "r2": 0.7817,
+      "pearson_r": 0.8903
+    },
+    "Binding Affinity (approx)": {
+      "r2": 0.7865,
+      "pearson_r": 0.9026
+    },
+    "Lipinski Pass": {
+      "r2": 0.6505,
+      "pearson_r": 0.8136
+    }
+  },
+  "device_used": "cpu",
+  "cuda_device": "CPU"
+}

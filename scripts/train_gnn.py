@@ -19,7 +19,7 @@ Saves: backend/app/models/gnn_model.pt
        backend/app/models/scaler.pkl
 """
 
-import os, sys, json, time, pickle
+import os, sys, json, time, pickle, random
 from pathlib import Path
 
 import numpy as np
@@ -62,6 +62,17 @@ MODEL_PT   = MODEL_DIR / "gnn_model.pt"
 CONFIG_JSON= MODEL_DIR / "model_config.json"
 SCALER_PKL = MODEL_DIR / "scaler.pkl"
 MODEL_DIR.mkdir(parents=True, exist_ok=True)
+
+# ── Reproducibility (GAP 11) ─────────────────────────────────────
+SEED = 42
+random.seed(SEED)
+np.random.seed(SEED)
+torch.manual_seed(SEED)
+if torch.cuda.is_available():
+    torch.cuda.manual_seed_all(SEED)
+torch.backends.cudnn.deterministic = True
+torch.backends.cudnn.benchmark     = False
+print(f"Reproducibility: seed={SEED}, cudnn.deterministic=True")
 
 # ── Device ────────────────────────────────────────────────────────
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -331,6 +342,39 @@ def train():
     print(f"\nBest val loss: {best_val_loss:.4f}")
     print(f"Model saved: {MODEL_PT}")
 
+    # ── Evaluation on held-out validation set ───────────────────
+    ckpt = torch.load(MODEL_PT, map_location=device)
+    model.load_state_dict(ckpt["model_state_dict"])
+    model.eval()
+
+    val_preds = []
+    val_targets = []
+    with torch.no_grad():
+        for pocket_b, mol_b, y_b in val_loader:
+            pocket_b = pocket_b.to(device)
+            mol_b    = mol_b.to(device)
+            pred = model(pocket_b, mol_b)
+            val_preds.append(pred.cpu().numpy())
+            val_targets.append(y_b.numpy())
+
+    val_preds = np.vstack(val_preds)
+    val_targets = np.vstack(val_targets)
+
+    from sklearn.metrics import r2_score
+    from scipy.stats import pearsonr
+
+    target_names = ["QED", "LogP", "Binding Affinity (approx)", "Lipinski Pass"]
+    print("\n" + "=" * 60)
+    print("Held-out Validation Evaluation (PDBbind Held-out 15% Split):")
+    print("=" * 60)
+    val_metrics = {}
+    for i, name in enumerate(target_names):
+        r2 = r2_score(val_targets[:, i], val_preds[:, i])
+        corr, _ = pearsonr(val_targets[:, i], val_preds[:, i])
+        val_metrics[name] = {"r2": round(float(r2), 4), "pearson_r": round(float(corr), 4)}
+        print(f"  {name:28s} | R²: {r2:7.4f} | Pearson r: {corr:7.4f}")
+    print("=" * 60)
+
     # ── Save config ─────────────────────────────────────────────
     config = {
         "pocket_dim": 8,
@@ -341,6 +385,7 @@ def train():
         "output_names": ["qed_norm", "logp_norm", "affinity_norm", "lipinski"],
         "total_train_molecules": len(df),
         "best_val_loss": round(best_val_loss, 4),
+        "validation_metrics": val_metrics,
         "device_used": str(device),
         "cuda_device": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU",
     }

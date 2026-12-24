@@ -299,7 +299,7 @@ class DiffusionGenerator:
             mw   = max(120, min(600, float(denormalized[i][0])))
             logp = max(-3, min(8, float(denormalized[i][1])))
             qed  = max(0.05, min(0.99, float(denormalized[i][2])))
-            bs   = max(1, min(15, float(denormalized[i][3])))
+            bs   = max(-15.0, min(15.0, float(denormalized[i][3])))
             lip  = 1 if float(denormalized[i][4]) > 0 else 0
 
             # Pick a SMILES that roughly matches the generated MW range

@@ -1,0 +1,16 @@
+{
+  "n_generated": 100,
+  "n_valid": 100,
+  "n_unique": 97,
+  "n_novel": 0,
+  "validity_pct": 100.0,
+  "uniqueness_pct": 97.0,
+  "novelty_pct": 0.0,
+  "lipinski_filter_pct": 55.67,
+  "intdiv": 0.8881,
+  "kl_mw": 0.1798,
+  "kl_logp": 0.1911,
+  "kl_qed": 0.2824,
+  "seed": 42,
+  "note": "FCD (Fr\u00e9chet ChemNet Distance) requires guacamol/fcd_torch with ChemNet weights. Property-KL is reported as a proxy. True FCD requires: pip install fcd-torch guacamol"
+}

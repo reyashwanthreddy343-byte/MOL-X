@@ -1,0 +1,86 @@
+{
+  "n_pairs": 50,
+  "n_alpha_steps": 11,
+  "seed": 42,
+  "alpha_summary": [
+    {
+      "alpha": 0.0,
+      "validity_pct": 28.0,
+      "mean_qed": 0.0742,
+      "mean_mw": 113.28,
+      "mean_logp": -4.2009
+    },
+    {
+      "alpha": 0.1,
+      "validity_pct": 28.0,
+      "mean_qed": 0.0767,
+      "mean_mw": 113.64,
+      "mean_logp": -4.2173
+    },
+    {
+      "alpha": 0.2,
+      "validity_pct": 28.0,
+      "mean_qed": 0.0789,
+      "mean_mw": 114.0,
+      "mean_logp": -4.2314
+    },
+    {
+      "alpha": 0.3,
+      "validity_pct": 28.0,
+      "mean_qed": 0.0809,
+      "mean_mw": 114.35,
+      "mean_logp": -4.243
+    },
+    {
+      "alpha": 0.4,
+      "validity_pct": 22.0,
+      "mean_qed": 0.0827,
+      "mean_mw": 114.71,
+      "mean_logp": -4.2519
+    },
+    {
+      "alpha": 0.5,
+      "validity_pct": 28.0,
+      "mean_qed": 0.0842,
+      "mean_mw": 115.05,
+      "mean_logp": -4.258
+    },
+    {
+      "alpha": 0.6,
+      "validity_pct": 28.0,
+      "mean_qed": 0.0854,
+      "mean_mw": 115.39,
+      "mean_logp": -4.2613
+    },
+    {
+      "alpha": 0.7,
+      "validity_pct": 34.0,
+      "mean_qed": 0.0864,
+      "mean_mw": 115.72,
+      "mean_logp": -4.2618
+    },
+    {
+      "alpha": 0.8,
+      "validity_pct": 38.0,
+      "mean_qed": 0.087,
+      "mean_mw": 116.04,
+      "mean_logp": -4.2597
+    },
+    {
+      "alpha": 0.9,
+      "validity_pct": 36.0,
+      "mean_qed": 0.0874,
+      "mean_mw": 116.35,
+      "mean_logp": -4.2549
+    },
+    {
+      "alpha": 1.0,
+      "validity_pct": 36.0,
+      "mean_qed": 0.0876,
+      "mean_mw": 116.64,
+      "mean_logp": -4.2477
+    }
+  ],
+  "mw_monotone": true,
+  "note": "Validity here is Lipinski-pass-based (from decoded property vector). True SMILES validity requires the SMILES decoder module."
+}

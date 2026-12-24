@@ -1,0 +1,2 @@
+n_generated,n_valid,n_unique,n_novel,validity_pct,uniqueness_pct,novelty_pct,lipinski_filter_pct,intdiv,kl_mw,kl_logp,kl_qed,seed,note
+100,100,97,0,100.0,97.0,0.0,55.67,0.8881,0.1798,0.1911,0.2824,42,FCD (Fréchet ChemNet Distance) requires guacamol/fcd_torch with ChemNet weights. Property-KL is reported as a proxy. True FCD requires: pip install fcd-torch guacamol

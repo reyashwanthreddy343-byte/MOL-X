@@ -1,0 +1,57 @@
+{
+  "point_estimates": {
+    "baseline": 0.9984,
+    "self_consistency": 0.8696,
+    "forward": -0.8811,
+    "backward": 0.1961
+  },
+  "bootstrap_ci": {
+    "baseline": {
+      "mean": 0.9984,
+      "std": 0.0003,
+      "ci_lo": 0.9977,
+      "ci_hi": 0.9989,
+      "n_valid": 1000
+    },
+    "self_consistency": {
+      "mean": 0.8684,
+      "std": 0.0166,
+      "ci_lo": 0.8322,
+      "ci_hi": 0.8983,
+      "n_valid": 1000
+    },
+    "forward": {
+      "mean": -0.8959,
+      "std": 0.1413,
+      "ci_lo": -1.1856,
+      "ci_hi": -0.6385,
+      "n_valid": 1000
+    },
+    "backward": {
+      "mean": 0.1819,
+      "std": 0.1215,
+      "ci_lo": -0.0839,
+      "ci_hi": 0.3883,
+      "n_valid": 1000
+    }
+  },
+  "significance_tests": {
+    "wilcoxon_backward_vs_forward": {
+      "statistic": 0.0,
+      "p_value": 0.0
+    },
+    "ttest_backward_vs_forward": {
+      "statistic": 182.0592,
+      "p_value": 0.0
+    },
+    "ttest_baseline_vs_backward": {
+      "statistic": 212.6869,
+      "p_value": 0.0
+    }
+  },
+  "n_bootstrap": 1000,
+  "train_rows": 888,
+  "test_rows": 223,
+  "train_test_overlap_count": 0,
+  "seed": 42
+}

@@ -378,18 +378,21 @@ def generate_molecule(
     # Calculate real properties via RDKit
     props = calculate_properties(mol)
 
-    # Realistic binding affinity: QED-correlated + temperature noise
-    lo, hi = target_info["target_affinity_range"]
-    base   = lo + (hi - lo) * (1 - props["qed"])
-    noise  = (random.random() - 0.5) * temperature * 2.0
-    binding= round(base + noise, 2)
-    binding= max(lo - 1, min(hi + 0.5, binding))
+    # Compute binding affinity via Vina bridge (live pipeline with explicit method provenance)
+    from .utils.vina_bridge import score_binding_with_provenance
+    score_meta = score_binding_with_provenance(smiles, target=disease)
+    binding = round(float(score_meta["binding_affinity"]), 2)
+    binding_method = score_meta["binding_score_method"]
+    vina_detected = score_meta["vina_binary_detected"]
+    docking_err = score_meta["docking_error"]
+    scoring_disc = score_meta["disclosure"]
 
     # Synthetic accessibility (1=easy, 10=hard to synthesize)
     sa_score = round(1 + (mol.GetNumAtoms() / 50) * 5 + random.uniform(0, 2), 1)
     sa_score = min(10.0, sa_score)
 
     # Tier classification
+    lo, hi = target_info["target_affinity_range"]
     mid = (lo + hi) / 2
     if props["qed"] > 0.7 and props["lipinski_pass"] and binding < mid:
         tier = "⭐ Top Candidate"; tier_class = "top"
@@ -406,6 +409,10 @@ def generate_molecule(
         "smiles":              smiles,
         "binding_affinity":    binding,
         "binding_score":       round(abs(binding), 2),  # positive score for CSV
+        "binding_score_method": binding_method,
+        "vina_binary_detected": vina_detected,
+        "docking_error":       docking_err,
+        "scoring_disclosure":  scoring_disc,
         "qed":                 props["qed"],
         "logp":                props["logp"],
         "molecular_weight":    props["molecular_weight"],
@@ -447,6 +454,10 @@ def _fallback_molecule(seed: int, disease: str, temperature: float, protein_id: 
         "smiles":           fallback_smiles[seed % len(fallback_smiles)],
         "binding_affinity": binding,
         "binding_score":    round(abs(binding), 2),
+        "binding_score_method": "hard_fallback_no_rdkit",
+        "vina_binary_detected": False,
+        "docking_error":    "RDKit is not installed on system",
+        "scoring_disclosure": "Hard random fallback (RDKit unavailable).",
         "qed":              qed,
         "logp":             round(random.uniform(0.5, 4.5), 2),
         "molecular_weight": round(random.uniform(200, 480), 1),

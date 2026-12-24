@@ -1,0 +1,14 @@
+{
+  "pdb_id": "1HVR",
+  "target": "HIV-1 Protease",
+  "ligand": "XK263",
+  "vina_score_kcal_mol": -11.68,
+  "redocking_rmsd_hungarian_angstrom": 0.5238,
+  "centroid_displacement_angstrom": 0.1325,
+  "threshold_angstrom": 2.0,
+  "passed": true,
+  "crystal_heavy_atoms": 46,
+  "docked_heavy_atoms": 48,
+  "vina_binary": "C:\\Users\\asus\\OneDrive\\Desktop\\mol-x\\tools\\vina\\vina.exe",
+  "notes": "RMSD computed via Hungarian optimal atom assignment (scipy.optimize.linear_sum_assignment). Centroid displacement is orientation-agnostic sanity check. Ligand started from fresh RDKit 3D embed (not crystal coords) as per standard redocking protocol."
+}

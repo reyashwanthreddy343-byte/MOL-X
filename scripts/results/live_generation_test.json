@@ -1,0 +1,413 @@
+{
+  "total_molecules": 50,
+  "vina_binary_detected": true,
+  "vina_binary_path": "C:\\Users\\asus\\OneDrive\\Desktop\\mol-x\\tools\\vina\\vina.exe",
+  "vina_docking_count": 0,
+  "rdkit_fallback_count": 50,
+  "error_count": 0,
+  "vina_docking_rate_pct": 0.0,
+  "all_vina_binary_detected": true,
+  "target_used": "hiv (1HVR receptor)",
+  "per_molecule_results": [
+    {
+      "idx": 1,
+      "smiles": "[NH3+][C@@H](CCC(=O)N[C@@H](CSCc1ccccc1)C(=O)N[C@@...",
+      "binding_affinity": -3.833,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 2,
+      "smiles": "[NH3+]CCCC[C@H](NC(=O)[C@@H]1CCN2CC[C@@]([NH3+])(C...",
+      "binding_affinity": -3.869,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 3,
+      "smiles": "[NH3+]CCCC[NH3+]",
+      "binding_affinity": -2.751,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 4,
+      "smiles": "O=C([O-])Cc1ccc(O)c(O)c1",
+      "binding_affinity": -3.647,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 5,
+      "smiles": "Nc1ncnc2c1ncn2[C@@H]1O[C@H](CO[P@](=O)([O-])OP(=O)...",
+      "binding_affinity": -2.0,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 6,
+      "smiles": "CC(=O)O[C@@H]1CC[C@@]2(C)[C@@H](CC=C3[C@@H]2C[C@H]...",
+      "binding_affinity": -4.948,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 7,
+      "smiles": "[NH3+]C[C@H]1CC[C@H](C(=O)[O-])CC1",
+      "binding_affinity": -2.913,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 8,
+      "smiles": "NC(=O)C[C@H](NC(=O)[C@@H]([NH3+])CCCC[NH3+])C(=O)N...",
+      "binding_affinity": -2.0,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 9,
+      "smiles": "Nc1ccc2cc3ccc(N)cc3[nH+]c2c1",
+      "binding_affinity": -4.628,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 10,
+      "smiles": "CC(=O)N[C@H]1CSCCNC(=O)[C@@H]2CCCN2C(=O)[C@H](C(C)...",
+      "binding_affinity": -4.779,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 11,
+      "smiles": "COc1ccc2c(c1)N(C(=O)OC(C)C)[C@@H](CSC)C(=S)N2",
+      "binding_affinity": -7.175,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 12,
+      "smiles": "CC(C)C[C@@H]1NC(=O)[C@H](Cc2ccc(OC(F)(C(=O)[O-])C(...",
+      "binding_affinity": -2.0,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 13,
+      "smiles": "NC(=[NH2+])c1ccccc1",
+      "binding_affinity": -3.026,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 14,
+      "smiles": "O=C([O-])[C@H](Cc1c[nH]c2ccccc12)NS(=O)(=O)c1ccc(N...",
+      "binding_affinity": -6.014,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 15,
+      "smiles": "[H]N=S(C)(C[C@@H](Cc1ccccc1)C(=O)[O-])=N[H]",
+      "binding_affinity": -5.218,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 16,
+      "smiles": "Cc1cc2nc3c(=O)[nH]c(=O)nc-3n(C[C@H](O)[C@H](O)[C@H...",
+      "binding_affinity": -2.624,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 17,
+      "smiles": "CC(=O)CCO",
+      "binding_affinity": -4.107,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 18,
+      "smiles": "CC(C)[C@H](NC(=O)N(C)Cc1ccccn1)C(=O)N[C@@H](Cc1ccc...",
+      "binding_affinity": -9.676,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 19,
+      "smiles": "C[C@@H]1CNc2c(cccc2S(=O)(=O)N[C@@H](CCCNC(N)=[NH2+...",
+      "binding_affinity": -3.248,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 20,
+      "smiles": "CC(C)[C@H](NC(=O)Cn1c(-c2ccc(N)cc2)ncc(NS(C)(=O)=O...",
+      "binding_affinity": -6.305,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 21,
+      "smiles": "O=C(NCCOCCOCCNC(=O)c1cc2cc(Cl)ccc2[nH]1)c1cc2cc(Cl...",
+      "binding_affinity": -7.53,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 22,
+      "smiles": "Nc1[nH+]ccc2ccc(CN3CC[C@H](NS(=O)(=O)c4cc5ncccc5s4...",
+      "binding_affinity": -4.811,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 23,
+      "smiles": "CC1(C)CCC(C)(C)c2cc(C(=O)/C=C/c3ccc(C(=O)[O-])cc3)...",
+      "binding_affinity": -7.092,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 24,
+      "smiles": "CC(C)[C@H](NC(=O)[C@H](Cc1cccc2ccccc12)CS(=O)(=O)C...",
+      "binding_affinity": -8.339,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 25,
+      "smiles": "NS(=O)(=O)c1ccc(C(=O)NCc2ccccc2F)cc1",
+      "binding_affinity": -5.313,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 26,
+      "smiles": "O=C1NC(=O)[C@@]2(N1)O[C@H](CO)[C@@H](O)[C@H](O)[C@...",
+      "binding_affinity": -2.0,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 27,
+      "smiles": "CC[C@H](C)[C@H](NC(=O)[C@H](C(C)C)[C@@H](O)[C@H](O...",
+      "binding_affinity": -9.196,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 28,
+      "smiles": "O=C1N(Cc2ccc3ccccc3c2)[C@H](Cc2ccccc2)[C@H](O)[C@@...",
+      "binding_affinity": -8.582,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 29,
+      "smiles": "[NH3+]CCCC[C@H](NC(=O)[C@H](CCC(=O)[O-])NC(=O)[C@@...",
+      "binding_affinity": -2.0,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 30,
+      "smiles": "CC(=O)N[C@H](Cc1ccccc1)C(=O)N1CCC[C@H]1C(=O)N[C@@H...",
+      "binding_affinity": -3.77,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 31,
+      "smiles": "CC(C)C[C@H](CC(=O)[O-])C(=O)N[C@H]1Cc2cn(c3ccccc23...",
+      "binding_affinity": -6.03,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 32,
+      "smiles": "CN(C)c1cccc2c(S(N)(=O)=O)cccc12",
+      "binding_affinity": -5.043,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 33,
+      "smiles": "C[C@H]1O[C@H](O[C@H]2[C@H](O)[C@@H](O)[C@H](O)O[C@...",
+      "binding_affinity": -2.0,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 34,
+      "smiles": "NC(=[NH2+])NCCC[C@H](NC(=O)C1CCCC1)C(=O)c1nc2ccccc...",
+      "binding_affinity": -4.719,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 35,
+      "smiles": "O=C(c1ccc(OCC[NH+]2CCCCC2)cc1)c1c(-c2ccc(O)cc2)sc2...",
+      "binding_affinity": -7.147,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 36,
+      "smiles": "CC1=C(/C=C/C(C)=C/C=C/C(C)=C/CO)C(C)(C)CCC1",
+      "binding_affinity": -8.889,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 37,
+      "smiles": "CC(C)[C@H](NC(=O)[C@H](Cc1ccccc1)C[C@H](O)[C@H](Cc...",
+      "binding_affinity": -8.487,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 38,
+      "smiles": "c1ccccc1",
+      "binding_affinity": -4.64,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 39,
+      "smiles": "[NH3+]CCCc1ccccc1",
+      "binding_affinity": -4.369,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 40,
+      "smiles": "O=c1[nH]cnc2[nH]cnc12",
+      "binding_affinity": -3.047,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 41,
+      "smiles": "O=C([O-])CCCCCNC(=O)CCC[P@](=O)([O-])Oc1ccc([N+](=...",
+      "binding_affinity": -5.987,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 42,
+      "smiles": "O=C([O-])CCCc1c[nH]c2ccccc12",
+      "binding_affinity": -4.503,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 43,
+      "smiles": "CC[C@H](NC(=O)C[C@H](O)[C@H](CC(C)C)NC(=O)[C@@H](N...",
+      "binding_affinity": -8.979,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 44,
+      "smiles": "CC(=O)N[C@H]1[C@H]([C@H](O)[C@H](O)CO)OC(C(=O)[O-]...",
+      "binding_affinity": -2.0,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 45,
+      "smiles": "CC(C)C[C@H](NC(=O)c1ccco1)C(=O)N1Cc2[nH]c3ccccc3c2...",
+      "binding_affinity": -4.948,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 46,
+      "smiles": "O=C([O-])Cc1cccc(O)c1",
+      "binding_affinity": -3.653,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 47,
+      "smiles": "CC[C@H](NC(=O)C[C@H](O)[C@H](CC(C)C)NC(=O)[C@@H](N...",
+      "binding_affinity": -8.979,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 48,
+      "smiles": "[NH3+][C@@H](CCC(=O)N[C@@H](CS[C@@H]1c2ccccc2-c2cc...",
+      "binding_affinity": -3.134,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 49,
+      "smiles": "O=P([O-])([O-])OC[C@@H](O)CO",
+      "binding_affinity": -2.598,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    },
+    {
+      "idx": 50,
+      "smiles": "CC(C)C[C@H](NC(=O)[C@@H]1CCCN1C(=O)[C@H](C)NC(=O)[...",
+      "binding_affinity": -3.631,
+      "binding_score_method": "rdkit_heuristic_fallback",
+      "vina_binary_detected": true,
+      "docking_error": "Vina failed (Could not parse Vina score). Reverted to RDKit heuristic."
+    }
+  ]
+}

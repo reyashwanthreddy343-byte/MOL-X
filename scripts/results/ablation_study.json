@@ -1,0 +1,14 @@
+{
+  "results": {
+    "Full MOL-X (VAE, 32D, LayerNorm, \u03b2=1.0 static)": 0.3502,
+    "Full MOL-X + \u03b2-Annealing (warmup to \u03b2=0.1)": 0.885,
+    "(a) Pure AE (\u03b2=0, no KL)": 0.8842,
+    "(b) Reduced Latent Dim (8D)": 0.3437,
+    "(c) No LayerNorm": 0.2589,
+    "(d) No NSGA-II": "N/A \u2014 see note"
+  },
+  "nsga_note": "(d) No NSGA-II: NSGA-II is a post-generation filtering step. Its removal reduces Pareto-optimal candidate quality but does not directly change Backward Transfer R\u00b2. Impact measured separately via the property distribution shift (see interpolation_benchmark.py).",
+  "seed": 42,
+  "n_gen": 500,
+  "device": "cpu"
+}

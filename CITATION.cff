@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use MOL-X in your research, please cite it as below."
+type: software
+title: "MOL-X: Open-Source Variational Autoencoder Platform for Property-Guided Molecular Generation"
+version: "1.0.0"
+date-released: "2026-09-21"
+repository-code: "https://github.com/reyashwanthreddy343/mol-x"
+license: MIT
+
+authors:
+  - family-names: "Reyashanth Reddy"
+    given-names: "Y."
+    affiliation: "VNR Vignana Jyothi Institute of Engineering and Technology, Hyderabad, India"
+    email: "reyashwanthreddy343@gmail.com"
+    orcid: "https://orcid.org/0000-0000-0000-0000"  # Update with your ORCID
+
+abstract: |
+  MOL-X is an open-source, property-guided molecular generation platform
+  built on a Variational Autoencoder (VAE) architecture with a 32-dimensional
+  continuous latent space. It introduces a 4-Way Cross-Domain ML Benchmark
+  for rigorous in-silico validation, Latent Space Hybridization for
+  mathematical drug interpolation, and Target-Guided Evolution for
+  property-constrained molecular optimization. The system is designed
+  for data-scarce disease domains including rare diseases and antimicrobial
+  resistance.
+
+keywords:
+  - drug-discovery
+  - variational-autoencoder
+  - molecular-generation
+  - cheminformatics
+  - generative-ai
+  - latent-space
+  - transfer-learning
+  - rdkit
+  - pytorch
+
+references:
+  - type: dataset
+    title: "PDBbind v2020 General Set"
+    authors:
+      - family-names: "Wang"
+        given-names: "R."
+    doi: "10.1021/jm048957q"
+    url: "http://www.pdbbind.org.cn/"
+    notes: "Training corpus: 1,112 protein-ligand pairs from 1981-2000 cohort"

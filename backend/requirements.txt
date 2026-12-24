@@ -7,3 +7,5 @@ pandas
 numpy
 torch
 tqdm
+scikit-learn
+scipy

@@ -224,6 +224,9 @@ def optimize_payload(seed_smiles: List[str], generations: int = 12, pop_size: in
                 "logp": props["logp"],
                 "qed": props["qed"],
                 "binding_score": props["binding_affinity"],
+                "binding_score_method": props.get("binding_score_method", "rdkit_heuristic_fallback"),
+                "vina_binary_detected": props.get("vina_binary_detected", False),
+                "docking_error": props.get("docking_error"),
                 "objectives": entry["objectives"],
             })
         except Exception:
