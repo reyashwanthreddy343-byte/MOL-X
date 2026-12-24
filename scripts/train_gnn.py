@@ -8,8 +8,7 @@ What it learns:
   Output: predicts good molecular properties (QED, LogP, binding affinity)
          → used at generation time to score/filter molecules
 
-Architecture: Pocket-conditioned MLP (no graph needed for pocket features).
-For actual molecule GNN: uses Morgan fingerprint as graph proxy.
+Architecture: Pocket-conditioned MLP (uses 256-bit Morgan fingerprint as vector input).
 
 Run AFTER preprocess_pdbbind.py:
   python scripts/train_gnn.py
@@ -192,7 +191,7 @@ class PocketConditionedNet(nn.Module):
 
 def train():
     print("\n" + "=" * 60)
-    print("MOL-X GNN Trainer")
+    print("MOL-X PocketConditionedNet MLP Trainer")
     print("=" * 60)
 
     # ── Load data ──────────────────────────────────────────────

@@ -356,7 +356,7 @@ function ParetoPlot({ results }: { results: ParetoResult }) {
   return <div ref={divRef} style={{ width: '100%', marginTop: '8px' }} />;
 }
 
-// ── Diffusion Viewer ─────────────────────────────────────────────────────
+// ── VAE Stages Viewer ────────────────────────────────────────────────────
 function DiffusionViewer({ smiles }: { smiles: string }) {
   const [stages, setStages] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
@@ -373,7 +373,7 @@ function DiffusionViewer({ smiles }: { smiles: string }) {
   return (
     <div style={{ background:'rgba(0,0,0,0.25)', border:'1px solid rgba(255,255,255,0.06)', borderRadius:'12px', overflow:'hidden' }}>
       <div style={{ display:'flex', borderBottom:'1px solid rgba(255,255,255,0.06)' }}>
-        {([['3d','⚛ 3D Structure'],['diff','🌊 Diffusion'],['analysis','🧪 Analysis']] as const).map(([k,l])=>(
+        {([['3d','⚛ 3D Structure'],['diff','🌊 VAE Stages'],['analysis','🧪 Analysis']] as const).map(([k,l])=>(
           <button key={k} onClick={()=>setTab(k)} style={{
             flex:1, padding:'8px', border:'none', cursor:'pointer', fontSize:'11px', fontWeight:'600',
             background: tab===k ? 'rgba(0,255,170,0.06)' : 'transparent',
@@ -721,7 +721,7 @@ export default function DataParadigmPage() {
             }}>
               <div style={{ fontSize:'40px', opacity:0.15 }}>⚛</div>
               <div style={{ fontSize:'13px', fontWeight:'600', color:'#1e293b' }}>3D Viewer</div>
-              <div style={{ fontSize:'11px', color:'#0f172a', textAlign:'center', maxWidth:'200px', lineHeight:1.5 }}>Generate molecules, then click one to see its rotating 3D structure & diffusion stages</div>
+              <div style={{ fontSize:'11px', color:'#0f172a', textAlign:'center', maxWidth:'200px', lineHeight:1.5 }}>Generate molecules, then click one to see its rotating 3D structure & illustrative VAE stages</div>
             </div>
           )}
         </div>

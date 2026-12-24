@@ -85,17 +85,23 @@ export default function DashboardPage() {
     fetch(`${API}/list-runs`).then(r => r.json()).then(d => setRuns(d.runs || [])).catch(() => {});
   }, []);
 
-  const stats = [
-    { label: 'Total Molecules Synthesized', value: 45210, suffix: '+', color: '#00ffaa', icon: '⚗️' },
+  const totalMolecules = runs.length > 0
+    ? runs.reduce((acc, r) => acc + (typeof r.num_molecules === 'number' ? r.num_molecules : 0), 0)
+    : null;
+  const evalAccRaw = status?.eval_result?.experiments?.gen_on_orig?.accuracy;
+  const evalAccPct = typeof evalAccRaw === 'number' ? Math.round(evalAccRaw * 100) : null;
+
+  const stats: { label: string; value: number | string; suffix: string; color: string; icon: string }[] = [
+    { label: 'Total Molecules Synthesized', value: totalMolecules !== null ? totalMolecules : 'N/A', suffix: '', color: '#00ffaa', icon: '⚗️' },
     { label: 'GPU Engine Status', value: status?.device?.includes('cuda') ? 'Active' : 'Offline', suffix: '', color: status?.device?.includes('cuda') ? '#00ffaa' : '#fbbf24', icon: '⚡' },
-    { label: 'Validation Accuracy', value: 94, suffix: '%', color: '#60a5fa', icon: '🎯' },
+    { label: 'Validation Accuracy', value: evalAccPct !== null ? evalAccPct : 'N/A', suffix: evalAccPct !== null ? '%' : '', color: '#60a5fa', icon: '🎯' },
     { label: 'Latent Dimensions', value: 32, suffix: 'D', color: '#f472b6', icon: '🧠' },
   ];
 
   const features = [
     { icon: '🧬', title: 'VAE Generator', desc: 'Variational Autoencoder trained on molecular property distributions using PyTorch GPU acceleration.', color: '#00ffaa', tag: 'CORE ENGINE' },
     { icon: '🧪', title: 'ADMET Toxicity', desc: 'Advanced rule-based screening for GI absorption, BBB permeance, CYP inhibition, and hERG safety.', color: '#60a5fa', tag: 'NEW FEATURE' },
-    { icon: '📐', title: 'Pareto Optimization', desc: 'Multi-objective NSGA-II evolutionary algorithm to find the optimal balance of potency and drug-likeness.', color: '#a78bfa', tag: 'NEW FEATURE' },
+    { icon: '📐', title: 'Pareto Optimization', desc: 'Multi-objective Pareto mutation search to explore trade-offs between potency and drug-likeness.', color: '#a78bfa', tag: 'NEW FEATURE' },
     { icon: '💊', title: 'FDA Similarity', desc: 'Tanimoto-based fingerprinting engine comparing candidates against a curated library of approved medicines.', color: '#f472b6', tag: 'NEW FEATURE' },
     { icon: '🔬', title: '4-Way Validation', desc: 'Cross-evaluation using both our RandomForest and open-source Gradient Boosting models for verification.', color: '#fbbf24', tag: 'EVALUATION' },
     { icon: '🌌', title: '3D Latent Space', desc: 'PCA-projected 32D embedding space visualized as an interactive 3D starfield galaxy using Plotly.js.', color: '#34d399', tag: 'VISUALIZATION' },
@@ -168,7 +174,9 @@ export default function DashboardPage() {
             <div style={{ position: 'absolute', top: '14px', right: '16px', fontSize: '24px', opacity: 0.2 }}>{s.icon}</div>
             <div style={{ fontSize: '9px', color: '#475569', letterSpacing: '2.5px', marginBottom: '10px', fontWeight: '600' }}>{s.label.toUpperCase()}</div>
             <div style={{ fontSize: '36px', fontWeight: '900', color: s.color, fontFamily: "'IBM Plex Mono', monospace", lineHeight: 1 }}>
-              <CountUp target={s.value} suffix={s.suffix} duration={1800 + i * 200} />
+              {typeof s.value === 'number'
+                ? <CountUp target={s.value} suffix={s.suffix} duration={1800 + i * 200} />
+                : <>{s.value}{s.suffix}</>}
             </div>
             <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '3px', background: `linear-gradient(90deg, ${s.color}60, ${s.color}10, transparent)`, borderRadius: '0 0 16px 16px' }} />
           </div>

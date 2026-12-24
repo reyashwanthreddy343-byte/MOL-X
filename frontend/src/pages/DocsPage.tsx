@@ -12,7 +12,7 @@ const COMPARISON_DATA = [
   {
     feature: 'Multi-Objective',
     llm: 'Difficult to balance conflicting constraints (e.g., Solubility vs. Potency).',
-    molx: 'NSGA-II Pareto Optimization finds the perfect mathematical trade-off.',
+    molx: 'Pareto mutation search explores multi-objective trade-offs.',
     impact: 'Better drug candidates that balance safety and strength.'
   },
   {

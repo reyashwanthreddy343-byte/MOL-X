@@ -1,7 +1,7 @@
 """
 pareto_optimizer.py — Multi‑Objective Pareto Optimization for MOL‑X
 
-Implements a lightweight NSGA‑II style evolutionary optimizer that can balance
+Implements a lightweight Pareto mutation search optimizer that can balance
 four objectives that are already produced by the generator pipeline:
   * molecular_weight (minimize)
   * logp (target range 2‑5, modelled as minimization of distance to 3.5)
@@ -96,14 +96,14 @@ def _dominates(a: Tuple[float, ...], b: Tuple[float, ...]) -> bool:
     strictly_less = any(x < y for x, y in zip(a, b))
     return less_or_equal and strictly_less
 
-# ─── NSGA‑II style core algorithm ───────────────────────────────────────────
+# ─── Pareto mutation search core algorithm ──────────────────────────────────
 
 def pareto_optimize(
     seed_smiles: List[str],
     generations: int = 12,
     pop_size: int = 30,
 ) -> Dict[str, List[dict]]:
-    """Run a simple multi‑objective NSGA‑II loop.
+    """Run a simple multi‑objective Pareto mutation search loop.
 
     Parameters
     ----------

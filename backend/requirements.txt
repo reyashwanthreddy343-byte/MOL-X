@@ -9,3 +9,6 @@ torch
 tqdm
 scikit-learn
 scipy
+meeko
+gemmi
+psutil

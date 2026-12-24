@@ -6,7 +6,7 @@ Tests 4 ablation conditions vs. full MOL-X on the 4-Way Benchmark:
   (a) Pure AE (β=0, no KL term) — removes latent space regularization
   (b) Reduced latent dim 32→8   — smaller bottleneck
   (c) No LayerNorm               — removes normalization layers
-  (d) No NSGA-II                 — disable multi-objective optimization
+  (d) No Pareto mutation search  — disable multi-objective post-filtering
   (full) Full MOL-X (baseline)
 
 For each condition, trains the VAE variant and computes Backward Transfer R².
@@ -324,15 +324,15 @@ def main():
         r2 = run_ablation(X_all, name, cls, kwargs, seed=SEED, n_gen=args.n_gen)
         results[name] = round(float(r2), 4)
 
-    # (d) No NSGA-II — measured by forward transfer only (NSGA-II affects
-    # generation post-VAE, not the VAE training R² directly)
+    # (d) No Pareto mutation search — post-generation filtering step
+    # (does not alter raw VAE training R² directly)
     nsga_note = (
-        "(d) No NSGA-II: NSGA-II is a post-generation filtering step. "
+        "(d) No Pareto mutation search: post-generation filtering step. "
         "Its removal reduces Pareto-optimal candidate quality but does not "
         "directly change Backward Transfer R². Impact measured separately "
         "via the property distribution shift (see interpolation_benchmark.py)."
     )
-    results["(d) No NSGA-II"] = "N/A — see note"
+    results["(d) No Pareto mutation search"] = "N/A — see note"
 
     print("\n" + "=" * 65)
     print("ABLATION STUDY RESULTS - Backward Transfer R^2")

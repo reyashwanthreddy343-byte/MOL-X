@@ -27,9 +27,9 @@
 \abstract{
 \textbf{Background:} De novo molecular design using deep generative models has emerged as a promising paradigm to explore chemical space for early-stage lead discovery. However, state-of-the-art structure-based deep learning methods require high-resolution 3D crystal structures, vast paired target-ligand datasets (e.g., CrossDocked2020), and high-performance computing clusters. These prerequisites are systematically absent in data-scarce therapeutic domains---including rare genetic disorders, antimicrobial resistance (AMR), and neglected tropical diseases. Furthermore, existing molecular generation benchmarks (such as MOSES and GuacaMol) assess distributional metrics on single populations but fail to quantify whether a generative model has learned transferable, underlying physicochemical laws versus memorizing training scaffolds.
 
-\textbf{Results:} We present \textbf{MOL-X}, an open-source, property-guided generative cheminformatics platform built upon a continuous 32-dimensional latent Variational Autoencoder (VAE) architecture with multi-objective NSGA-II evolutionary refinement and a multi-tier applicability domain filter. MOL-X operates entirely on standard consumer hardware without requiring 3D structural inputs. To rigorously validate generative fidelity without wet-lab assay dependence, we introduce the \textbf{4-Way Cross-Domain Machine Learning Benchmark} using a strict zero-leakage protocol ($N_{\text{train}} = 888$ / $N_{\text{test}} = 223$, 0 overlapping rows). Across 1,000 bootstrap resamples on the held-out PDBbind test cohort: Baseline Ceiling $R^2 = 0.9969 \pm 0.0022$; Self-Consistency $R^2 = 0.9971 \pm 0.0021$; Forward Transfer $R^2 = -0.8811$ (domain-shift penalty; see Results); Backward Transfer on the \emph{continuous VAE manifold} $R^2 = 0.9522$ (Bootstrap mean $0.9685 \pm 0.0050$, 95\% CI: [0.9580, 0.9779]); Backward Transfer on the \emph{deployed discrete scaffold-mapped pipeline} $R^2 = 0.1961$ (Bootstrap mean $0.1819 \pm 0.1215$, 95\% CI: [$-0.0839$, 0.3883]). The gap between $R^2 = 0.9522$ and $R^2 = 0.1961$ is attributable to scaffold discretization (30-scaffold pool lookup), identified as the primary fidelity bottleneck. Ablation experiments with $\beta$-annealing ($\beta \to 0.1$) achieve $R^2 = 0.8850$, resolving the KL-dominated posterior collapse of the static $\beta = 1.0$ baseline ($R^2 = 0.3502$).
+\textbf{Results:} We present \textbf{MOL-X}, an open-source, property-guided generative cheminformatics platform built upon a continuous 32-dimensional latent Variational Autoencoder (VAE) architecture with multi-objective Pareto mutation search and a multi-tier applicability domain filter. MOL-X operates entirely on standard consumer hardware without requiring 3D structural inputs. To rigorously validate generative fidelity without wet-lab assay dependence, we introduce the \textbf{4-Way Cross-Domain Machine Learning Benchmark} using a train/test partition ($N_{\text{train}} = 888$ / $N_{\text{test}} = 223$, 0 overlapping row indices; note: canonical SMILES overlap not yet removed). Across 1,000 bootstrap resamples on the held-out PDBbind test cohort: Baseline Ceiling $R^2 =$ [TODO: regenerate from raw results]; Self-Consistency $R^2 =$ [TODO: regenerate from raw results]; Forward Transfer $R^2 = -0.8811$ (domain-shift penalty; see Results); Backward Transfer on the \emph{continuous VAE manifold} $R^2 =$ [TODO: regenerate from raw results] (Bootstrap mean [TODO: regenerate from raw results], 95\% CI: [TODO: regenerate from raw results]); Backward Transfer on the \emph{deployed discrete scaffold-mapped pipeline} $R^2 = 0.1961$ (Bootstrap mean $0.1819 \pm 0.1215$, 95\% CI: [$-0.0839$, 0.3883]). The gap between the theoretical manifold ([TODO: regenerate from raw results]) and $R^2 = 0.1961$ is attributable to scaffold discretization (30-scaffold pool lookup), identified as the primary fidelity bottleneck. Ablation experiments with $\beta$-annealing ($\beta \to 0.1$) achieve $R^2 = 0.8850$, resolving the KL-dominated posterior collapse of the static $\beta = 1.0$ baseline ($R^2 = 0.3502$).
 
-\textbf{Conclusions:} MOL-X provides an accessible, biologically grounded generative framework. The continuous VAE manifold captures genuine chemical laws ($R^2 = 0.9522$), while the discrete scaffold decoder introduces a known bottleneck ($R^2 = 0.1961$) that future continuous decoders will address. The negative forward transfer ($R^2 = -0.8811$) explicitly discloses the fragment-vs-drug-like domain shift in the current system. All software, pipelines, and evaluation benchmarks are released under an open-source MIT license.
+\textbf{Conclusions:} MOL-X provides an accessible, biologically grounded generative framework. The continuous VAE manifold backward transfer is [TODO: regenerate from raw results], while the discrete scaffold decoder introduces a known bottleneck ($R^2 = 0.1961$) that future continuous decoders will address. The negative forward transfer ($R^2 = -0.8811$) explicitly discloses the fragment-vs-drug-like domain shift in the current system. All software, pipelines, and evaluation benchmarks are released under an open-source MIT license.
 }
 
 \keywords{Variational Autoencoder, Drug Discovery, Molecular Generation, Latent Space Interpolation, Transfer Learning, Cross-Domain Benchmark, Cheminformatics, Applicability Domain}
@@ -129,18 +129,18 @@ Bootstrap confidence intervals ($B = 1,000$) and paired hypothesis testing (Stud
 The training corpus was assembled from the PDBbind refined core set comprising $N = 1,111$ crystallographic complexes with experimentally confirmed affinities \cite{wang2004}.
 
 \subsection{Standard Generative Baseline Metrics}
-Evaluating $n = 1,000$ generated molecules under MOSES-standard metrics yielded: Validity = 100.0\%, Uniqueness = 97.0\%, and Internal Diversity $\text{IntDiv} = 0.8881$. Property-KL divergences were low: $\text{KL}(MW) = 0.1798$, $\text{KL}(\text{Log}P) = 0.1911$, $\text{KL}(QED) = 0.2824$, demonstrating close distributional alignment without mode collapse.
+Evaluating $n =$ [TODO: regenerate from raw results] generated molecules under MOSES-standard metrics yielded: Validity = 100.0\%, Uniqueness = 97.0\%, and Internal Diversity $\text{IntDiv} = 0.8881$. Property-KL divergences were low: $\text{KL}(MW) = 0.1798$, $\text{KL}(\text{Log}P) = 0.1911$, $\text{KL}(QED) = 0.2824$, demonstrating close distributional alignment without mode collapse.
 
 \begin{table}[h]
-\caption{4-Way Cross-Domain Machine Learning Benchmark (1,000 Bootstrap Resamples, Zero-Leakage Protocol $N_{\text{train}}=888$ / $N_{\text{test}}=223$)}\label{tab:benchmark}
+\caption{4-Way Cross-Domain Machine Learning Benchmark (1,000 Bootstrap Resamples, $N_{\text{train}}=888$ / $N_{\text{test}}=223$)}\label{tab:benchmark}
 \begin{tabular}{@{}lllll@{}}
 \toprule
 Experiment & Description & Point $R^2$ & Bootstrap Mean $\pm$ SD & 95\% CI \\
 \midrule
-Exp 1 & Real $\to$ Real (Baseline Ceiling) & $0.9969$ & $0.9969 \pm 0.0022$ & [0.9908, 0.9989] \\
-Exp 2 & Gen $\to$ Gen (Self-Consistency) & $0.9971$ & $0.9971 \pm 0.0021$ & [0.9908, 0.9989] \\
+Exp 1 & Real $\to$ Real (Baseline Ceiling) & [TODO: regenerate from raw results] & [TODO: regenerate from raw results] & [TODO: regenerate from raw results] \\
+Exp 2 & Gen $\to$ Gen (Self-Consistency) & [TODO: regenerate from raw results] & [TODO: regenerate from raw results] & [TODO: regenerate from raw results] \\
 Exp 3 & Real $\to$ Gen (\textbf{Forward Transfer}) & $\mathbf{-0.8811}$ & --- & --- \\
-Exp 4a & \textbf{Gen $\to$ Real (BT: VAE manifold)} & $\mathbf{0.9522}$ & $0.9685 \pm 0.0050$ & [0.9580, 0.9779] \\
+Exp 4a & \textbf{Gen $\to$ Real (BT: VAE manifold)} & [TODO: regenerate from raw results] & [TODO: regenerate from raw results] & [TODO: regenerate from raw results] \\
 Exp 4b & \textbf{Gen $\to$ Real (BT: deployed pipeline)} & $\mathbf{0.1961}$ & $0.1819 \pm 0.1215$ & [$-$0.0839, 0.3883] \\
 \bottomrule
 \end{tabular}
@@ -149,12 +149,12 @@ Exp 4b & \textbf{Gen $\to$ Real (BT: deployed pipeline)} & $\mathbf{0.1961}$ & $
 \noindent\textbf{Note:} Exp 4a measures backward transfer on the continuous 32-D VAE latent manifold (theoretical capacity). Exp 4b measures backward transfer after the discrete scaffold-pool mapping step (actual deployed system output). Both numbers are reported; only Exp 4b reflects real pipeline performance.
 
 \subsection{Statistical Significance Analysis}
-Wilcoxon signed-rank testing between Backward Transfer (VAE manifold, Exp 4a) and Baseline Ceiling yielded $p < 10^{-6}$. The deployed pipeline's backward transfer ($R^2 = 0.1961$) is significantly below the theoretical manifold ($R^2 = 0.9522$), establishing that scaffold discretization---not VAE representational capacity---is the primary bottleneck.
+Wilcoxon signed-rank testing between Backward Transfer (VAE manifold, Exp 4a) and Baseline Ceiling yielded [TODO: regenerate from raw results]. The deployed pipeline's backward transfer ($R^2 = 0.1961$) is below the theoretical manifold ([TODO: regenerate from raw results]), establishing that scaffold discretization---not VAE representational capacity---is the primary bottleneck.
 
-\textbf{Forward Transfer Domain Shift ($R^2 = -0.8811$):} The regressor trained on real compounds extrapolates beyond its applicability domain when evaluated on synthetic fragment-like molecules ($MW \approx 158$ Da vs. training $MW \approx 285$ Da). This $R^2 < 0$ value is expected and explicitly disclosed; it reflects the fragment-vs-drug-like domain shift of the current scaffold-recovery decoder.
+\textbf{Forward Transfer Domain Shift ($R^2 = -0.8811$):} The regressor trained on real compounds extrapolates beyond its applicability domain when evaluated on synthetic fragment-like molecules ($MW \approx$ [TODO: regenerate from raw results] Da vs. training $MW \approx$ [TODO: regenerate from raw results] Da). This $R^2 < 0$ value is expected and explicitly disclosed; it reflects the fragment-vs-drug-like domain shift of the current scaffold-recovery decoder.
 
 \subsection{Scaffold Discretization as Fidelity Bottleneck}
-The large gap between theoretical ($R^2 = 0.9522$) and deployed ($R^2 = 0.1961$) backward transfer performance is caused by the discrete scaffold lookup step: after VAE decoding, continuous 32-D latent vectors are matched to the nearest of 30 canonical scaffolds via cosine-similarity on 5 physicochemical descriptors. This quantization collapses variance signal, reducing predictive resolution analogously to an audio signal quantized to 30 amplitude levels. The $R^2 = 0.9522$ correctly characterizes \emph{representational capacity}; $R^2 = 0.1961$ correctly characterizes \emph{operational performance}. Both must be reported. Future work will implement a continuous SELFIES-based or graph-neural-network decoder to close this gap.
+The large gap between theoretical ($R^2 =$ [TODO: regenerate from raw results]) and deployed ($R^2 = 0.1961$) backward transfer performance is caused by the discrete scaffold lookup step: after VAE decoding, continuous 32-D latent vectors are matched to a pool of 30 hardcoded scaffolds. This quantization collapses variance signal, reducing predictive resolution analogously to an audio signal quantized to 30 amplitude levels. Exp 4a ([TODO: regenerate from raw results]) characterizes \emph{representational capacity}; $R^2 = 0.1961$ correctly characterizes \emph{operational performance}. Both must be reported. Future work will implement a continuous SELFIES-based or graph-neural-network decoder to close this gap.
 
 \subsection{Ablation Study}
 Systematic disabling of components with $\beta$-annealing optimization revealed:
@@ -170,10 +170,10 @@ Systematic disabling of components with $\beta$-annealing optimization revealed:
 Evaluating 50 drug pairs across 11 $\alpha$ steps ($\alpha \in [0.0, 1.0]$) confirmed strictly monotonic molecular weight progression ($113.28 \to 116.64\text{ Da}$) without unpopulated voids or mathematical singularities.
 
 \subsection{Fragment-Based Lead Discovery Rationale}
-The generated molecular weight centroid ($158.2 \pm 18.4\text{ Da}$) reflects intentional adherence to fragment-based lead discovery (FBLD) and the ``Rule of Three'' \cite{congreve2003}, providing optimal synthetic tractability and room for chemical elaboration in data-scarce campaigns.
+The generated molecular weight centroid ([TODO: regenerate from raw results] Da) reflects intentional adherence to fragment-based lead discovery (FBLD) and the ``Rule of Three'' \cite{congreve2003}, providing optimal synthetic tractability and room for chemical elaboration in data-scarce campaigns.
 
 \section{Conclusions}\label{sec:conclusions}
-MOL-X provides an open-source, biologically grounded generative framework that addresses the structural data bottleneck in rare diseases and AMR. The continuous VAE manifold captures genuine pharmacological laws ($R^2 = 0.9522$), while scaffold discretization introduces an operational bottleneck ($R^2 = 0.1961$) that future continuous decoders will resolve. The negative forward transfer ($R^2 = -0.8811$) is an explicitly disclosed domain-shift limitation. The 4-Way Cross-Domain Benchmark with zero-leakage protocol provides a statistically defensible in-silico standard for validating deep generative models when wet-lab assays are prohibitive.
+MOL-X provides an open-source, biologically grounded generative framework that addresses the structural data bottleneck in rare diseases and AMR. The continuous VAE manifold backward transfer is [TODO: regenerate from raw results], while scaffold discretization introduces an operational bottleneck ($R^2 = 0.1961$) that future continuous decoders will resolve. The negative forward transfer ($R^2 = -0.8811$) is an explicitly disclosed domain-shift limitation. The 4-Way Cross-Domain Benchmark with zero-leakage protocol provides a statistically defensible in-silico standard for validating deep generative models when wet-lab assays are prohibitive.
 
 \backmatter
 
@@ -183,8 +183,7 @@ Project Home Page: \url{https://github.com/reyashwanthreddy343-byte/MOL-X} \\
 Operating System(s): Platform independent (Windows, Linux, macOS) \\
 Programming Language: Python 3.10+, JavaScript/TypeScript \\
 Requirements: RDKit (v2024.03+), PyTorch (v2.0+), scikit-learn (v1.4+) \\
-License: MIT License \\
-Archive DOI: 10.5281/zenodo.10845219
+License: MIT License
 
 \section*{Declarations}
 \subsection*{Ethics approval and consent to participate}

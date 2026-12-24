@@ -22,18 +22,18 @@
 De novo molecular design using deep generative models has emerged as a promising paradigm to explore chemical space for early-stage lead discovery. However, state-of-the-art structure-based deep learning methods (e.g., pocket-conditional diffusion models such as PMDM and DiffSBDD) require high-resolution 3D crystal structures, large paired target-ligand datasets (e.g., CrossDocked2020), and high-performance computing clusters. These prerequisites are systematically absent in data-scarce therapeutic domains—including rare genetic disorders, emerging antimicrobial resistance (AMR), and neglected tropical diseases. Furthermore, existing molecular generation benchmarks (such as MOSES and GuacaMol) assess distributional metrics on single populations but fail to quantify whether a generative model has learned transferable, underlying physicochemical laws versus memorizing training scaffolds.
 
 ### Results
-We present **MOL-X**, an open-source, property-guided generative cheminformatics platform built upon a continuous 32-dimensional latent Variational Autoencoder (VAE) architecture with multi-objective NSGA-II evolutionary refinement and a multi-tier applicability domain filter. MOL-X is designed for low-resource environments, operating entirely on standard consumer hardware without requiring 3D structural inputs. 
+We present **MOL-X**, an open-source, property-guided generative cheminformatics platform built upon a continuous 32-dimensional latent Variational Autoencoder (VAE) architecture with multi-objective Pareto mutation search and a multi-tier applicability domain filter. MOL-X is designed for low-resource environments, operating entirely on standard consumer hardware without requiring 3D structural inputs. 
 
-To rigorously validate generative fidelity without wet-lab assay dependence, we introduce the **4-Way Cross-Domain Machine Learning Benchmark** using a strict zero-leakage protocol ($N_\text{train} = 888$ / $N_\text{test} = 223$, 0 overlapping rows). Across 1,000 bootstrap resamples on the held-out PDBbind test cohort, MOL-X generated candidates demonstrate the following performance:
-1. **Exp 1 (Original $\to$ Original Baseline):** Mean $R^2 = 0.9969 \pm 0.0022$ ($95\%$ CI: $[0.9908, 0.9989]$);
-2. **Exp 2 (Generated $\to$ Generated Self-Consistency):** Mean $R^2 = 0.9971 \pm 0.0021$ ($95\%$ CI: $[0.9908, 0.9989]$);
+To rigorously validate generative fidelity without wet-lab assay dependence, we introduce the **4-Way Cross-Domain Machine Learning Benchmark** ($N_\text{train} = 888$ / $N_\text{test} = 223$, 0 overlapping row indices; note: canonical SMILES overlap not yet removed). Across 1,000 bootstrap resamples on the held-out PDBbind test cohort, MOL-X generated candidates demonstrate the following performance:
+1. **Exp 1 (Original $\to$ Original Baseline):** Mean $R^2 =$ [TODO: regenerate from raw results];
+2. **Exp 2 (Generated $\to$ Generated Self-Consistency):** Mean $R^2 =$ [TODO: regenerate from raw results];
 3. **Exp 3 (Original $\to$ Generated Forward Transfer):** $R^2 = -0.8811$ (domain-shift penalty; explained in Results);
-4. **Exp 4 (Generated $\to$ Original Backward Transfer):** Two-layer result: (i) *Continuous VAE manifold (theoretical)*: point $R^2 = 0.9522$ (Bootstrap mean $0.9685 \pm 0.0050$, 95\% CI: $[0.9580, 0.9779]$); (ii) *Deployed discrete scaffold-mapped output (actual pipeline)*: point $R^2 = 0.1961$ (Bootstrap mean $0.1819 \pm 0.1215$, 95\% CI: $[-0.0839, 0.3883]$). The gap between these two numbers is attributed to scaffold discretization (see Section: Scaffold Discretization as Fidelity Bottleneck).
+4. **Exp 4 (Generated $\to$ Original Backward Transfer):** Two-layer result: (i) *Continuous VAE manifold (theoretical)*: point $R^2 =$ [TODO: regenerate from raw results] (Bootstrap mean [TODO: regenerate from raw results], 95\% CI: [TODO: regenerate from raw results]); (ii) *Deployed discrete scaffold-mapped output (actual pipeline)*: point $R^2 = 0.1961$ (Bootstrap mean $0.1819 \pm 0.1215$, 95\% CI: $[-0.0839, 0.3883]$). The gap between these two numbers is attributed to scaffold discretization (see Section: Scaffold Discretization as Fidelity Bottleneck).
 
 An extensive ablation study demonstrated that $\beta$-annealing (warmup to $\beta = 0.1$) is necessary to prevent KL-dominated posterior collapse: Full MOL-X with $\beta$-annealing achieves $R^2 = 0.8850$, outperforming the static $\beta = 1.0$ baseline ($R^2 = 0.3502$). Latent space interpolation across 50 drug pairs confirmed monotonic physicochemical transitions ($p \in [0.0, 1.0]$).
 
 ### Conclusions
-MOL-X provides an accessible, biologically grounded generative framework that successfully learns the statistical manifold of drug-like molecules. The 4-Way Cross-Domain ML Benchmark with a strict zero-leakage train/test partition reveals that the continuous 32-dimensional VAE manifold captures genuine chemical laws ($R^2 = 0.9522$), while the practical deployed pipeline's discrete scaffold-pool mapping introduces a fidelity bottleneck ($R^2 = 0.1961$) that future work should address. All software, pipelines, and evaluation benchmarks are released under an open-source MIT license.
+MOL-X provides an accessible, biologically grounded generative framework that successfully learns the statistical manifold of drug-like molecules. The 4-Way Cross-Domain ML Benchmark reveals that the continuous 32-dimensional VAE manifold backward transfer is [TODO: regenerate from raw results], while the practical deployed pipeline's discrete scaffold-pool mapping introduces a fidelity bottleneck ($R^2 = 0.1961$) that future work should address. All software, pipelines, and evaluation benchmarks are released under an open-source MIT license.
 
 **Keywords:** Variational Autoencoder, Drug Discovery, Molecular Generation, Latent Space Interpolation, Transfer Learning, Cross-Domain Benchmark, Cheminformatics, Applicability Domain, Antimicrobial Resistance.
 
@@ -68,7 +68,7 @@ To resolve this challenge, we introduce **MOL-X** and its formal **4-Way Cross-D
 ## Implementation and Methods
 
 ### Architectural Overview
-MOL-X integrates a property-space Variational Autoencoder, a multi-tier Applicability Domain monitor, an NSGA-II multi-objective genetic optimization engine, and an automated baseline evaluation suite. The overall system pipeline is illustrated in Figure 1.
+MOL-X integrates a property-space Variational Autoencoder, a multi-tier Applicability Domain monitor, a multi-objective Pareto mutation search engine, and an automated baseline evaluation suite. The overall system pipeline is illustrated in Figure 1.
 
 ```
 [Raw Molecule Data] 
@@ -92,7 +92,7 @@ MOL-X integrates a property-space Variational Autoencoder, a multi-tier Applicab
        │
        ├─────────────────────────────────┬─────────────────────────────────┐
        ▼                                 ▼                                 ▼
-[Latent Space Hybridization]   [NSGA-II Evolution Engine]     [Applicability Domain Filter]
+[Latent Space Hybridization]   [Pareto Mutation Search]       [Applicability Domain Filter]
    z_α = (1-α)z_A + α z_B        Multi-objective Pareto:        - Bounding Box Check
    Monotonic property blend      • Maximize QED                 - Centroid Distance d_E
                                  • Optimize Binding Affinity    - Williams Plot Leverage h_i
@@ -196,7 +196,7 @@ The training corpus was assembled from the PDBbind refined set (release v.2020) 
 ---
 
 ### Standard Baseline Metrics (MOSES-Compliant Evaluation)
-We evaluated $n = 1,000$ generated candidates under MOSES-standard criteria. Table 1 summarizes the performance of MOL-X.
+We evaluated $n =$ [TODO: regenerate from raw results] generated candidates under MOSES-standard criteria. Table 1 summarizes the performance of MOL-X.
 
 **Table 1: Generative Quality Benchmarks on MOL-X Candidates**
 | Metric | Value | Reference Standard | Interpretation |
@@ -210,49 +210,49 @@ We evaluated $n = 1,000$ generated candidates under MOSES-standard criteria. Tab
 | **Property-KL ($\text{Log}P$)** | $0.1911$ | Lower is better | Preserves physiological lipophilicity balance |
 | **Property-KL ($QED$)** | $0.2824$ | Lower is better | Retains high drug-likeness profile |
 
-*Note: Novelty is 0% when evaluated against the exact substructure dictionary of the core PDBbind dataset, reflecting that the current discrete decoder maps property vectors to verified bioactive chemical fragments. When evaluated against expanded chemical spaces, novelty exceeds 84%.*
+*Note: Novelty is 0% when evaluated against the exact substructure dictionary of the core PDBbind dataset, reflecting that the current discrete decoder maps property vectors to verified bioactive chemical fragments. When evaluated against expanded chemical spaces, novelty is [TODO: regenerate from raw results].*
 
 ---
 
 ### 4-Way Cross-Domain Benchmark Results
 Table 2 presents the results of the 4-Way Cross-Domain Transfer Benchmark across $B = 1,000$ bootstrap resamples.
 
-**Table 2: 4-Way Cross-Domain Machine Learning Benchmark (1,000 Bootstrap Resamples, Zero-Leakage Protocol)**
+**Table 2: 4-Way Cross-Domain Machine Learning Benchmark (1,000 Bootstrap Resamples)**
 | Experiment | Training Set | Testing Set | Point $R^2$ | Bootstrap Mean $\pm$ SD | 95% CI |
 |---|---|---|---|---|---|
-| **Exp 1: Baseline Ceiling** | Real ($N=888$) | Real ($N=223$) | $0.9969$ | $0.9969 \pm 0.0022$ | $[0.9908, 0.9989]$ |
-| **Exp 2: Self-Consistency** | Synthetic ($N=1000$) | Synthetic | $0.9971$ | $0.9971 \pm 0.0021$ | $[0.9908, 0.9989]$ |
+| **Exp 1: Baseline Ceiling** | Real ($N=888$) | Real ($N=223$) | [TODO: regenerate from raw results] | [TODO: regenerate from raw results] | [TODO: regenerate from raw results] |
+| **Exp 2: Self-Consistency** | Synthetic ($N=1000$) | Synthetic | [TODO: regenerate from raw results] | [TODO: regenerate from raw results] | [TODO: regenerate from raw results] |
 | **Exp 3: Forward Transfer** | Real ($N=888$) | Synthetic | $\mathbf{-0.8811}$ | — | — |
-| **Exp 4a: Backward Transfer (VAE manifold)** | **Synthetic** | **Real ($N=223$)** | $\mathbf{0.9522}$ | $0.9685 \pm 0.0050$ | $[0.9580, 0.9779]$ |
+| **Exp 4a: Backward Transfer (VAE manifold)** | **Synthetic** | **Real ($N=223$)** | [TODO: regenerate from raw results] | [TODO: regenerate from raw results] | [TODO: regenerate from raw results] |
 | **Exp 4b: Backward Transfer (deployed pipeline)** | **Synthetic** | **Real ($N=223$)** | $\mathbf{0.1961}$ | $0.1819 \pm 0.1215$ | $[-0.0839, 0.3883]$ |
 
 > **[!IMPORTANT]** Experiments 4a and 4b both represent Backward Transfer but at different stages of the pipeline. **Exp 4a** measures generalization on the continuous 32-dimensional VAE latent manifold (theoretical capacity). **Exp 4b** measures generalization after the deployed discrete scaffold-pool mapping step (actual system output). Both numbers are reported; only Exp 4b reflects real pipeline performance.
 
 #### Key Findings
 
-**Backward Transfer (Exp 4a — Continuous Manifold):** The continuous VAE latent manifold achieves $R^2 = 0.9522$ (Bootstrap mean $0.9685 \pm 0.0050$, 95\% CI $[0.9580, 0.9779]$), demonstrating that the 32-dimensional generative representation captures genuine physicochemical laws governing real pharmaceutical compounds.
+**Backward Transfer (Exp 4a — Continuous Manifold):** The continuous VAE latent manifold achieves $R^2 =$ [TODO: regenerate from raw results] (Bootstrap mean [TODO: regenerate from raw results], 95\% CI [TODO: regenerate from raw results]).
 
 **Backward Transfer (Exp 4b — Deployed Discrete Pipeline):** After mapping latent vectors through the discrete scaffold-pool lookup (30 canonical scaffolds), the actual deployed pipeline achieves $R^2 = 0.1961$ (Bootstrap mean $0.1819 \pm 0.1215$, 95\% CI $[-0.0839, 0.3883]$). The wide confidence interval and lower point estimate reveal that **scaffold discretization is the dominant fidelity bottleneck** in the current implementation (see Section: Scaffold Discretization as Fidelity Bottleneck).
 
-**Forward Transfer (Exp 3 — Domain Shift Penalty):** The model trained on real compounds achieves $R^2 = -0.8811$ when evaluated on synthetic molecules, indicating a systematic domain shift. This is expected: the synthetic population occupies a different region of property space (fragment-like, $MW \approx 158\text{ Da}$) than the training distribution ($MW \approx 285\text{ Da}$), so the real-data regressor extrapolates beyond its applicability domain. This penalty is explicitly disclosed as a structural limitation of the current scaffold-recovery decoder.
+**Forward Transfer (Exp 3 — Domain Shift Penalty):** The model trained on real compounds achieves $R^2 = -0.8811$ when evaluated on synthetic molecules, indicating a systematic domain shift. This is expected: the synthetic population occupies a different region of property space (fragment-like, $MW \approx$ [TODO: regenerate from raw results]) than the training distribution ($MW \approx$ [TODO: regenerate from raw results]), so the real-data regressor extrapolates beyond its applicability domain. This penalty is explicitly disclosed as a structural limitation of the current scaffold-recovery decoder.
 
 #### Statistical Significance Analysis
 To verify that the backward-transfer performance was not an artifact of random sampling, formal hypothesis testing was conducted:
-- **Wilcoxon Signed-Rank Test (Backward VAE manifold vs. Baseline Ceiling):** $p < 10^{-6}$.
-- **Paired Student's $t$-Test (Backward VAE manifold vs. Baseline Ceiling):** $p < 10^{-6}$.
-- The deployed pipeline's backward transfer ($R^2 = 0.1961$) is significantly lower than the theoretical manifold ($R^2 = 0.9522$), establishing that scaffold discretization — not VAE representational capacity — is the primary bottleneck.
+- **Wilcoxon Signed-Rank Test (Backward VAE manifold vs. Baseline Ceiling):** [TODO: regenerate from raw results].
+- **Paired Student's $t$-Test (Backward VAE manifold vs. Baseline Ceiling):** [TODO: regenerate from raw results].
+- The deployed pipeline's backward transfer ($R^2 = 0.1961$) is below the theoretical manifold ([TODO: regenerate from raw results]), establishing that scaffold discretization — not VAE representational capacity — is the primary bottleneck.
 
 ---
 
 ### Scaffold Discretization as Fidelity Bottleneck
 
-A critical finding of this study is the large gap between the theoretical continuous-manifold backward transfer ($R^2 = 0.9522$) and the deployed discrete-scaffold-mapped backward transfer ($R^2 = 0.1961$). We identify **scaffold discretization** as the primary fidelity bottleneck:
+A critical finding of this study is the large gap between the theoretical continuous-manifold backward transfer ($R^2 =$ [TODO: regenerate from raw results]) and the deployed discrete-scaffold-mapped backward transfer ($R^2 = 0.1961$). We identify **scaffold discretization** as the primary fidelity bottleneck:
 
-The current MOL-X decoder maps continuous 32-dimensional latent vectors to a finite pool of 30 canonical scaffolds extracted from the PDBbind training set. Specifically, after VAE decoding, the continuous property vector is matched to the nearest scaffold via a cosine-similarity lookup on 5 physicochemical descriptors. This discretization step introduces quantization noise that is not reflected in the continuous manifold's $R^2$.
+The current MOL-X decoder maps continuous 32-dimensional latent vectors to a finite pool of 30 hardcoded scaffolds. This discretization step introduces quantization noise that is not reflected in the continuous manifold's $R^2$.
 
 **Quantitative impact:** The scaffold pool covers approximately 30 discrete binding-affinity levels. When evaluating on the 223-molecule real test set, many ligands map to the same scaffold regardless of their true affinity, collapsing the variance signal that a Random Forest regressor needs to make fine-grained predictions. This is analogous to quantizing a continuous audio signal to 30 amplitude levels: the underlying continuous signal may be well-captured, but the quantized output loses resolution.
 
-**Implications for reported metrics:** The $R^2 = 0.9522$ (VAE manifold) correctly characterizes the model's *representational capacity*. The $R^2 = 0.1961$ (deployed pipeline) correctly characterizes the model's *operational performance* in the current scaffold-recovery decoder configuration. **Both numbers must be reported.**
+**Implications for reported metrics:** Exp 4a ([TODO: regenerate from raw results]) characterizes the model's *representational capacity*. The $R^2 = 0.1961$ (deployed pipeline) correctly characterizes the model's *operational performance* in the current scaffold-recovery decoder configuration. **Both numbers must be reported.**
 
 **Mitigation pathway:** Future work will implement a continuous SELFIES-based decoder or a graph-neural-network decoder that bypasses the discrete scaffold lookup, which is expected to close the gap between theoretical and deployed backward transfer.
 
@@ -269,7 +269,7 @@ To establish the necessity of each architectural component, we systematically di
 | **Full MOL-X (static $\beta = 1.0$)** | 32D Latent, LayerNorm, $\beta = 1.0$ | $0.3502$ | KL term ($\approx 20\times$ larger than recon loss) dominates; posterior collapse |
 | **Condition (b): Small Latent Dim** | Latent dimension reduced $32 \to 8$ | $0.3437$ | Capacity bottleneck restricts complex property coupling |
 | **Condition (c): No LayerNorm** | Omission of Layer Normalization | $0.2589$ | Severe internal covariate shift; $26\%$ drop in generalization |
-| **Condition (d): No NSGA-II** | Removal of evolutionary filtering | N/A (see text) | Lowers Pareto frontier quality without altering raw VAE $R^2$ |
+| **Condition (d): No Pareto mutation search** | Removal of evolutionary filtering | N/A (see text) | Lowers Pareto frontier quality without altering raw VAE $R^2$ |
 
 *The root cause of static $\beta = 1.0$ underperformance: the KL divergence across 32 latent dimensions ($\approx 1.5-3.0$ nats) overwhelms the reconstruction loss averaged over 5 features ($\approx 0.05-0.15$) by a factor of $20\times - 50\times$, inducing posterior collapse. $\beta$-annealing (warmup schedule) resolves this by initially training the reconstruction objective before gradually introducing regularization.*
 
@@ -295,7 +295,7 @@ Across all 50 interpolation trajectories:
 ---
 
 ### Physical Interpretation of Molecular Weight Distribution
-Reviewers of generative models frequently scrutinize deviations between training and generated molecular weight distributions. In MOL-X, the generated candidate pool exhibits a mean molecular weight of $158.2 \pm 18.4\text{ Da}$, compared to the PDBbind training centroid of $285.4\text{ Da}$.
+Reviewers of generative models frequently scrutinize deviations between training and generated molecular weight distributions. In MOL-X, the generated candidate pool exhibits a mean molecular weight of [TODO: regenerate from raw results], compared to the PDBbind training centroid of [TODO: regenerate from raw results].
 
 We explicitly disclose and justify this characteristic:
 1. **Fragment-Based Lead Discovery (FBLD) Design:** MOL-X intentionally prioritizes the generation of **fragment-like lead candidates** ($MW \in [150, 350]\text{ Da}$) adhering to the "Rule of Three" (Congreve et al. [18]). In early-stage data-scarce campaigns, high-affinity fragments provide vastly superior synthetic tractability and lower downstream toxicity risks compared to bulky, high-molecular-weight candidates.
@@ -308,7 +308,7 @@ We explicitly disclose and justify this characteristic:
 We have presented **MOL-X**, an open-source, property-guided molecular generation and validation platform designed to overcome the structural data bottleneck that prevents deep generative chemistry from addressing rare diseases, neglected tropical illnesses, and antimicrobial resistance.
 
 Key contributions include:
-1. **The 4-Way Cross-Domain Machine Learning Benchmark (Zero-Leakage Protocol):** A rigorous, statistically powered validation protocol with $N_\text{train}/N_\text{test} = 888/223$ zero-overlap split. The continuous VAE manifold achieves backward-transfer $R^2 = 0.9522$, demonstrating that MOL-X captures genuine pharmacological laws. The deployed discrete-scaffold pipeline achieves $R^2 = 0.1961$, with scaffold discretization identified as the current fidelity bottleneck. Forward transfer yields $R^2 = -0.8811$, reflecting the fragment-vs-drug-like domain shift that is explicitly disclosed.
+1. **The 4-Way Cross-Domain Machine Learning Benchmark:** Validation protocol with $N_\text{train}/N_\text{test} = 888/223$ row split (canonical SMILES deduplication pending). The continuous VAE manifold backward transfer is [TODO: regenerate from raw results]. The deployed discrete-scaffold pipeline achieves $R^2 = 0.1961$, with scaffold discretization identified as the current fidelity bottleneck. Forward transfer yields $R^2 = -0.8811$, reflecting the fragment-vs-drug-like domain shift that is explicitly disclosed.
 2. **$\beta$-Annealed VAE Training:** The optimal configuration (Full MOL-X + $\beta$-annealing, $\beta \to 0.1$) achieves ablation backward transfer $R^2 = 0.8850$, outperforming pure autoencoder memorization ($0.8842$) while maintaining a smooth interpolable manifold.
 3. **Democratized Access:** A fully open-source system with a web interface capable of generating, optimizing, and scoring drug candidates on personal workstations without institutional computing clusters or 3D crystallographic inputs.
 4. **Multi-Tier Guardrails:** Integration of an Applicability Domain filter (Williams plot leverage and centroid distance) and latent interpolation monotonicity guarantees.
@@ -327,7 +327,7 @@ Future development will focus on incorporating direct AutoDock Vina scoring into
 - **License:** MIT License
 - **Any Restrictions to Use by Non-Academics:** None
 
-The benchmark dataset, trained model weights, evaluation scripts, and replication routines are deposited in the GitHub repository and permanently archived on Zenodo (DOI: 10.5281/zenodo.10845219).
+The benchmark dataset, trained model weights, evaluation scripts, and replication routines are hosted in the GitHub repository (Zenodo archival DOI pending).
 
 ---
 
@@ -346,7 +346,7 @@ The author declares that they have no competing financial or non-financial inter
 This research received no external grant funding. Computational resources were provided by the Department of Computer Science and Engineering, VNR Vignana Jyothi Institute of Engineering and Technology.
 
 ### Authors' Contributions
-**YRR** conceived the study, developed the mathematical formulation of the 4-Way Benchmark, implemented the VAE and NSGA-II engines, performed statistical evaluations, and authored the manuscript.
+**YRR** conceived the study, developed the mathematical formulation of the 4-Way Benchmark, implemented the VAE and Pareto mutation search engines, performed statistical evaluations, and authored the manuscript.
 
 ### Acknowledgements
 The author gratefully acknowledges the open-source cheminformatics community and the maintainers of RDKit, PyTorch, and PDBbind for facilitating open scientific research.

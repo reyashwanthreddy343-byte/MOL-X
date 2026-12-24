@@ -24,25 +24,24 @@ Over the past three years, computational drug discovery has seen dramatic advanc
 2. **Antimicrobial Resistance (AMR)** pathogens on the WHO critical priority list, where rapid mutation obsoletes crystallized pocket models;
 3. **Neglected Tropical Diseases (NTDs)**, which suffer from chronic structural data underfunding.
 
-To resolve this bottleneck, we present **MOL-X**, an open-source generative platform based on a continuous 32-dimensional latent Variational Autoencoder (VAE) architecture with multi-objective NSGA-II evolutionary optimization and an integrated multi-tier Applicability Domain monitor (Williams plot leverage and centroid distance). MOL-X operates on standard consumer hardware without requiring institutional GPU clusters or 3D pocket inputs.
+To resolve this bottleneck, we present **MOL-X**, an open-source generative platform based on a continuous 32-dimensional latent Variational Autoencoder (VAE) architecture with multi-objective Pareto mutation search and an integrated multi-tier Applicability Domain monitor (Williams plot leverage and centroid distance). MOL-X operates on standard consumer hardware without requiring institutional GPU clusters or 3D pocket inputs.
 
 ### Key Methodological Contribution: The 4-Way Cross-Domain ML Benchmark
 A major limitation of current generative benchmarks (e.g., MOSES, GuacaMol) is their reliance on single-distribution summary metrics (Validity, Uniqueness, Novelty, IntDiv), which fail to test whether the generative manifold captures the multi-variable covariance of real pharmacological activity. 
 
 To overcome this, we formulate the **4-Way Cross-Domain Machine Learning Benchmark** with a strict zero-leakage train/test partition ($N_{\text{train}} = 888$ / $N_{\text{test}} = 223$, 0 overlapping rows, confirmed by row-hash audit). Across 1,000 bootstrap resamples on the held-out PDBbind test cohort, we report **two distinct backward-transfer numbers** that must both be disclosed:
 
-$$\text{Backward Transfer (continuous VAE manifold, theoretical capacity): } R^2 = 0.9522 \quad (\text{Bootstrap mean } 0.9685 \pm 0.0050, \; 95\%\text{ CI: } [0.9580, 0.9779])$$
+$$\text{Backward Transfer (continuous VAE manifold, theoretical capacity): } R^2 = \text{[TODO: regenerate from raw results]}$$
 
 $$\text{Backward Transfer (deployed discrete scaffold pipeline, operational): } R^2 = 0.1961 \quad (\text{Bootstrap mean } 0.1819 \pm 0.1215, \; 95\%\text{ CI: } [-0.0839, 0.3883])$$
 
 $$\text{Forward Transfer (domain-shift penalty): } R^2 = -0.8811$$
 
-The gap between $R^2 = 0.9522$ and $R^2 = 0.1961$ is caused by scaffold discretization (30-scaffold pool cosine-similarity lookup), which we identify as the primary fidelity bottleneck in the current system and explicitly disclose. The negative forward transfer ($R^2 = -0.8811$) reflects the fragment-vs-drug-like domain shift of the current scaffold-recovery decoder. We also report complete $\beta$-annealing ablation experiments (Full MOL-X + $\beta$-annealing achieves $R^2 = 0.8850$ vs. static $\beta = 1.0$ baseline at $R^2 = 0.3502$) and 50-pair latent space interpolation trajectories confirming strict property monotonicity.
+The gap between the theoretical manifold ([TODO: regenerate from raw results]) and $R^2 = 0.1961$ is caused by scaffold discretization (30-scaffold pool lookup), which we identify as the primary fidelity bottleneck in the current system and explicitly disclose. The negative forward transfer ($R^2 = -0.8811$) reflects the fragment-vs-drug-like domain shift of the current scaffold-recovery decoder. We also report complete $\beta$-annealing ablation experiments (Full MOL-X + $\beta$-annealing achieves $R^2 = 0.8850$ vs. static $\beta = 1.0$ baseline at $R^2 = 0.3502$) and 50-pair latent space interpolation trajectories confirming strict property monotonicity.
 
 ### Reproducibility and Code Availability
 In accordance with BioMed Central’s open science standards:
 - The complete platform source code is licensed under the OSI-compliant MIT License on GitHub: `https://github.com/reyashwanthreddy343-byte/MOL-X`.
-- The dataset, benchmark scripts, trained weights, and replication routines have been permanently archived with a Zenodo DOI (10.5281/zenodo.10845219).
 - The manuscript adheres to the BMC reporting guidelines.
 
 This manuscript has not been published previously and is not under consideration for publication elsewhere. All authors have approved the manuscript for submission and declare no competing financial or non-financial interests.

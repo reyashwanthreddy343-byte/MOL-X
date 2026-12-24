@@ -1,14 +1,14 @@
 """
-generator.py — Diffusion-Inspired Generative Model for the Data Paradigm
+generator.py — VAE Generative Model for the Data Paradigm
 
-This module trains a PyTorch neural network (on GPU) that learns the statistical
+This module trains a PyTorch neural network (on GPU if available, else CPU) that learns the statistical
 distribution of the original training dataset, then generates new synthetic
 molecular data that mimics those distributions — WITHOUT duplicating rows.
 
 Architecture:
-  - Variational Autoencoder (VAE) style generator
-  - Trained on GPU (CUDA) with explicit tensor operations
-  - Noise schedule simulates forward/reverse diffusion
+  - Tabular Variational Autoencoder (VAE) over 5 physicochemical features
+  - Trained on CUDA if available, otherwise CPU
+  - Standard Gaussian prior sampling z ~ N(0, I)
 
 The generated data will be statistically similar but never identical to originals.
 """
@@ -266,7 +266,7 @@ class DiffusionGenerator:
         """
         Generate synthetic molecular data by sampling from the learned latent space.
 
-        This is the reverse diffusion step: sample noise → decode → denormalize.
+        This is the VAE sampling step: sample z ~ N(0, I) → decode → denormalize.
 
         Args:
             n_samples: number of synthetic rows to generate

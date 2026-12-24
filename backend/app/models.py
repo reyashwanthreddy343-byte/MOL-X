@@ -75,7 +75,7 @@ def get_model():
             try:
                 ckpt = torch.load(model_path, map_location=_device)
                 _model.load_state_dict(ckpt["model_state_dict"])
-                print("Loaded trained PMDM GNN from weights on", _device)
+                print("Loaded trained PocketConditionedNet MLP weights on", _device)
             except Exception as e:
                 print(f"Using randomly initialized model on {_device}. Failed to load weights: {e}")
         else:

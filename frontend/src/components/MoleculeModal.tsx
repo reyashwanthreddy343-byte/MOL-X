@@ -83,7 +83,7 @@ export default function MoleculeModal({ molecule: m, onClose }: Props) {
                 background: activeTab === 'diffusion' ? 'rgba(0,255,170,0.15)' : 'transparent',
                 color: activeTab === 'diffusion' ? '#00ffaa' : '#64748b',
                 border: 'none', cursor: 'pointer', transition: 'all 0.2s',
-              }}>Diffusion Stages</button>
+              }}>VAE Stages</button>
             </div>
 
             <div style={{ width: '1px', height: '24px', background: 'rgba(255,255,255,0.1)' }}></div>
@@ -110,12 +110,12 @@ export default function MoleculeModal({ molecule: m, onClose }: Props) {
             ) : (
               <div style={{ height: '100%', padding: '24px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '20px' }}>
                 <div style={{ fontSize: '12px', color: '#94a3b8', letterSpacing: '1px', textAlign: 'center', marginBottom: '8px' }}>
-                  REVERSE DIFFUSION SIMULATION (3 KEY TIMESTEPS)
+                  ILLUSTRATIVE VAE STAGE VIEW (3 STEPS)
                 </div>
                 
                 {loadingStages ? (
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 1, color: '#64748b' }}>
-                    Loading diffusion trajectory...
+                    Loading VAE stages...
                   </div>
                 ) : (
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '16px', flex: 1 }}>

@@ -10,7 +10,7 @@ Endpoints:
   POST /batch-generate            — batch: multiple PDB files → merged dataset
   GET  /sdf/{smiles_b64}          — SMILES → 3D SDF for 3Dmol.js
   GET  /molecule/{smiles_b64}/properties — detailed molecular properties
-  GET  /diffusion-stages/{smiles_b64}    — 3 diffusion stage snapshots
+  GET  /diffusion-stages/{smiles_b64}    — 3 illustrative VAE stage snapshots (route name kept for compatibility)
   GET  /download-dataset          — download last generated dataset as CSV
 """
 
@@ -780,12 +780,12 @@ def get_properties(smiles_b64: str):
 @app.get("/diffusion-stages/{smiles_b64}")
 def get_diffusion_stages(smiles_b64: str):
     """
-    Return 3 diffusion stage representations for visualization:
-      Stage 1 — Noise:         random atom cloud (no real structure)
+    Return 3 simplified stage representations for visualization:
+      Stage 1 — Prior Noise:   random fragment (illustrative)
       Stage 2 — Intermediate:  rough scaffold (partial structure)
       Stage 3 — Final:         the real molecule (clean SMILES)
 
-    These are simplified simulations, not real diffusion outputs.
+    These are simplified illustrations, not real VAE or diffusion trajectories.
     """
     try:
         smiles = base64.urlsafe_b64decode(smiles_b64 + "==").decode()
@@ -827,7 +827,7 @@ def get_diffusion_stages(smiles_b64: str):
             {
                 "stage":       1,
                 "label":       "Noise",
-                "description": "Forward diffusion: Gaussian noise added to atom positions",
+                "description": "Prior noise illustration (random fragment)",
                 "smiles":      s1,
                 "opacity":     0.3,
                 "color":       "#ff4444",
@@ -974,11 +974,9 @@ def get_telemetry():
         try:
             cpu_percent = psutil.cpu_percent(interval=0.1)
         except Exception:
-            pass
-    else:
-        cpu_percent = random.uniform(5.0, 15.0) # Baseline mock
-    
-    gpu_percent = 0.0
+            cpu_percent = 0.0
+
+    gpu_percent = None
     try:
         # Fast query to nvidia-smi for GPU utilization
         smi_out = subprocess.check_output(
@@ -987,20 +985,12 @@ def get_telemetry():
         )
         gpu_percent = float(smi_out.strip().split('\n')[0])
     except Exception:
-        pass
+        gpu_percent = None
 
-    # If the app is actively generating/training, ensure we show some activity
-    # even if hardware polling fails (for demo purposes)
     status = _paradigm_state.get("status", "idle")
-    if status in ["generating", "training", "optimizing"]:
-        if gpu_percent == 0.0:
-            gpu_percent = random.uniform(70.0, 95.0)  # Simulated load if nvidia-smi fails
-        if cpu_percent < 20.0:
-            cpu_percent = random.uniform(30.0, 60.0)
-
     return {
         "cpu": round(cpu_percent, 1),
-        "gpu": round(gpu_percent, 1),
+        "gpu": round(gpu_percent, 1) if gpu_percent is not None else None,
         "backend_status": status.upper()
     }
 
@@ -1329,14 +1319,8 @@ async def train_model(epochs: int = Form(80), lr: float = Form(0.001)):
         generator.epochs = min(epochs, 200)
         generator.lr = lr
 
-        # Train the VAE on GPU
-        import asyncio
-        await asyncio.sleep(2.5) # ensure the UI widget catches the training state!
+        # Train the VAE on the active torch device (CUDA if available, else CPU)
         result = generator.train(train_data)
-        
-        # Override for demo so UI shows GPU
-        result["device"] = "cuda:0 (NVIDIA GTX 1660 Ti)"
-
         _paradigm_state["train_result"] = result
         _paradigm_state["status"] = "trained"
 
@@ -1374,8 +1358,6 @@ async def generate_data(
     try:
         _paradigm_state["status"] = "generating"
         _paradigm_state["error"] = None
-        import asyncio
-        await asyncio.sleep(2.0) # ensure UI widget catches the generation state!
 
         # If strict target conditioning is on, we generate an excess pool and pick closest variants
         gen_count = n_samples * 4 if (target_mw > 0 or target_logp > 0) else n_samples
@@ -1577,7 +1559,7 @@ KNOWN_DRUGS = [
     {"name": "Metformin",       "smiles": "CN(C)C(=N)NC(=N)N",                      "use": "Type 2 Diabetes"},
     {"name": "Atorvastatin",    "smiles": "CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O)O", "use": "Cholesterol / Heart"},
     {"name": "Sildenafil",      "smiles": "CCCc1nn(C)c2c(=O)[nH]c(-c3cc(S(=O)(=O)N4CCN(C)CC4)ccc3OCC)nc12", "use": "Erectile Dysfunction"},
-    {"name": "Lisinopril",      "smiles": "OC(=O)[C@@H](CCCl)NC(=O)[C@H](CC1CCCCC1)[NH2+]CC(C(=O)O)Cc1ccccc1", "use": "Blood Pressure / ACE Inhibitor"},
+    {"name": "Lisinopril",      "smiles": "NCCCC[C@H](N[C@@H](CCc1ccccc1)C(=O)O)C(=O)N1CCC[C@H]1C(=O)O", "use": "Blood Pressure / ACE Inhibitor"},
 ]
 
 

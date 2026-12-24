@@ -37,7 +37,7 @@ def compute_molecule_properties(mol):
         
         return {
             "qed": round(qed, 2),
-            "sa": round(tpsa, 1),           # Using TPSA as proxy for SA score
+            "tpsa": round(tpsa, 1),         # Topological polar surface area (previously mislabeled 'sa')
             "molecular_weight": round(mw, 2),
             "logp": round(logp, 2),
             "h_donors": int(h_donors),

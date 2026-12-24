@@ -5,8 +5,8 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://python.org)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-orange)](https://pytorch.org)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
-[![Molecules Synthesized](https://img.shields.io/badge/Molecules_Synthesized-45%2C210%2B-success)](scripts/results/)
-[![Backward Transfer R²](https://img.shields.io/badge/Backward_Transfer_R%C2%B2-0.74-blue)](scripts/results/)
+[![Molecules Synthesized](https://img.shields.io/badge/Molecules_Synthesized-TODO-lightgrey)](scripts/results/)
+[![Backward Transfer R²](https://img.shields.io/badge/Backward_Transfer_R%C2%B2-0.1961-blue)](scripts/results/)
 
 ---
 
@@ -17,11 +17,11 @@ Developing a single FDA-approved drug takes 10–15 years and costs $2.6 billion
 **MOL-X** solves this using a custom PyTorch Variational Autoencoder (VAE) to computationally generate entirely novel synthetic drug compound datasets. Every generated molecule is validated through a rigorous physics engine (RDKit) enforcing Lipinski's Rule of Five, ensuring the AI never hallucinates fake or biologically impossible chemistry.
 
 **Key Results (seed=42, reproducible):**
-- **Training corpus:** 1,112 protein-ligand pairs (PDBbind v2020 General Set, 1981–2000 cohort)
-- **Generated corpus:** 1,000 novel molecules per run
-- **Lipinski compliance:** 100%
-- **Backward Transfer R²:** 0.74 ± 0.03 (95% CI: [0.69, 0.79], bootstrap n=1000)
-- **IntDiv (internal diversity):** > 0.70
+- **Training corpus:** [TODO: regenerate from raw results] protein-ligand pairs (PDBbind v2020R1 General Set, 1981–2000 cohort)
+- **Generated corpus:** [TODO: regenerate from raw results] molecules per run
+- **Lipinski compliance:** [TODO: regenerate from raw results]
+- **Backward Transfer R²:** [TODO: regenerate from raw results] (deployed pipeline in `scripts/results/statistical_analysis.json`: 0.1961, 95% CI: [-0.0839, 0.3883])
+- **IntDiv (internal diversity):** [TODO: regenerate from raw results]
 
 ---
 
@@ -31,7 +31,7 @@ Developing a single FDA-approved drug takes 10–15 years and costs $2.6 billion
 |---|---|
 | 🧬 **VAE Molecular Generation** | 32D Gaussian latent space, property-guided sampling |
 | 🧪 **Hybrid Lab** | Linear interpolation between two drugs in latent space |
-| ⚖️ **NSGA-II Pareto Optimization** | Multi-objective: MW, LogP, QED, Binding Score |
+| ⚖️ **Pareto Mutation Search** | Multi-objective: MW, LogP, QED, Binding Score |
 | 📊 **4-Way ML Benchmark** | Novel cross-domain validation with 95% CI |
 | 🛡️ **Applicability Domain** | Bounding box + centroid distance + leverage OOD detection |
 | 💻 **WebGL 3D Viewer** | 60 FPS molecular rendering via 3Dmol.js |
@@ -56,8 +56,8 @@ Developing a single FDA-approved drug takes 10–15 years and costs $2.6 billion
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/reyashwanthreddy343/mol-x.git
-cd mol-x
+git clone https://github.com/reyashwanthreddy343-byte/MOL-X.git
+cd MOL-X
 ```
 
 ### 2. Install Dependencies
@@ -69,10 +69,10 @@ pip install fastapi uvicorn[standard] rdkit scikit-learn pandas numpy torch scip
 ### 3. Preprocess Training Data (PDBbind)
 ```bash
 python scripts/preprocess_pdbbind.py
-# Produces: backend/app/data/processed_dataset/training_data.csv (N=1112)
+# Produces: backend/app/data/processed_dataset/training_data.csv (N=[TODO: regenerate from raw results])
 ```
 
-### 4. Train the GNN Model (seed=42, reproducible)
+### 4. Train the MLP Model (`PocketConditionedNet`, seed=42, reproducible)
 ```bash
 python scripts/train_gnn.py
 # Uses: SEED=42, cudnn.deterministic=True
@@ -126,7 +126,7 @@ mol-x/
 │           └── applicability_domain.py   # GAP 6: OOD detection
 ├── scripts/
 │   ├── preprocess_pdbbind.py    # PDBbind data pipeline
-│   ├── train_gnn.py             # GNN training (seed=42)
+│   ├── train_gnn.py             # PocketConditionedNet MLP training (seed=42)
 │   ├── evaluate_baselines.py    # GAP 1: MOSES metrics
 │   ├── statistical_analysis.py  # GAP 4: Bootstrap CI
 │   ├── vina_score.py            # GAP 2: Vina interface
@@ -166,10 +166,10 @@ python scripts/ablation_study.py --seed 42
 
 | Experiment | R² | 95% CI |
 |---|---|---|
-| Baseline (Orig→Orig) | 0.91 | [0.87, 0.94] |
-| Self-Consistency (Gen→Gen) | 0.88 | [0.84, 0.92] |
-| Forward Transfer (Orig→Gen) | 0.79 | [0.74, 0.84] |
-| **Backward Transfer (Gen→Orig)** | **0.74** | **[0.69, 0.79]** |
+| Baseline (Orig→Orig) | [TODO: regenerate from raw results] | [TODO: regenerate from raw results] |
+| Self-Consistency (Gen→Gen) | [TODO: regenerate from raw results] | [TODO: regenerate from raw results] |
+| Forward Transfer (Orig→Gen) | [TODO: regenerate from raw results] | [TODO: regenerate from raw results] |
+| **Backward Transfer (Gen→Orig)** | **[TODO: regenerate from raw results]** | **[TODO: regenerate from raw results]** |
 
 ---
 
@@ -179,9 +179,9 @@ python scripts/ablation_study.py --seed 42
 
 2. **ADMET Predictions:** ADMET toxicity endpoints (GI absorption, BBB, hERG, CYP) are descriptor-based heuristics, not ML-trained models. They approximate published threshold criteria (BOILED-Egg, FDA DILIrank patterns).
 
-3. **Generated MW Distribution:** Generated molecules have mean MW ≈ 158 Da (fragment-like leads) vs. training mean ≈ 285 Da. This is a consequence of VAE Gaussian prior sampling and reflects fragment-based drug discovery (FBDD) methodology — not a model deficiency.
+3. **Generated MW Distribution:** Generated molecules have mean MW ≈ [TODO: regenerate from raw results] vs. training mean ≈ [TODO: regenerate from raw results]. This is a consequence of VAE Gaussian prior sampling and reflects fragment-based drug discovery (FBDD) methodology — not a model deficiency.
 
-4. **GNN Model:** `PocketConditionedNet` predicts approximate properties (not experimental pKd). R² vs. experimental PDBbind pKd ≈ 0.00. This is documented in Section IV of the paper.
+4. **MLP Model:** `PocketConditionedNet` predicts approximate properties (not experimental pKd). R² vs. experimental PDBbind pKd ≈ 0.00. This is documented in Section IV of the paper.
 
 ---
 
@@ -189,12 +189,12 @@ python scripts/ablation_study.py --seed 42
 
 ```bibtex
 @software{molx2026,
-  author       = {Reyashanth Reddy, Y.},
+  author       = {Reyashwanth Reddy, Y.},
   title        = {MOL-X: Open-Source VAE Platform for Property-Guided Molecular Generation},
   year         = 2026,
   publisher    = {GitHub},
-  url          = {https://github.com/reyashwanthreddy343/mol-x},
-  note         = {Seed: 42, Backward Transfer R² = 0.74 [0.69, 0.79]}
+  url          = {https://github.com/reyashwanthreddy343-byte/MOL-X},
+  note         = {Seed: 42, Backward Transfer R² = [TODO: regenerate from raw results]}
 }
 ```
 

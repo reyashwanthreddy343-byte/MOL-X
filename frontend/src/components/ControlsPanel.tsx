@@ -18,7 +18,7 @@ export default function ControlsPanel({
   targetColor,
 }: ControlsPanelProps) {
   const sliders = [
-    { label: 'Diffusion Steps', tooltip: 'More steps = higher quality, slower generation',
+    { label: 'VAE Steps', tooltip: 'More iterations = higher quality, slower generation',
       value: diffusionSteps, set: setDiffusionSteps, min: 50, max: 500, step: 10 },
     { label: 'Temperature', tooltip: 'Controls diversity. Higher = more novel structures',
       value: temperature, set: setTemperature, min: 0.3, max: 1.5, step: 0.1 },
@@ -75,7 +75,7 @@ export default function ControlsPanel({
               border: '2px solid #334155', borderTopColor: '#00ffaa',
               borderRadius: '50%', animation: 'spin 0.8s linear infinite'
             }} />
-            RUNNING DIFFUSION MODEL...
+            RUNNING VAE MODEL...
           </span>
         ) : (
           '⚗ GENERATE DRUG CANDIDATES'
