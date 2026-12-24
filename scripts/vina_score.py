@@ -43,17 +43,55 @@ try:
 except ImportError:
     MEEKO_OK = False
 
-# ── Protein Target Configs (matching backend PROTEIN_TARGETS) ──────
-PROTEIN_TARGETS = {
-    "cancer":     {"pdb_id": "1IEP", "box_center": (22.7, 10.4, 3.2), "box_size": (15, 15, 15)},
-    "alzheimers": {"pdb_id": "2B8L", "box_center": (11.5, 15.2, -2.1), "box_size": (15, 15, 15)},
-    "diabetes":   {"pdb_id": "1X70", "box_center": (3.0, 25.0, -5.0),  "box_size": (18, 18, 18)},
-    "covid":      {"pdb_id": "6LU7", "box_center": (-9.5, 12.3, 68.8), "box_size": (18, 18, 18)},
-    "hiv":        {"pdb_id": "1HVR", "box_center": (9.5, 10.0, 7.5),   "box_size": (18, 18, 18)},
-    "tb":         {"pdb_id": "2NSD", "box_center": (15.4, -5.2, 12.1), "box_size": (18, 18, 18)},
-    "malaria":    {"pdb_id": "1J3I", "box_center": (2.1, 8.5, -1.2),   "box_size": (15, 15, 15)},
-    "parkinsons": {"pdb_id": "7LI3", "box_center": (-5.3, 22.0, 8.4),  "box_size": (18, 18, 18)},
+# ── Protein Target Configs (loaded from receptors_config.json) ──────
+RECEPTOR_CONFIG_PATH = ROOT / "backend" / "app" / "data" / "receptors" / "receptors_config.json"
+
+TARGET_TO_PDB = {
+    "cancer":       "1IEP",
+    "alzheimers":   "2B8L",
+    "diabetes":     "1X70",
+    "covid":        "6LU7",
+    "hiv":          "1HVR",
+    "tb":           "2NSD",
+    "tuberculosis": "2NSD",
+    "malaria":      "1J3I",
+    "parkinsons":   "7LI3",
 }
+
+
+def load_protein_targets() -> Dict[str, Dict]:
+    """Load real co-crystal docking boxes from receptors_config.json."""
+    cfg_receptors = {}
+    if RECEPTOR_CONFIG_PATH.exists():
+        try:
+            raw = json.loads(RECEPTOR_CONFIG_PATH.read_text(encoding="utf-8"))
+            cfg_receptors = raw.get("receptors", {})
+        except Exception:
+            cfg_receptors = {}
+
+    targets: Dict[str, Dict] = {}
+    for key, pdb_id in TARGET_TO_PDB.items():
+        if pdb_id in cfg_receptors:
+            entry = cfg_receptors[pdb_id]
+            targets[key] = {
+                "pdb_id": pdb_id,
+                "name": entry.get("name", pdb_id),
+                "box_center": tuple(entry["box_center"]),
+                "box_size": tuple(entry["box_size"]),
+                "prepared": True,
+            }
+        else:
+            targets[key] = {
+                "pdb_id": pdb_id,
+                "name": pdb_id,
+                "box_center": None,
+                "box_size": None,
+                "prepared": False,
+            }
+    return targets
+
+
+PROTEIN_TARGETS = load_protein_targets()
 
 
 class RDKitFallbackScorer:
@@ -188,21 +226,18 @@ class VinaScoringInterface:
             return {"error": "Vina binary not found", "source": "error",
                     "install_guide": "https://github.com/ccsb-scripps/AutoDock-Vina/releases"}
 
-        if target not in PROTEIN_TARGETS:
+        # Reload config dynamically so freshly prepared receptors are picked up
+        targets = load_protein_targets()
+        if target not in targets:
             return {"error": f"Unknown target: {target}", "source": "error"}
 
-        cfg = PROTEIN_TARGETS[target]
+        cfg = targets[target]
         receptor_pdbqt = self.receptor_dir / f"{cfg['pdb_id']}_receptor.pdbqt"
 
-        if not receptor_pdbqt.exists():
-            return {
-                "error": f"Receptor PDBQT not found: {receptor_pdbqt}",
-                "source": "error",
-                "fix": (
-                    f"Download {cfg['pdb_id']} from PDB, prepare with "
-                    f"'obabel {cfg['pdb_id']}.pdb -O {receptor_pdbqt} -xr'"
-                )
-            }
+        if not cfg.get("prepared") or cfg.get("box_center") is None or not receptor_pdbqt.exists():
+            raise RuntimeError(
+                f"receptor_not_prepared: target '{target}' ({cfg['pdb_id']}) has no prepared receptor PDBQT/box config."
+            )
 
         try:
             with tempfile.TemporaryDirectory() as tmpdir:

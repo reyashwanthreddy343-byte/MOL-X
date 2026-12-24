@@ -53,12 +53,13 @@ _last_dataset: List[dict] = []
 # ─────────────────────────────────────────────────────────────────
 PROTEIN_TARGETS = {
     "cancer": {
-        "name": "EGFR Kinase (Cancer)",
+        "name": "ABL1 kinase (imatinib)",
         "pdb_id": "1IEP",
-        "description": "Epidermal Growth Factor Receptor - key target in lung/breast cancer",
-        "known_drugs": ["Erlotinib", "Gefitinib", "Osimertinib"],
-        "binding_pocket": "ATP binding site, hydrophobic pocket",
+        "description": "ABL1 tyrosine kinase co-crystallized with imatinib (PDB: 1IEP)",
+        "known_drugs": ["Imatinib", "Dasatinib", "Nilotinib"],
+        "binding_pocket": "ATP binding site (imatinib-bound DFG-out pocket)",
         "target_affinity_range": (-12.0, -7.0),
+        "available": True,
         "color": "#ff6b6b"
     },
     "alzheimers": {
@@ -98,30 +99,33 @@ PROTEIN_TARGETS = {
         "color": "#f97316"
     },
     "tuberculosis": {
-        "name": "InhA Reductase (Tuberculosis)",
+        "name": "InhA Reductase (Tuberculosis) — not available",
         "pdb_id": "2NSD",
-        "description": "Enoyl-ACP reductase - mycobacterial fatty acid synthesis",
+        "description": "Enoyl-ACP reductase — receptor not prepared locally (not available)",
         "known_drugs": ["Isoniazid", "Ethionamide"],
         "binding_pocket": "NAD+ binding site",
         "target_affinity_range": (-10.0, -5.5),
+        "available": False,
         "color": "#6ee7b7"
     },
     "malaria": {
-        "name": "PfDHFR (Malaria)",
+        "name": "PfDHFR (Malaria) — not available",
         "pdb_id": "1J3I",
-        "description": "Plasmodium falciparum dihydrofolate reductase",
+        "description": "Plasmodium falciparum dihydrofolate reductase — receptor not prepared locally (not available)",
         "known_drugs": ["Pyrimethamine", "Cycloguanil"],
         "binding_pocket": "Folate binding site",
         "target_affinity_range": (-9.5, -5.0),
+        "available": False,
         "color": "#67e8f9"
     },
     "parkinsons": {
-        "name": "LRRK2 Kinase (Parkinson's)",
+        "name": "LRRK2 Kinase (Parkinson's) — not available",
         "pdb_id": "7LI3",
-        "description": "Leucine-rich repeat kinase 2 - mutated in familial Parkinson's",
+        "description": "Leucine-rich repeat kinase 2 — receptor not prepared locally (not available)",
         "known_drugs": ["MLi-2", "PF-06447475"],
         "binding_pocket": "DFG-out inactive conformation",
         "target_affinity_range": (-11.0, -7.0),
+        "available": False,
         "color": "#818cf8"
     }
 }
@@ -545,19 +549,23 @@ def root():
 
 @app.get("/targets")
 def get_targets():
-    """Return all available protein targets."""
-    return {
-        "targets": {
-            k: {
-                "name":        v["name"],
-                "pdb_id":      v["pdb_id"],
-                "description": v["description"],
-                "known_drugs": v["known_drugs"],
-                "color":       v["color"],
-            }
-            for k, v in PROTEIN_TARGETS.items()
+    """Return all available protein targets with real receptor availability status."""
+    from pathlib import Path
+    rec_dir = Path(os.path.dirname(__file__)) / "data" / "receptors"
+    out = {}
+    for k, v in PROTEIN_TARGETS.items():
+        rec_file = rec_dir / f"{v['pdb_id']}_receptor.pdbqt"
+        is_avail = bool(v.get("available", True) and rec_file.exists())
+        out[k] = {
+            "name":        v["name"],
+            "pdb_id":      v["pdb_id"],
+            "description": v["description"],
+            "known_drugs": v["known_drugs"],
+            "color":       v["color"],
+            "available":   is_avail,
+            "status":      "available" if is_avail else "not available",
         }
-    }
+    return {"targets": out}
 
 
 @app.post("/upload")

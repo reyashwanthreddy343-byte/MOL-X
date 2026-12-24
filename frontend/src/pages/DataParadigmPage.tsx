@@ -513,7 +513,7 @@ export default function DataParadigmPage() {
         <div>
           <div style={{ fontSize:'10px', color:'#475569', letterSpacing:'3px', marginBottom:'8px', textTransform: 'uppercase' }}>Generative Pipeline</div>
           <h2 style={{ fontSize:'32px', fontWeight:'800', margin:'0 0 6px', background: 'linear-gradient(135deg, #a78bfa, #60a5fa)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Generate</h2>
-          <p style={{ color:'#475569', margin:0, fontSize:'13px', maxWidth: '480px', lineHeight: '1.6' }}>Train → Generate → Validate — a complete AI drug synthesis pipeline.</p>
+          <p style={{ color:'#475569', margin:0, fontSize:'13px', maxWidth: '560px', lineHeight: '1.6' }}>Train → Generate → Validate — <span style={{ color:'#fbbf24' }}>Demo only (30-scaffold tabular VAE), not the benchmarked SELFIES GRU VAE in <code>scripts/results_v2/</code>.</span></p>
         </div>
         
         <HardwareTelemetry />

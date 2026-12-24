@@ -49,7 +49,7 @@ def score_binding_with_provenance(smiles: str, target: str = "cancer") -> Dict[s
     scorer = get_live_vina_scorer()
     
     if scorer is not None and isinstance(scorer, VinaScoringInterface) and scorer.available:
-        # Attempt real Vina docking
+        # Attempt real Vina docking (let receptor_not_prepared raise explicitly — NO silent fallback!)
         res = scorer.score_smiles(smiles, target=target)
         if "vina_score_kcal_mol" in res:
             return {

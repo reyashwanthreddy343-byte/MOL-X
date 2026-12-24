@@ -154,9 +154,12 @@ export default function UploadPDB({
       {/* Info */}
       <div style={{ fontSize: '11px', color: '#334155', lineHeight: 1.6 }}>
         <div style={{ color: '#475569', fontWeight: '600', marginBottom: '4px' }}>Example PDB IDs (rcsb.org)</div>
-        <div>1IEP · EGFR · Cancer</div>
+        <div>1IEP · ABL1 kinase (imatinib) · Cancer</div>
         <div>6LU7 · Mpro · COVID-19</div>
         <div>2B8L · BACE1 · Alzheimer's</div>
+        <div>1X70 · DPP-4 · Diabetes</div>
+        <div>1HVR · HIV-1 Protease · HIV</div>
+        <div style={{ color: '#64748b' }}>1J3I / 2NSD / 7LI3 · not available (receptor not prepared)</div>
       </div>
     </div>
   );

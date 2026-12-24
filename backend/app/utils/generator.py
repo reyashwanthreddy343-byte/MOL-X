@@ -1,16 +1,10 @@
 """
-generator.py — VAE Generative Model for the Data Paradigm
+generator.py — DEMO ONLY tabular VAE (NOT the benchmarked model)
 
-This module trains a PyTorch neural network (on GPU if available, else CPU) that learns the statistical
-distribution of the original training dataset, then generates new synthetic
-molecular data that mimics those distributions — WITHOUT duplicating rows.
-
-Architecture:
-  - Tabular Variational Autoencoder (VAE) over 5 physicochemical features
-  - Trained on CUDA if available, otherwise CPU
-  - Standard Gaussian prior sampling z ~ N(0, I)
-
-The generated data will be statistically similar but never identical to originals.
+WARNING: This module is for interactive UI demonstration ONLY. It uses a
+5-feature tabular MLP mapped to a 30-SMILES hardcoded SCAFFOLD_POOL and is
+NOT the benchmarked SELFIES GRU VAE reported in the paper/README (see
+scripts/train_vae_v3.py and scripts/results_v2/generator_v3.json).
 """
 
 import random

@@ -1,0 +1,32 @@
+{
+  "note": "Bootstrap 95% CIs only for uncertainty. Hypothesis test is a single molecule-level paired Wilcoxon test on held-out test absolute errors (NOT on bootstrap resamples).",
+  "seed": 42,
+  "n_test_molecules": 992,
+  "n_bootstrap": 1000,
+  "rf_test_metrics": {
+    "rmse": 1.5438,
+    "mae": 1.229,
+    "pearson_r": 0.5654
+  },
+  "train_mean_baseline_test": {
+    "rmse": 1.8659,
+    "mae": 1.5088
+  },
+  "bootstrap_95_ci_rf": {
+    "rmse": [
+      1.475,
+      1.6087
+    ],
+    "pearson_r": [
+      0.5205,
+      0.6063
+    ]
+  },
+  "paired_wilcoxon_abs_error_rf_vs_mean": {
+    "n_pairs": 992,
+    "statistic": 139770.5,
+    "p_value": 3.984e-32,
+    "median_err_rf": 1.0192,
+    "median_err_mean": 1.2787
+  }
+}

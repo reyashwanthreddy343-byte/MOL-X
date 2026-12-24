@@ -1,0 +1,49 @@
+{
+  "checkpoint": "scripts/results_v2/vae_v3_seed0.pt",
+  "n_pairs": 20,
+  "decoding": "greedy",
+  "overall_validity": 1.0,
+  "pairs_with_changing_molecules": 20,
+  "by_alpha": [
+    {
+      "alpha": 0.0,
+      "validity": 1.0,
+      "unique_smiles": 17,
+      "mean_mw": 757.43,
+      "mean_logp": 14.826,
+      "mean_qed": 0.2771
+    },
+    {
+      "alpha": 0.25,
+      "validity": 1.0,
+      "unique_smiles": 17,
+      "mean_mw": 767.46,
+      "mean_logp": 15.5513,
+      "mean_qed": 0.271
+    },
+    {
+      "alpha": 0.5,
+      "validity": 1.0,
+      "unique_smiles": 16,
+      "mean_mw": 824.85,
+      "mean_logp": 18.5514,
+      "mean_qed": 0.2412
+    },
+    {
+      "alpha": 0.75,
+      "validity": 1.0,
+      "unique_smiles": 19,
+      "mean_mw": 632.07,
+      "mean_logp": 11.3913,
+      "mean_qed": 0.3587
+    },
+    {
+      "alpha": 1.0,
+      "validity": 1.0,
+      "unique_smiles": 19,
+      "mean_mw": 610.04,
+      "mean_logp": 10.1741,
+      "mean_qed": 0.3899
+    }
+  ]
+}

@@ -1,100 +1,55 @@
 """
 scripts/verify_model.py
-Run after training to confirm everything works end-to-end.
-python scripts/verify_model.py
+=======================
+Quick environment and artifact verification script (replaces broken
+legacy diffusion_simulator import).
 """
 
+from __future__ import annotations
+
+import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).parent.parent
-sys.path.insert(0, str(ROOT / "backend"))
-
-print("=" * 50)
-print("MOL-X Environment + Model Verification")
-print("=" * 50)
-
-# 1. PyTorch + GPU
-try:
-    import torch
-    print(f"✓ PyTorch: {torch.__version__}")
-    print(f"✓ CUDA available: {torch.cuda.is_available()}")
-    if torch.cuda.is_available():
-        print(f"✓ GPU: {torch.cuda.get_device_name(0)}")
-        print(f"✓ VRAM: {torch.cuda.get_device_properties(0).total_memory / 1e9:.1f} GB")
-except ImportError:
-    print("✗ PyTorch not found")
-
-# 2. RDKit
-try:
-    from rdkit import Chem
-    from rdkit.Chem import QED
-    mol = Chem.MolFromSmiles("CC(=O)Nc1ccc(O)cc1")
-    print(f"✓ RDKit OK | Test QED: {round(QED.qed(mol), 3)}")
-except ImportError:
-    print("✗ RDKit not found")
-
-# 3. NumPy (DLL fix check)
-try:
-    import numpy as np
-    a = np.array([1.0, 2.0, 3.0])
-    print(f"✓ NumPy: {np.__version__}")
-except Exception as e:
-    print(f"⚠ NumPy issue: {e}")
-    print("  Fix: conda install numpy=1.24 -c conda-forge")
-
-# 4. Model files
-model_pt    = ROOT / "backend" / "app" / "models" / "gnn_model.pt"
-config_json = ROOT / "backend" / "app" / "models" / "model_config.json"
-scaler_pkl  = ROOT / "backend" / "app" / "models" / "scaler.pkl"
-
-if model_pt.exists():
-    print(f"✓ Trained model found: {model_pt}")
-    ckpt = torch.load(model_pt, map_location="cpu")
-    print(f"  Trained at epoch: {ckpt['epoch']}")
-    print(f"  Val loss: {ckpt['val_loss']:.4f}")
-else:
-    print(f"⚠ Model not trained yet: {model_pt}")
-    print("  Run: python scripts/preprocess_pdbbind.py")
-    print("  Then: python scripts/train_gnn.py")
-
-# 5. Training data
-train_csv = ROOT / "backend" / "app" / "data" / "processed_dataset" / "training_data.csv"
-if train_csv.exists():
-    import pandas as pd
-    df = pd.read_csv(train_csv)
-    print(f"✓ Training data: {len(df)} molecules")
-else:
-    print(f"⚠ Training data not found. Run preprocess_pdbbind.py")
-
-# 6. Test full generation pipeline
-print("\nTesting generation pipeline...")
-try:
-    sys.path.insert(0, str(ROOT / "backend" / "app" / "utils"))
-    from diffusion_simulator import generate_molecules
-    mols = generate_molecules(n=3, temperature=0.8, diversity=0.7)
-    print(f"✓ Generated {len(mols)} test molecules")
-    for m in mols:
-        print(f"  {m['id']} | QED:{m['qed']} | Affinity:{m['binding_affinity']} | Scored by: {m.get('scored_by','?')}")
-except Exception as e:
-    print(f"✗ Generation failed: {e}")
-
-print("\n" + "=" * 50)
-print("If all ✓ → run backend: uvicorn app.main:app --reload")
-print("=" * 50)
+ROOT = Path(__file__).resolve().parent.parent
 
 
-# ─────────────────────────────────────────────────────────────────
-# NUMPY DLL FIX (common issue on Windows with pmdm env)
-# If you see: DLL load failed while importing _multiarray_umath
-# Run this script with --fix flag:
-#   python scripts/verify_model.py --fix
-# ─────────────────────────────────────────────────────────────────
-if "--fix" in sys.argv:
-    import subprocess
-    print("\nApplying NumPy DLL fix...")
-    subprocess.run([
-        sys.executable, "-m", "pip", "install",
-        "numpy==1.24.4", "--force-reinstall"
-    ])
-    print("Done. Restart terminal and try again.")
+def check(label: str, ok: bool, detail: str = "") -> None:
+    icon = "OK" if ok else "MISSING"
+    print(f"[{icon:<7}] {label}{(': ' + detail) if detail else ''}")
+
+
+def main() -> None:
+    print("=" * 60)
+    print("MOL-X Environment & v2/v3 Artifact Verification")
+    print("=" * 60)
+
+    for pkg in ("torch", "rdkit", "sklearn", "scipy", "pandas", "numpy", "selfies", "meeko"):
+        try:
+            m = __import__(pkg)
+            check(f"package {pkg}", True, getattr(m, "__version__", "installed"))
+        except ImportError:
+            check(f"package {pkg}", False, "not installed")
+
+    artifacts = [
+        ROOT / "backend" / "app" / "data" / "processed_v2" / "split_report.json",
+        ROOT / "backend" / "app" / "data" / "receptors" / "receptors_config.json",
+        ROOT / "tools" / "vina" / "vina.exe",
+        ROOT / "scripts" / "results_v2" / "redocking.json",
+        ROOT / "scripts" / "results_v2" / "scorer.json",
+        ROOT / "scripts" / "results_v2" / "generator_v3.json",
+        ROOT / "scripts" / "results_v2" / "vae_v3_seed0.pt",
+    ]
+    for p in artifacts:
+        check(str(p.relative_to(ROOT).as_posix()), p.exists())
+
+    sr = ROOT / "backend" / "app" / "data" / "processed_v2" / "split_report.json"
+    if sr.exists():
+        rep = json.loads(sr.read_text(encoding="utf-8"))
+        check("processed_v2 leakage check passed", bool(rep["leakage_check"]["passed"]))
+
+    sys.exit(0)
+
+
+if __name__ == "__main__":
+    main()

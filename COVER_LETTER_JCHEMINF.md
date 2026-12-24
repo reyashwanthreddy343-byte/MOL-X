@@ -50,11 +50,12 @@ Thank you for your time and consideration of our work. We look forward to hearin
 
 Sincerely,
 
-**Y. Reyashwanth Reddy**  
-Department of Computer Science and Engineering  
-VNR Vignana Jyothi Institute of Engineering and Technology  
-Hyderabad, 500090, Telangana, India  
+**Mandadi Yeshwanth Reddy** *(corresponding author)*  
+**Madichetty Manoj Srivathsal**  
+Keshav Memorial Engineering College, Hyderabad (Department: [TODO confirm])  
+Supervisor: Prof. Balarama Murthy [designation TODO]  
 Email: reyashwanthreddy343@gmail.com  
+Repository: https://github.com/reyashwanthreddy343-byte/MOL-X  
 
 ---
 

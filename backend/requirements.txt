@@ -1,14 +1,18 @@
-fastapi
-uvicorn[standard]
-python-multipart
-rdkit
-biopython
-pandas
-numpy
-torch
-tqdm
-scikit-learn
-scipy
-meeko
-gemmi
-psutil
+# Environment: Python 3.14.3 on Windows-11-10.0.26300-SP0
+# Exact installed versions captured via `pip freeze` (2026-12-24)
+fastapi==0.136.0
+gemmi==0.7.5
+meeko==0.8.0
+numpy==2.4.6
+pandas==3.0.3
+python-multipart==0.0.26
+rdkit==2026.3.1
+scikit-learn==1.8.0
+scipy==1.17.1
+selfies==2.2.0
+torch==2.10.0
+tqdm==4.67.3
+uvicorn==0.45.0
+# Optional (not currently installed in this environment):
+# biopython
+# psutil

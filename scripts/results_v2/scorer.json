@@ -1,0 +1,597 @@
+{
+  "task": "Predict experimental pAff (-log10 molar Kd/Ki) from ligand SMILES only",
+  "dataset": {
+    "dir": "backend/app/data/processed_v2",
+    "split": "Bemis-Murcko scaffold split (80/10/10, seed=42, zero overlap)",
+    "train_rows": 7971,
+    "val_rows": 997,
+    "test_rows": 992
+  },
+  "features": {
+    "type": "Morgan Fingerprint",
+    "radius": 2,
+    "n_bits": 2048
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "device": "cpu",
+  "runtime_seconds": 336.5,
+  "models": {
+    "train_mean_baseline": {
+      "train_mean_pAff": 6.1853,
+      "val_metrics": {
+        "pearson_r": NaN,
+        "spearman_rho": NaN,
+        "rmse": 1.7934,
+        "mae": 1.4346
+      },
+      "test_metrics": {
+        "pearson_r": NaN,
+        "spearman_rho": NaN,
+        "rmse": 1.8659,
+        "mae": 1.5088
+      }
+    },
+    "random_forest": {
+      "selected_params": {
+        "n_estimators": 200,
+        "max_depth": null,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt"
+      },
+      "tuning_log_val_only": [
+        {
+          "params": {
+            "n_estimators": 200,
+            "max_depth": 20,
+            "min_samples_leaf": 2,
+            "max_features": "sqrt"
+          },
+          "val_metrics": {
+            "pearson_r": 0.5659,
+            "spearman_rho": 0.5135,
+            "rmse": 1.5206,
+            "mae": 1.208
+          }
+        },
+        {
+          "params": {
+            "n_estimators": 200,
+            "max_depth": null,
+            "min_samples_leaf": 2,
+            "max_features": "sqrt"
+          },
+          "val_metrics": {
+            "pearson_r": 0.5734,
+            "spearman_rho": 0.5216,
+            "rmse": 1.5079,
+            "mae": 1.1966
+          }
+        },
+        {
+          "params": {
+            "n_estimators": 200,
+            "max_depth": null,
+            "min_samples_leaf": 1,
+            "max_features": 0.3
+          },
+          "val_metrics": {
+            "pearson_r": 0.5488,
+            "spearman_rho": 0.4798,
+            "rmse": 1.5233,
+            "mae": 1.2069
+          }
+        }
+      ],
+      "val_per_seed": [
+        {
+          "pearson_r": 0.5734,
+          "spearman_rho": 0.5216,
+          "rmse": 1.5079,
+          "mae": 1.1966
+        },
+        {
+          "pearson_r": 0.5817,
+          "spearman_rho": 0.5153,
+          "rmse": 1.4947,
+          "mae": 1.1856
+        },
+        {
+          "pearson_r": 0.5816,
+          "spearman_rho": 0.528,
+          "rmse": 1.4946,
+          "mae": 1.1834
+        },
+        {
+          "pearson_r": 0.5803,
+          "spearman_rho": 0.5168,
+          "rmse": 1.5025,
+          "mae": 1.1938
+        },
+        {
+          "pearson_r": 0.5661,
+          "spearman_rho": 0.5025,
+          "rmse": 1.5171,
+          "mae": 1.202
+        }
+      ],
+      "test_summary": {
+        "pearson_r": {
+          "mean": 0.5669,
+          "std": 0.0034,
+          "per_seed": [
+            0.5642,
+            0.5725,
+            0.5676,
+            0.5661,
+            0.5643
+          ]
+        },
+        "spearman_rho": {
+          "mean": 0.5596,
+          "std": 0.0034,
+          "per_seed": [
+            0.5566,
+            0.5642,
+            0.5591,
+            0.5618,
+            0.5563
+          ]
+        },
+        "rmse": {
+          "mean": 1.5407,
+          "std": 0.0041,
+          "per_seed": [
+            1.5437,
+            1.5345,
+            1.5388,
+            1.5424,
+            1.5443
+          ]
+        },
+        "mae": {
+          "mean": 1.2248,
+          "std": 0.0027,
+          "per_seed": [
+            1.2249,
+            1.2226,
+            1.2234,
+            1.2237,
+            1.2295
+          ]
+        }
+      },
+      "test_per_seed": [
+        {
+          "pearson_r": 0.5642,
+          "spearman_rho": 0.5566,
+          "rmse": 1.5437,
+          "mae": 1.2249
+        },
+        {
+          "pearson_r": 0.5725,
+          "spearman_rho": 0.5642,
+          "rmse": 1.5345,
+          "mae": 1.2226
+        },
+        {
+          "pearson_r": 0.5676,
+          "spearman_rho": 0.5591,
+          "rmse": 1.5388,
+          "mae": 1.2234
+        },
+        {
+          "pearson_r": 0.5661,
+          "spearman_rho": 0.5618,
+          "rmse": 1.5424,
+          "mae": 1.2237
+        },
+        {
+          "pearson_r": 0.5643,
+          "spearman_rho": 0.5563,
+          "rmse": 1.5443,
+          "mae": 1.2295
+        }
+      ]
+    },
+    "pocket_conditioned_mlp_ligand_only": {
+      "architecture": "PocketConditionedNet(pocket_dim=8 [zeros], mol_dim=2048, output_dim=1)",
+      "selected_params": {
+        "hidden": 512,
+        "dropout": 0.4,
+        "lr": 0.0005,
+        "weight_decay": 0.001
+      },
+      "best_epochs_per_seed": [
+        14,
+        7,
+        5,
+        8,
+        2
+      ],
+      "tuning_log_val_only": [
+        {
+          "params": {
+            "hidden": 512,
+            "dropout": 0.3,
+            "lr": 0.001,
+            "weight_decay": 0.0001
+          },
+          "best_epoch": 2,
+          "val_metrics": {
+            "pearson_r": 0.579,
+            "spearman_rho": 0.5404,
+            "rmse": 1.4555,
+            "mae": 1.1387
+          }
+        },
+        {
+          "params": {
+            "hidden": 512,
+            "dropout": 0.4,
+            "lr": 0.0005,
+            "weight_decay": 0.001
+          },
+          "best_epoch": 14,
+          "val_metrics": {
+            "pearson_r": 0.5838,
+            "spearman_rho": 0.5272,
+            "rmse": 1.4418,
+            "mae": 1.13
+          }
+        },
+        {
+          "params": {
+            "hidden": 256,
+            "dropout": 0.4,
+            "lr": 0.0005,
+            "weight_decay": 0.001
+          },
+          "best_epoch": 6,
+          "val_metrics": {
+            "pearson_r": 0.5762,
+            "spearman_rho": 0.5268,
+            "rmse": 1.4571,
+            "mae": 1.1374
+          }
+        }
+      ],
+      "val_per_seed": [
+        {
+          "pearson_r": 0.5838,
+          "spearman_rho": 0.5272,
+          "rmse": 1.4418,
+          "mae": 1.13
+        },
+        {
+          "pearson_r": 0.583,
+          "spearman_rho": 0.5404,
+          "rmse": 1.4475,
+          "mae": 1.1343
+        },
+        {
+          "pearson_r": 0.59,
+          "spearman_rho": 0.556,
+          "rmse": 1.4396,
+          "mae": 1.1291
+        },
+        {
+          "pearson_r": 0.5938,
+          "spearman_rho": 0.5329,
+          "rmse": 1.4348,
+          "mae": 1.1296
+        },
+        {
+          "pearson_r": 0.576,
+          "spearman_rho": 0.5354,
+          "rmse": 1.4503,
+          "mae": 1.1407
+        }
+      ],
+      "test_summary": {
+        "pearson_r": {
+          "mean": 0.5218,
+          "std": 0.0077,
+          "per_seed": [
+            0.524,
+            0.5132,
+            0.5142,
+            0.5287,
+            0.529
+          ]
+        },
+        "spearman_rho": {
+          "mean": 0.4968,
+          "std": 0.0096,
+          "per_seed": [
+            0.4868,
+            0.491,
+            0.4925,
+            0.5096,
+            0.504
+          ]
+        },
+        "rmse": {
+          "mean": 1.593,
+          "std": 0.0174,
+          "per_seed": [
+            1.5979,
+            1.6084,
+            1.6047,
+            1.5889,
+            1.5649
+          ]
+        },
+        "mae": {
+          "mean": 1.261,
+          "std": 0.0108,
+          "per_seed": [
+            1.2673,
+            1.2723,
+            1.2666,
+            1.2496,
+            1.2494
+          ]
+        }
+      },
+      "test_per_seed": [
+        {
+          "pearson_r": 0.524,
+          "spearman_rho": 0.4868,
+          "rmse": 1.5979,
+          "mae": 1.2673
+        },
+        {
+          "pearson_r": 0.5132,
+          "spearman_rho": 0.491,
+          "rmse": 1.6084,
+          "mae": 1.2723
+        },
+        {
+          "pearson_r": 0.5142,
+          "spearman_rho": 0.4925,
+          "rmse": 1.6047,
+          "mae": 1.2666
+        },
+        {
+          "pearson_r": 0.5287,
+          "spearman_rho": 0.5096,
+          "rmse": 1.5889,
+          "mae": 1.2496
+        },
+        {
+          "pearson_r": 0.529,
+          "spearman_rho": 0.504,
+          "rmse": 1.5649,
+          "mae": 1.2494
+        }
+      ]
+    }
+  },
+  "high_pAff_gt_12_review": {
+    "count": 24,
+    "rows": [
+      {
+        "split": "train",
+        "pdb_id": "1avd",
+        "pAff": 15.0,
+        "affinity_type": "Kd",
+        "resolution": "2.70",
+        "year": 1994,
+        "smiles": "O=C([O-])CCCC[C@@H]1SC[C@@H]2NC(=O)N[C@@H]21"
+      },
+      {
+        "split": "train",
+        "pdb_id": "1eol",
+        "pAff": 13.4202,
+        "affinity_type": "Ki",
+        "resolution": "2.10",
+        "year": 2000,
+        "smiles": "CCCC[C@H](NC(=O)[C@H]1CCCCN1C(=O)[C@H](CCCNC(N)=[NH2+])NS(=O)(=O)c1ccc(C(C)(C)C)cc1)C(=O)NCCCCCCCCCCCC(=O)N[C@@H](CC(=O)[O-])C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)N[C@@H](CCC(=O)[O-])C(=O)N1CCC[C@H]1C(=O)N[C@H](C(=O)N1CCC[C@H]1C(=O)N[C@@H](CCC(=O)[O-])C(=O)N[C@@H](CCC(=O)[O-])C(=O)N[C@@H](C)C(=O)N[C@@H](C)C(=O)[O-])[C@@H](C)CC"
+      },
+      {
+        "split": "train",
+        "pdb_id": "1rbo",
+        "pAff": 12.7212,
+        "affinity_type": "Kd",
+        "resolution": "2.30",
+        "year": 1997,
+        "smiles": "O=C([O-])[C@@](O)(COP(=O)([O-])[O-])[C@@H](O)[C@H](O)COP(=O)([O-])[O-]"
+      },
+      {
+        "split": "train",
+        "pdb_id": "1stp",
+        "pAff": 13.3979,
+        "affinity_type": "Kd",
+        "resolution": "2.60",
+        "year": 1992,
+        "smiles": "O=C([O-])CCCC[C@@H]1SC[C@@H]2NC(=O)N[C@@H]21"
+      },
+      {
+        "split": "train",
+        "pdb_id": "2ada",
+        "pAff": 13.0,
+        "affinity_type": "Ki",
+        "resolution": "2.40",
+        "year": 1995,
+        "smiles": "O=c1[nH]cnc2c1ncn2[C@@H]1O[C@H](CO)[C@@H](O)[C@H]1O"
+      },
+      {
+        "split": "train",
+        "pdb_id": "2avi",
+        "pAff": 15.2218,
+        "affinity_type": "Kd",
+        "resolution": "3.00",
+        "year": 1993,
+        "smiles": "O=C([O-])CCCC[C@@H]1SC[C@@H]2NC(=O)N[C@@H]21"
+      },
+      {
+        "split": "train",
+        "pdb_id": "2c1q",
+        "pAff": 13.0,
+        "affinity_type": "Kd",
+        "resolution": "2.10",
+        "year": 2007,
+        "smiles": "O=C([O-])CCCC[C@@H]1SC[C@@H]2NC(=O)N[C@@H]21"
+      },
+      {
+        "split": "train",
+        "pdb_id": "2f01",
+        "pAff": 13.0,
+        "affinity_type": "Kd",
+        "resolution": "0.85",
+        "year": 2005,
+        "smiles": "O=C([O-])CCCC[C@@H]1SC[C@@H]2NC(=O)N[C@@H]21"
+      },
+      {
+        "split": "train",
+        "pdb_id": "2gh7",
+        "pAff": 13.0,
+        "affinity_type": "Kd",
+        "resolution": "1.00",
+        "year": 2006,
+        "smiles": "O=C([O-])CCCC[C@@H]1SC[C@@H]2NC(=O)N[C@@H]21"
+      },
+      {
+        "split": "train",
+        "pdb_id": "2i0d",
+        "pAff": 12.0969,
+        "affinity_type": "Ki",
+        "resolution": "1.95",
+        "year": 2006,
+        "smiles": "COc1ccc(S(=O)(=O)N(CC(C)C)C[C@@H](O)[C@H](Cc2ccccc2)NC(=O)[C@@H]2CN(c3cccc(C(C)=O)c3)C(=O)O2)cc1"
+      },
+      {
+        "split": "train",
+        "pdb_id": "2uyw",
+        "pAff": 13.0,
+        "affinity_type": "Kd",
+        "resolution": "1.70",
+        "year": 2008,
+        "smiles": "O=C([O-])CCCC[C@@H]1SC[C@@H]2NC(=O)N[C@@H]21"
+      },
+      {
+        "split": "train",
+        "pdb_id": "2xuf",
+        "pAff": 14.3872,
+        "affinity_type": "Kd",
+        "resolution": "2.55",
+        "year": 2010,
+        "smiles": "Nc1ccc2c(c1)c(-c1ccccc1)[n+](CCCCCCc1cn(CCNc3c4ccccc4[nH+]c4ccccc34)nn1)c1cc(N)ccc21"
+      },
+      {
+        "split": "train",
+        "pdb_id": "2xui",
+        "pAff": 15.0,
+        "affinity_type": "Kd",
+        "resolution": "2.60",
+        "year": 2010,
+        "smiles": "Nc1ccc2c(c1)c(-c1ccccc1)[n+](CCCCCCc1cnnn1CCNc1c3ccccc3[nH+]c3ccccc13)c1cc(N)ccc21"
+      },
+      {
+        "split": "train",
+        "pdb_id": "2xup",
+        "pAff": 12.3872,
+        "affinity_type": "Kd",
+        "resolution": "2.70",
+        "year": 2010,
+        "smiles": "Nc1ccc2c(c1)c(-c1ccccc1)[n+](CCCCCCc1cnnn1CCNc1c3ccccc3[nH+]c3ccccc13)c1cc(N)ccc21"
+      },
+      {
+        "split": "train",
+        "pdb_id": "3o9b",
+        "pAff": 12.301,
+        "affinity_type": "Ki",
+        "resolution": "1.50",
+        "year": 2011,
+        "smiles": "CC[C@H](C)CN(C[C@@H](O)[C@H](Cc1ccccc1)NC(=O)O[C@H]1CO[C@H]2OCC[C@H]21)S(=O)(=O)c1ccc(CO)cc1"
+      },
+      {
+        "split": "train",
+        "pdb_id": "3o9c",
+        "pAff": 12.0458,
+        "affinity_type": "Ki",
+        "resolution": "1.85",
+        "year": 2011,
+        "smiles": "CC[C@H](C)CN(C[C@@H](O)[C@H](Cc1ccccc1)NC(=O)O[C@H]1CO[C@H]2OCC[C@H]21)S(=O)(=O)c1ccc2c(c1)OCO2"
+      },
+      {
+        "split": "train",
+        "pdb_id": "3o9f",
+        "pAff": 12.699,
+        "affinity_type": "Ki",
+        "resolution": "1.70",
+        "year": 2011,
+        "smiles": "CCC(CC)CN(C[C@@H](O)[C@H](Cc1ccccc1)NC(=O)O[C@H]1CO[C@H]2OCC[C@H]21)S(=O)(=O)c1ccc(OC)cc1"
+      },
+      {
+        "split": "train",
+        "pdb_id": "3o9g",
+        "pAff": 12.301,
+        "affinity_type": "Ki",
+        "resolution": "1.65",
+        "year": 2011,
+        "smiles": "CCC(CC)CN(C[C@@H](O)[C@H](Cc1ccccc1)NC(=O)O[C@H]1CO[C@H]2OCC[C@H]21)S(=O)(=O)c1ccc(CO)cc1"
+      },
+      {
+        "split": "train",
+        "pdb_id": "3o9h",
+        "pAff": 12.0969,
+        "affinity_type": "Ki",
+        "resolution": "1.70",
+        "year": 2011,
+        "smiles": "CCC(CC)CN(C[C@@H](O)[C@H](Cc1ccccc1)NC(=O)O[C@H]1CO[C@H]2OCC[C@H]21)S(=O)(=O)c1ccc2c(c1)OCO2"
+      },
+      {
+        "split": "train",
+        "pdb_id": "4wkc",
+        "pAff": 12.6778,
+        "affinity_type": "Ki",
+        "resolution": "1.64",
+        "year": 2015,
+        "smiles": "CCCCSC[C@H]1C[N@@H+](Cc2c[nH]c3c(N)ncnc23)C[C@@H]1O"
+      },
+      {
+        "split": "train",
+        "pdb_id": "7cpa",
+        "pAff": 13.9586,
+        "affinity_type": "Ki",
+        "resolution": "2.00",
+        "year": 1994,
+        "smiles": "CC(C)[C@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)OCc1ccccc1)[P@@](=O)([O-])O[C@@H](Cc1ccccc1)C(=O)[O-]"
+      },
+      {
+        "split": "val",
+        "pdb_id": "1eoj",
+        "pAff": 13.7696,
+        "affinity_type": "Ki",
+        "resolution": "2.10",
+        "year": 2000,
+        "smiles": "CC[C@H](C)[C@H](NC(=O)[C@@H]1CCCN1C(=O)[C@H](CCC(=O)[O-])NC(=O)[C@H](Cc1ccc(O)cc1)NC(=O)[C@H](CC(=O)[O-])NC(=O)CCCCCCCCCCCNC(=O)[C@H](Cc1cccs1)NC(=O)[C@H]1CCCCN1C(=O)[C@H](CCCNC(N)=[NH2+])NS(=O)(=O)c1ccc(C(C)(C)C)cc1)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CCC(=O)[O-])C(=O)N[C@@H](CCC(=O)[O-])C(=O)N[C@@H](C)C(=O)[O-]"
+      },
+      {
+        "split": "test",
+        "pdb_id": "1q83",
+        "pAff": 12.3872,
+        "affinity_type": "Ki",
+        "resolution": "2.65",
+        "year": 2004,
+        "smiles": "Nc1ccc2c(c1)c(-c1ccccc1)[n+](CCCCCCc1cnnn1CCNc1c3c([nH+]c4ccccc14)CCCC3)c1cc(N)ccc21"
+      },
+      {
+        "split": "test",
+        "pdb_id": "2zx5",
+        "pAff": 12.3288,
+        "affinity_type": "Kd",
+        "resolution": "2.65",
+        "year": 2009,
+        "smiles": "C[C@@H]1[NH2+][C@H](CNC(=O)CCc2c[nH]c3ccccc23)[C@@H](O)[C@H](O)[C@@H]1O"
+      }
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "protocol": "Fresh RDKit ETKDGv3 3D embed from canonical SMILES (no crystal coords) -> meeko PDBQT -> AutoDock Vina v1.2.7 (exhaustiveness=8, seed=42) -> element-aware Hungarian heavy-atom RMSD (unaligned in receptor frame).",
+  "threshold_angstrom": 2.0,
+  "vina_binary": "C:\\Users\\asus\\OneDrive\\Desktop\\mol-x\\tools\\vina\\vina.exe",
+  "n_targets": 5,
+  "n_passed_under_2A": 4,
+  "results": [
+    {
+      "pdb_id": "1HVR",
+      "status": "ok",
+      "vina_score_kcal_mol": -10.77,
+      "exhaustiveness": 8,
+      "seed": 42,
+      "ligand_start": "fresh_RDKit_ETKDGv3_from_canonical_SMILES",
+      "box_center": [
+        -9.192,
+        15.906,
+        27.946
+      ],
+      "box_size": [
+        20.0,
+        20.0,
+        27.102
+      ],
+      "element_aware_hungarian_rmsd_angstrom": 1.9828,
+      "centroid_displacement_angstrom": 0.6995,
+      "crystal_heavy_atoms": 46,
+      "docked_heavy_atoms": 48,
+      "matched_heavy_atoms": 46,
+      "unmatched_crystal_atoms": 0,
+      "unmatched_docked_atoms": 2,
+      "exact_atom_count_match": false,
+      "threshold_angstrom": 2.0,
+      "passed_under_2A": true
+    },
+    {
+      "pdb_id": "1IEP",
+      "status": "ok",
+      "vina_score_kcal_mol": -12.46,
+      "exhaustiveness": 8,
+      "seed": 42,
+      "ligand_start": "fresh_RDKit_ETKDGv3_from_canonical_SMILES",
+      "box_center": [
+        15.614,
+        53.38,
+        15.455
+      ],
+      "box_size": [
+        20.0,
+        26.739,
+        23.526
+      ],
+      "element_aware_hungarian_rmsd_angstrom": 0.8593,
+      "centroid_displacement_angstrom": 0.3978,
+      "crystal_heavy_atoms": 37,
+      "docked_heavy_atoms": 37,
+      "matched_heavy_atoms": 37,
+      "unmatched_crystal_atoms": 0,
+      "unmatched_docked_atoms": 0,
+      "exact_atom_count_match": true,
+      "threshold_angstrom": 2.0,
+      "passed_under_2A": true
+    },
+    {
+      "pdb_id": "1X70",
+      "status": "ok",
+      "vina_score_kcal_mol": -9.106,
+      "exhaustiveness": 8,
+      "seed": 42,
+      "ligand_start": "fresh_RDKit_ETKDGv3_from_canonical_SMILES",
+      "box_center": [
+        41.184,
+        51.045,
+        35.629
+      ],
+      "box_size": [
+        25.394,
+        20.0,
+        20.0
+      ],
+      "element_aware_hungarian_rmsd_angstrom": 0.477,
+      "centroid_displacement_angstrom": 0.1816,
+      "crystal_heavy_atoms": 28,
+      "docked_heavy_atoms": 28,
+      "matched_heavy_atoms": 28,
+      "unmatched_crystal_atoms": 0,
+      "unmatched_docked_atoms": 0,
+      "exact_atom_count_match": true,
+      "threshold_angstrom": 2.0,
+      "passed_under_2A": true
+    },
+    {
+      "pdb_id": "2B8L",
+      "status": "ok",
+      "vina_score_kcal_mol": -10.86,
+      "exhaustiveness": 8,
+      "seed": 42,
+      "ligand_start": "fresh_RDKit_ETKDGv3_from_canonical_SMILES",
+      "box_center": [
+        30.532,
+        41.987,
+        2.365
+      ],
+      "box_size": [
+        20.763,
+        22.574,
+        20.0
+      ],
+      "element_aware_hungarian_rmsd_angstrom": 1.1665,
+      "centroid_displacement_angstrom": 0.3064,
+      "crystal_heavy_atoms": 41,
+      "docked_heavy_atoms": 41,
+      "matched_heavy_atoms": 41,
+      "unmatched_crystal_atoms": 0,
+      "unmatched_docked_atoms": 0,
+      "exact_atom_count_match": true,
+      "threshold_angstrom": 2.0,
+      "passed_under_2A": true
+    },
+    {
+      "pdb_id": "6LU7",
+      "status": "ok",
+      "vina_score_kcal_mol": -7.673,
+      "exhaustiveness": 8,
+      "seed": 42,
+      "ligand_start": "fresh_RDKit_ETKDGv3_from_canonical_SMILES",
+      "box_center": [
+        -10.729,
+        12.418,
+        68.816
+      ],
+      "box_size": [
+        20.0,
+        29.956,
+        21.343
+      ],
+      "element_aware_hungarian_rmsd_angstrom": 4.0306,
+      "centroid_displacement_angstrom": 1.1495,
+      "crystal_heavy_atoms": 49,
+      "docked_heavy_atoms": 44,
+      "matched_heavy_atoms": 44,
+      "unmatched_crystal_atoms": 5,
+      "unmatched_docked_atoms": 0,
+      "exact_atom_count_match": false,
+      "threshold_angstrom": 2.0,
+      "passed_under_2A": false,
+      "note": "6LU7 co-crystal ligand N3 is covalently bound in the crystal structure; non-covalent Vina redocking cannot reproduce covalent geometry."
+    }
+  ]
+}

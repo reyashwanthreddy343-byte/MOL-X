@@ -1,0 +1,40 @@
+{
+  "variant": "v3a_partial (seed 0 only)",
+  "hyperparams": {
+    "KL_BETA_MAX": 0.5,
+    "KL_WARMUP_EPOCHS": 15,
+    "FREE_BITS_PER_DIM": 0.05,
+    "WORD_DROPOUT": 0.3,
+    "EPOCHS": 30,
+    "LATENT_DIM": 64
+  },
+  "raw_kl_unweighted_500_train_mols": 2.3571,
+  "latent_usage_check": {
+    "n_molecules": 500,
+    "token_acc_encoded_mu": 0.6616,
+    "token_acc_prior_z": 0.6333,
+    "acc_gap_encoded_minus_prior": 0.0283
+  },
+  "collapse_fixed": false,
+  "generation_metrics_seed0": {
+    "n_generated": 10000,
+    "n_valid": 9997,
+    "n_unique": 9913,
+    "n_unique_scaffolds": 6002,
+    "validity": 0.9997,
+    "uniqueness": 0.9916,
+    "novelty_vs_train": 0.9957,
+    "novelty_vs_val_test": 1.0,
+    "scaffold_novelty": 0.9817,
+    "internal_diversity": 0.9156,
+    "mean_qed": 0.401,
+    "mean_sa": 4.8523,
+    "frac_5_to_60_heavy_atoms": 0.981,
+    "property_kl_vs_train": {
+      "mw": 0.1817,
+      "logp": 0.1333,
+      "qed": 0.0806
+    },
+    "fcd": "not computed"
+  }
+}

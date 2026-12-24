@@ -9,10 +9,10 @@
 
 # MOL-X: An Open-Source Variational Autoencoder Platform for Property-Guided Molecular Generation with Cross-Domain Transfer Learning Validation in Data-Scarce Drug Discovery
 
-**Y. Reyashwanth Reddy¹\***
-
-¹Department of Computer Science and Engineering, VNR Vignana Jyothi Institute of Engineering and Technology, Hyderabad, 500090, Telangana, India  
-\*Corresponding author: Y. Reyashwanth Reddy (reyashwanthreddy343@gmail.com)
+**Authors:** Mandadi Yeshwanth Reddy¹, Madichetty Manoj Srivathsal¹  
+**Affiliation:** ¹Keshav Memorial Engineering College, Hyderabad (Department: [TODO confirm])  
+**Supervisor:** Prof. Balarama Murthy [designation TODO]  
+**Repository:** https://github.com/reyashwanthreddy343-byte/MOL-X
 
 ---
 
@@ -343,13 +343,14 @@ Not applicable.
 The author declares that they have no competing financial or non-financial interests.
 
 ### Funding
-This research received no external grant funding. Computational resources were provided by the Department of Computer Science and Engineering, VNR Vignana Jyothi Institute of Engineering and Technology.
+This research received no external grant funding. Computational resources were provided by Keshav Memorial Engineering College, Hyderabad.
 
-### Authors' Contributions
-**YRR** conceived the study, developed the mathematical formulation of the 4-Way Benchmark, implemented the VAE and Pareto mutation search engines, performed statistical evaluations, and authored the manuscript.
+### Authors' Contributions (CRediT)
+- **Mandadi Yeshwanth Reddy:** Software, Methodology, Data curation, Formal analysis, Writing - original draft.
+- **Madichetty Manoj Srivathsal:** Resources, Validation, Investigation, Writing - review and editing.
 
 ### Acknowledgements
-The author gratefully acknowledges the open-source cheminformatics community and the maintainers of RDKit, PyTorch, and PDBbind for facilitating open scientific research.
+We thank **Penda Rakshita Yadhav**, **Laksh Kumar**, and **Narepalem Preethi** for their support, and **Prof. Balarama Murthy** [designation TODO] for supervision.
 
 ---
 

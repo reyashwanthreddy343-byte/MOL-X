@@ -1,0 +1,110 @@
+{
+  "note": "Evaluates actual SELFIES GRU VAE v3 generated SMILES (generated_v3_seed{0,1,2}.csv); never samples training_smiles as generated.",
+  "summary_mean_std": {
+    "validity": {
+      "mean": 0.9998,
+      "std": 0.0
+    },
+    "uniqueness": {
+      "mean": 0.9918,
+      "std": 0.0022
+    },
+    "novelty_vs_train": {
+      "mean": 0.9976,
+      "std": 0.0006
+    },
+    "novelty_vs_val_test": {
+      "mean": 0.9999,
+      "std": 0.0001
+    },
+    "scaffold_novelty": {
+      "mean": 0.9855,
+      "std": 0.0008
+    },
+    "internal_diversity": {
+      "mean": 0.9189,
+      "std": 0.0021
+    },
+    "mean_qed": {
+      "mean": 0.4153,
+      "std": 0.0108
+    },
+    "mean_sa": {
+      "mean": 4.9313,
+      "std": 0.0196
+    },
+    "frac_5_to_60_heavy_atoms": {
+      "mean": 0.9858,
+      "std": 0.0016
+    },
+    "fcd": "not computed"
+  },
+  "per_seed": [
+    {
+      "source_file": "scripts/results_v2/generated_v3_seed0.csv",
+      "seed": 0,
+      "n_generated": 10000,
+      "n_valid": 9998,
+      "n_unique": 9923,
+      "validity": 0.9998,
+      "uniqueness": 0.9925,
+      "novelty_vs_train": 0.998,
+      "novelty_vs_val_test": 0.9999,
+      "scaffold_novelty": 0.9863,
+      "internal_diversity": 0.917,
+      "mean_qed": 0.4127,
+      "mean_sa": 4.951,
+      "frac_5_to_60_heavy_atoms": 0.9864,
+      "property_kl_vs_train": {
+        "mw": 0.237,
+        "logp": 0.1318,
+        "qed": 0.0544
+      },
+      "fcd": "not computed"
+    },
+    {
+      "source_file": "scripts/results_v2/generated_v3_seed1.csv",
+      "seed": 1,
+      "n_generated": 10000,
+      "n_valid": 9998,
+      "n_unique": 9934,
+      "validity": 0.9998,
+      "uniqueness": 0.9936,
+      "novelty_vs_train": 0.9969,
+      "novelty_vs_val_test": 0.9998,
+      "scaffold_novelty": 0.9853,
+      "internal_diversity": 0.9212,
+      "mean_qed": 0.4272,
+      "mean_sa": 4.9118,
+      "frac_5_to_60_heavy_atoms": 0.987,
+      "property_kl_vs_train": {
+        "mw": 0.3363,
+        "logp": 0.1671,
+        "qed": 0.0497
+      },
+      "fcd": "not computed"
+    },
+    {
+      "source_file": "scripts/results_v2/generated_v3_seed2.csv",
+      "seed": 2,
+      "n_generated": 10000,
+      "n_valid": 9998,
+      "n_unique": 9892,
+      "validity": 0.9998,
+      "uniqueness": 0.9894,
+      "novelty_vs_train": 0.9978,
+      "novelty_vs_val_test": 0.9999,
+      "scaffold_novelty": 0.9848,
+      "internal_diversity": 0.9186,
+      "mean_qed": 0.4061,
+      "mean_sa": 4.9312,
+      "frac_5_to_60_heavy_atoms": 0.984,
+      "property_kl_vs_train": {
+        "mw": 0.3226,
+        "logp": 0.208,
+        "qed": 0.072
+      },
+      "fcd": "not computed"
+    }
+  ]
+}

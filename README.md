@@ -1,205 +1,121 @@
-# MOL-X 🧬
-**Physics-Aware Biomolecular Simulation Engine**
-> Deep Generative AI platform for Computational Drug Discovery
+# MOL-X
+**Open-Source Computational Drug Discovery Prototype (SELFIES GRU VAE + Experimental pAff Scorer + Local AutoDock Vina)**
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://python.org)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-orange)](https://pytorch.org)
+[![Python](https://img.shields.io/badge/Python-3.14.3-blue)](https://python.org)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.10.0-orange)](https://pytorch.org)
+[![RDKit](https://img.shields.io/badge/RDKit-2026.3.1-green)](https://www.rdkit.org)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
-[![Molecules Synthesized](https://img.shields.io/badge/Molecules_Synthesized-TODO-lightgrey)](scripts/results/)
-[![Backward Transfer R²](https://img.shields.io/badge/Backward_Transfer_R%C2%B2-0.1961-blue)](scripts/results/)
+
+> **Important Note on Backend Demo vs. Benchmarked Model:**  
+> The live web UI's `backend/app/utils/generator.py` is a **demo-only** tabular VAE + 30-SMILES scaffold lookup (`demo only, not the benchmarked model`).  
+> All reported benchmark results come from the standalone **v2/v3 pipeline** in `scripts/` saved under `scripts/results_v2/`.
 
 ---
 
-## 💡 What MOL-X Does
+## Authors & Affiliation
 
-Developing a single FDA-approved drug takes 10–15 years and costs $2.6 billion. The biggest bottleneck is data starvation — researchers have exhausted chemical databases and cannot manually test the 10⁶⁰ possible drug-like molecules.
+**Affiliation:** Keshav Memorial Engineering College, Hyderabad (Department: [TODO confirm])
 
-**MOL-X** solves this using a custom PyTorch Variational Autoencoder (VAE) to computationally generate entirely novel synthetic drug compound datasets. Every generated molecule is validated through a rigorous physics engine (RDKit) enforcing Lipinski's Rule of Five, ensuring the AI never hallucinates fake or biologically impossible chemistry.
+1. **Mandadi Yeshwanth Reddy** *(corresponding author; `reyashwanthreddy343@gmail.com`)*
+2. **Madichetty Manoj Srivathsal**
 
-**Key Results (seed=42, reproducible):**
-- **Training corpus:** [TODO: regenerate from raw results] protein-ligand pairs (PDBbind v2020R1 General Set, 1981–2000 cohort)
-- **Generated corpus:** [TODO: regenerate from raw results] molecules per run
-- **Lipinski compliance:** [TODO: regenerate from raw results]
-- **Backward Transfer R²:** [TODO: regenerate from raw results] (deployed pipeline in `scripts/results/statistical_analysis.json`: 0.1961, 95% CI: [-0.0839, 0.3883])
-- **IntDiv (internal diversity):** [TODO: regenerate from raw results]
+**Supervisor:** Prof. Balarama Murthy [designation TODO]
+
+**Repository:** https://github.com/reyashwanthreddy343-byte/MOL-X
 
 ---
 
-## ✨ Core Features
+## Key Verified Results (`scripts/results_v2/`)
 
-| Feature | Description |
-|---|---|
-| 🧬 **VAE Molecular Generation** | 32D Gaussian latent space, property-guided sampling |
-| 🧪 **Hybrid Lab** | Linear interpolation between two drugs in latent space |
-| ⚖️ **Pareto Mutation Search** | Multi-objective: MW, LogP, QED, Binding Score |
-| 📊 **4-Way ML Benchmark** | Novel cross-domain validation with 95% CI |
-| 🛡️ **Applicability Domain** | Bounding box + centroid distance + leverage OOD detection |
-| 💻 **WebGL 3D Viewer** | 60 FPS molecular rendering via 3Dmol.js |
-| 🔬 **Ablation Study** | 4 VAE variants benchmarked against full model |
+All results below are read directly from `scripts/results_v2/*.json` (Murcko scaffold split, seed 42, zero SMILES/scaffold overlap verified in `backend/app/data/processed_v2/split_report.json`):
+
+### Dataset (`backend/app/data/processed_v2/split_report.json`)
+- Source: PDBbind v2020R1 (`INDEX_general_PL.2020R1.lst`, 19,037 entries; exact `=` Kd/Ki only, covalent/incomplete dropped).
+- Main Kd/Ki split: **train = 7,971** (6,213 unique SMILES, 3,111 scaffolds; 962 acyclic rows kept in train), **val = 997**, **test = 992**.
+- Separate IC50 file: **5,865** rows (`ic50_data.csv`, not mixed with Kd/Ki).
+- Generator pool (`5–60` heavy atoms, aligned scaffold split): **11,454** unique canonical SMILES (**train = 9,288**, val = 1,013, test = 1,153).
+
+### Ligand-Based pAff Scorer (`scripts/results_v2/scorer.json`, 5 seeds `0–4`)
+| Model (Morgan FP 2048, r=2) | Pearson r | Spearman ρ | RMSE | MAE |
+| --- | ---: | ---: | ---: | ---: |
+| Train-mean baseline | N/A | N/A | 1.8659 | 1.5088 |
+| RandomForest | 0.5669 ± 0.0034 | 0.5596 ± 0.0034 | 1.5407 ± 0.0041 | 1.2248 ± 0.0027 |
+| PocketConditionedNet MLP (ligand-only) | 0.5218 ± 0.0077 | 0.4968 ± 0.0096 | 1.5930 ± 0.0174 | 1.2610 ± 0.0108 |
+
+### SELFIES GRU VAE v3 (`scripts/results_v2/generator_v3.json`, 3 seeds `0–2`, 10,000 mols/seed)
+- **Anti-collapse check:** `mean_raw_kl = 8.1492`, `mean_z_vs_prior_gap = 0.0910` → **`collapse_fixed = true`** (criterion: `KL > 0.5` and `gap > 0.05`).
+- Archived ablations: `scripts/results_v2/v1_collapsed/` (`KL = 0.0100–0.0114`, collapsed) and `scripts/results_v2/v3a_partial/` (`KL = 2.3571`, `gap = 0.0283`, partial).
+
+| Method | Validity | Uniqueness | Novelty vs train | Scaffold novelty | IntDiv (`n=500`) | QED | SA | FCD |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| **VAE v3 final** | 0.9998 ± 0.0000 | 0.9918 ± 0.0022 | 0.9976 ± 0.0006 | 0.9855 ± 0.0008 | 0.9189 ± 0.0021 | 0.4153 ± 0.0108 | 4.9313 ± 0.0196 | not computed |
+| **STONED mutation** | 0.9883 ± 0.0006 | 0.9878 ± 0.0012 | 0.9797 ± 0.0021 | 0.9081 ± 0.0026 | 0.9264 ± 0.0006 | 0.3887 ± 0.0017 | 4.9836 ± 0.0107 | not computed |
+| **Train subsample** *(ref)* | 1.0000 | 0.6195 | 0.0003 | 0.0003 | 0.9031 | 0.4797 | 3.6335 | not computed |
+
+### Local AutoDock Vina Redocking (`scripts/results_v2/redocking.json`, fresh RDKit conformers)
+- `1HVR`: 1.9828 Å (`< 2 Å`: True), `1IEP` (ABL1 kinase / imatinib): 0.8593 Å (True), `1X70`: 0.4770 Å (True), `2B8L`: 1.1665 Å (True), `6LU7` (covalent N3): 4.0306 Å (False).
+- `1J3I`, `2NSD`, `7LI3` are **not available** locally (`receptor_not_prepared` error raised explicitly).
 
 ---
 
-## 🛠️ Tech Stack
+## Environment
 
-| Category | Technologies |
-| :--- | :--- |
-| **AI / Deep Learning** | PyTorch 2.0+, CUDA, Variational Autoencoder |
-| **Cheminformatics** | RDKit, Morgan Fingerprints, Lipinski Rules |
-| **ML Validation** | Scikit-Learn (RandomForest, StandardScaler, PCA) |
-| **Statistical Analysis** | SciPy (Wilcoxon, paired t-test), Bootstrap CI |
-| **Backend API** | Python 3.10+, FastAPI, Uvicorn |
-| **Frontend UI** | React, TypeScript, Vite, Tailwind CSS, 3Dmol.js, Plotly.js |
+- **OS:** Windows 11 (`Windows-11-10.0.26300-SP0`)
+- **Python:** 3.14.3
+- **Dependencies:** pinned in [`backend/requirements.txt`](backend/requirements.txt)
 
 ---
 
-## 🚀 Installation & Reproducibility
+## Reproduce Results
 
-### 1. Clone the Repository
+Run these commands in order from the repository root (`MOL-X/`):
+
 ```bash
-git clone https://github.com/reyashwanthreddy343-byte/MOL-X.git
-cd MOL-X
+# 1. Install pinned Python dependencies
+pip install -r backend/requirements.txt
+
+# 2. Preprocess PDBbind v2020R1 (experimental pAff, Murcko scaffold split, zero-leakage checks)
+python scripts/preprocess_pdbbind_v2.py
+
+# 3. Prepare 5 local AutoDock Vina receptors with meeko and run fresh-conformer redocking
+python scripts/prepare_receptors.py
+
+# 4. Train & evaluate ligand-based pAff scorers (5 seeds: 0-4)
+python scripts/train_scorer_v2.py
+
+# 5. Train & evaluate anti-collapse SELFIES GRU VAE v3 (3 seeds: 0-2, 10,000 samples/seed)
+python scripts/train_vae_v3.py
+
+# 6. Evaluate generated_v3_seed{0,1,2}.csv and run latent interpolation from vae_v3_seed0.pt
+python scripts/evaluate_baselines.py
+python scripts/interpolation_benchmark.py
+
+# Or run the full pipeline end-to-end:
+python scripts/run_all.py
 ```
 
-### 2. Install Dependencies
+### Run the Interactive Web App (Demo UI)
 ```bash
-cd backend
-pip install fastapi uvicorn[standard] rdkit scikit-learn pandas numpy torch scipy python-multipart biopython tqdm
-```
+# Backend (FastAPI)
+python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000 --reload
 
-### 3. Preprocess Training Data (PDBbind)
-```bash
-python scripts/preprocess_pdbbind.py
-# Produces: backend/app/data/processed_dataset/training_data.csv (N=[TODO: regenerate from raw results])
-```
-
-### 4. Train the MLP Model (`PocketConditionedNet`, seed=42, reproducible)
-```bash
-python scripts/train_gnn.py
-# Uses: SEED=42, cudnn.deterministic=True
-# Saves: backend/app/models/gnn_model.pt
-```
-
-### 5. Run Evaluation Suite
-```bash
-# GAP 1: MOSES-standard baseline metrics
-python scripts/evaluate_baselines.py --n_sample 1000 --seed 42
-
-# GAP 4: Bootstrap confidence intervals + significance tests
-python scripts/statistical_analysis.py --n_bootstrap 1000 --seed 42
-
-# GAP 9: Interpolation validity benchmark
-python scripts/interpolation_benchmark.py --n_pairs 50 --seed 42
-
-# GAP 10: Ablation study
-python scripts/ablation_study.py --seed 42
-
-# GAP 2: Vina scoring interface
-python scripts/vina_score.py --smiles "CC(=O)Nc1ccc(O)cc1" --target cancer
-```
-
-### 6. Start the Backend Server
-```bash
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
-```
-
-### 7. Start the Frontend (React UI)
-```bash
+# Frontend (React + Vite)
 cd frontend
 npm install
 npm run dev
-# Navigate to http://localhost:5173
 ```
 
 ---
 
-## 📁 Project Structure
+## Author Contributions (CRediT)
 
-```
-mol-x/
-├── backend/
-│   └── app/
-│       ├── main.py              # FastAPI endpoints (15+)
-│       ├── models.py            # PocketConditionedNet (GPU)
-│       ├── models/              # Saved model checkpoints
-│       ├── data/                # PDBbind + generated datasets
-│       └── utils/
-│           └── applicability_domain.py   # GAP 6: OOD detection
-├── scripts/
-│   ├── preprocess_pdbbind.py    # PDBbind data pipeline
-│   ├── train_gnn.py             # PocketConditionedNet MLP training (seed=42)
-│   ├── evaluate_baselines.py    # GAP 1: MOSES metrics
-│   ├── statistical_analysis.py  # GAP 4: Bootstrap CI
-│   ├── vina_score.py            # GAP 2: Vina interface
-│   ├── interpolation_benchmark.py  # GAP 9: Interpolation
-│   ├── ablation_study.py        # GAP 10: Ablation
-│   └── results/                 # Auto-generated JSON/CSV results
-├── frontend/                    # React + TypeScript UI
-├── MOL-X_DOCUMENT.md           # IEEE Access paper draft
-├── MOL-X_Research_Paper_Draft.md
-├── CITATION.cff                 # How to cite this project
-└── README.md
-```
+- **Mandadi Yeshwanth Reddy:** Software, Methodology, Data curation, Formal analysis, Writing - original draft.
+- **Madichetty Manoj Srivathsal:** Resources, Validation, Investigation, Writing - review and editing.
 
----
+## Acknowledgments
 
-## 📊 Reproducing the Paper Results
+We thank **Penda Rakshita Yadhav**, **Laksh Kumar**, and **Narepalem Preethi** for their support, and **Prof. Balarama Murthy** [designation TODO] for supervision.
 
-All experiments use `--seed 42`. The full result pipeline:
+## License
 
-```bash
-# Step 1: Preprocess
-python scripts/preprocess_pdbbind.py
-
-# Step 2: Train
-python scripts/train_gnn.py
-
-# Step 3: Evaluate (all 5 scripts)
-python scripts/evaluate_baselines.py --seed 42
-python scripts/statistical_analysis.py --seed 42
-python scripts/interpolation_benchmark.py --seed 42
-python scripts/ablation_study.py --seed 42
-
-# Results are in scripts/results/ as JSON + CSV
-```
-
-**Expected results (Table 4):**
-
-| Experiment | R² | 95% CI |
-|---|---|---|
-| Baseline (Orig→Orig) | [TODO: regenerate from raw results] | [TODO: regenerate from raw results] |
-| Self-Consistency (Gen→Gen) | [TODO: regenerate from raw results] | [TODO: regenerate from raw results] |
-| Forward Transfer (Orig→Gen) | [TODO: regenerate from raw results] | [TODO: regenerate from raw results] |
-| **Backward Transfer (Gen→Orig)** | **[TODO: regenerate from raw results]** | **[TODO: regenerate from raw results]** |
-
----
-
-## ⚠️ Important Disclosures (Scientific Transparency)
-
-1. **Binding Score:** The `binding_affinity_approx` column is an empirical RDKit heuristic (`ΔG_approx = -0.5·(MW/100) - 0.8·LogP + 0.6·N_rings - 3.5`), NOT AutoDock Vina docking. See `scripts/vina_score.py` for the real Vina interface.
-
-2. **ADMET Predictions:** ADMET toxicity endpoints (GI absorption, BBB, hERG, CYP) are descriptor-based heuristics, not ML-trained models. They approximate published threshold criteria (BOILED-Egg, FDA DILIrank patterns).
-
-3. **Generated MW Distribution:** Generated molecules have mean MW ≈ [TODO: regenerate from raw results] vs. training mean ≈ [TODO: regenerate from raw results]. This is a consequence of VAE Gaussian prior sampling and reflects fragment-based drug discovery (FBDD) methodology — not a model deficiency.
-
-4. **MLP Model:** `PocketConditionedNet` predicts approximate properties (not experimental pKd). R² vs. experimental PDBbind pKd ≈ 0.00. This is documented in Section IV of the paper.
-
----
-
-## 📖 Citation
-
-```bibtex
-@software{molx2026,
-  author       = {Reyashwanth Reddy, Y.},
-  title        = {MOL-X: Open-Source VAE Platform for Property-Guided Molecular Generation},
-  year         = 2026,
-  publisher    = {GitHub},
-  url          = {https://github.com/reyashwanthreddy343-byte/MOL-X},
-  note         = {Seed: 42, Backward Transfer R² = [TODO: regenerate from raw results]}
-}
-```
-
----
-
-## 📄 License
-
-This project is open-source and available under the [MIT License](LICENSE).
+This project is licensed under the MIT License — see [LICENSE](LICENSE).
