@@ -177,7 +177,7 @@ export default function ResearchPage() {
                   <div style={{ fontSize: '8px', color: '#475569' }}>Generations</div>
                 </div>
                 <div style={{ textAlign: 'center', background: 'rgba(0,255,170,0.05)', padding: '6px', borderRadius: '6px' }}>
-                  <div style={{ fontSize: '14px', fontWeight: '800', color: '#00ffaa' }}>NSGA-II</div>
+                  <div style={{ fontSize: '14px', fontWeight: '800', color: '#00ffaa' }}>Pareto mutation search</div>
                   <div style={{ fontSize: '8px', color: '#475569' }}>Algorithm</div>
                 </div>
               </div>

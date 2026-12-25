@@ -1,4 +1,8 @@
 """
+DEPRECATED: Legacy training script retained only for provenance.
+Superseded by scripts/train_scorer_v2.py (scaffold-split experimental pAff
+baselines evaluated across 5 seeds).
+
 scripts/train_gnn.py
 Trains a Graph Neural Network on your PDBbind data.
 Uses YOUR GTX 1660 Ti GPU (CUDA cu118).

@@ -1,3 +1,9 @@
+# =============================================================================
+# DEPRECATED: Legacy preprocessing script retained only for provenance.
+# Superseded by scripts/preprocess_pdbbind_v2.py (zero-leakage Murcko scaffold
+# split on exact Kd/Ki measurements; no heuristic binding_affinity_approx).
+# =============================================================================
+
 import os, sys, json
 import pandas as pd
 import numpy as np

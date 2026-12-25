@@ -7,10 +7,12 @@ Order:
   1. scripts/preprocess_pdbbind_v2.py
   2. scripts/prepare_receptors.py
   3. scripts/train_scorer_v2.py
-  4. scripts/train_vae_v3.py
-  5. scripts/evaluate_baselines.py
-  6. scripts/interpolation_benchmark.py
-  7. scripts/statistical_analysis.py
+  4. scripts/learning_curve_v2.py
+  5. scripts/train_vae_v3.py
+  6. scripts/evaluate_baselines.py
+  7. scripts/interpolation_benchmark.py
+  8. scripts/statistical_analysis.py
+  9. scripts/compute_standard_metrics.py
 """
 
 from __future__ import annotations
@@ -26,10 +28,12 @@ STEPS = [
     "scripts/preprocess_pdbbind_v2.py",
     "scripts/prepare_receptors.py",
     "scripts/train_scorer_v2.py",
+    "scripts/learning_curve_v2.py",
     "scripts/train_vae_v3.py",
     "scripts/evaluate_baselines.py",
     "scripts/interpolation_benchmark.py",
     "scripts/statistical_analysis.py",
+    "scripts/compute_standard_metrics.py",
 ]
 
 

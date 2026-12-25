@@ -92,6 +92,20 @@ export default function AboutPMDM() {
 
   return (
     <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '40px 24px' }}>
+      {/* Background literature disclaimer */}
+      <div style={{
+        marginBottom: '28px',
+        padding: '14px 18px',
+        borderRadius: '12px',
+        background: 'rgba(245,158,11,0.1)',
+        border: '1px solid rgba(245,158,11,0.35)',
+        color: '#fbbf24',
+        fontSize: '13px',
+        lineHeight: 1.5,
+      }}>
+        <strong>Background literature only:</strong> This page summarizes prior 3D diffusion literature (PMDM) for context and does <strong>not</strong> describe MOL-X&apos;s own benchmarked model. MOL-X&apos;s benchmarked generator is a SELFIES token-level GRU VAE (`scripts/train_vae_v3.py`), and the interactive app generator (`backend/app/utils/generator.py`) is a demo-only 30-scaffold tabular VAE.
+      </div>
+
       {/* Header */}
       <div style={{ marginBottom: '48px' }}>
         <h1 style={{

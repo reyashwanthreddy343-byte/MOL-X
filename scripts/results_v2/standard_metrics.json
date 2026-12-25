@@ -1,8 +1,15 @@
 {
-  "note": "Computed on unique valid molecules from actual generated CSVs (or regenerated STONED-style with identical seeds 0-2). FCD not computed (fcd_torch not installed).",
+  "note": "Computed on unique valid molecules from actual generated CSVs (or regenerated STONED-style with identical seeds 0-2). FCD computed against generator_smiles.csv train split via fcd_torch.",
   "snn_subsample_size": 2000,
   "elapsed_seconds": 448.8,
-  "figures_generated": [],
+  "figures_generated": [
+    "docs/figures/chemical_space_tsne.png",
+    "docs/figures/collapse_ablation.png",
+    "docs/figures/interpolation_example.png",
+    "docs/figures/property_distributions.png",
+    "docs/figures/redocking_rmsd.png",
+    "docs/figures/scorer_learning_curve.png"
+  ],
   "models": {
     "vae_v3_final": {
       "summary_mean_std": {
@@ -78,7 +85,15 @@
           "mean": 5.9296,
           "std": 0.0796
         },
-        "fcd": "not computed"
+        "fcd": {
+          "mean": 13.4986,
+          "std": 0.1146,
+          "dropped_untokenizable_per_seed": [
+            0,
+            0,
+            0
+          ]
+        }
       },
       "per_seed": [
         {
@@ -122,7 +137,8 @@
             "mean": 6.0214,
             "std": 0.5925
           },
-          "fcd": "not computed"
+          "fcd": 13.4049,
+          "fcd_dropped_untokenizable": 0
         },
         {
           "n_unique_valid": 9934,
@@ -165,7 +181,8 @@
             "mean": 5.8859,
             "std": 0.5924
           },
-          "fcd": "not computed"
+          "fcd": 13.6264,
+          "fcd_dropped_untokenizable": 0
         },
         {
           "n_unique_valid": 9892,
@@ -208,7 +225,8 @@
             "mean": 5.8814,
             "std": 0.5957
           },
-          "fcd": "not computed"
+          "fcd": 13.4645,
+          "fcd_dropped_untokenizable": 0
         }
       ]
     },
@@ -286,7 +304,15 @@
           "mean": 5.8398,
           "std": 0.0454
         },
-        "fcd": "not computed"
+        "fcd": {
+          "mean": 10.7208,
+          "std": 0.1837,
+          "dropped_untokenizable_per_seed": [
+            0,
+            0,
+            0
+          ]
+        }
       },
       "per_seed": [
         {
@@ -330,7 +356,8 @@
             "mean": 5.8775,
             "std": 0.6515
           },
-          "fcd": "not computed"
+          "fcd": 10.5147,
+          "fcd_dropped_untokenizable": 0
         },
         {
           "n_unique_valid": 9767,
@@ -373,7 +400,8 @@
             "mean": 5.8524,
             "std": 0.6308
           },
-          "fcd": "not computed"
+          "fcd": 10.8671,
+          "fcd_dropped_untokenizable": 0
         },
         {
           "n_unique_valid": 9665,
@@ -416,7 +444,8 @@
             "mean": 5.7894,
             "std": 0.6487
           },
-          "fcd": "not computed"
+          "fcd": 10.7806,
+          "fcd_dropped_untokenizable": 0
         }
       ]
     },
@@ -494,7 +523,15 @@
           "mean": 6.0707,
           "std": 0.0026
         },
-        "fcd": "not computed"
+        "fcd": {
+          "mean": 7.1995,
+          "std": 0.0425,
+          "dropped_untokenizable_per_seed": [
+            2,
+            4,
+            6
+          ]
+        }
       },
       "per_seed": [
         {
@@ -538,7 +575,8 @@
             "mean": 6.0736,
             "std": 0.7775
           },
-          "fcd": "not computed"
+          "fcd": 7.241,
+          "fcd_dropped_untokenizable": 2
         },
         {
           "n_unique_valid": 9768,
@@ -581,7 +619,8 @@
             "mean": 6.07,
             "std": 0.7873
           },
-          "fcd": "not computed"
+          "fcd": 7.156,
+          "fcd_dropped_untokenizable": 4
         },
         {
           "n_unique_valid": 9775,
@@ -624,7 +663,8 @@
             "mean": 6.0685,
             "std": 0.7838
           },
-          "fcd": "not computed"
+          "fcd": 7.2015,
+          "fcd_dropped_untokenizable": 6
         }
       ]
     },
