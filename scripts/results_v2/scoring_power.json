@@ -1,0 +1,428 @@
+{
+  "status": "complete",
+  "seed": 42,
+  "n_requested": 30,
+  "n_finished": 24,
+  "n_failed": 6,
+  "exhaustiveness": 8,
+  "elapsed_seconds": 2504.2,
+  "correlation_vina_vs_pAff": {
+    "pearson_r": -0.3337,
+    "pearson_p": 0.1111,
+    "spearman_rho": -0.1574,
+    "spearman_p": 0.4626,
+    "note": "More negative Vina score corresponds to tighter predicted binding, so negative correlation with pAff indicates positive scoring power."
+  },
+  "results": [
+    {
+      "pdb_id": "1pye",
+      "pAff": 6.4134,
+      "affinity_type": "Ki",
+      "vina_score_kcal_mol": -10.26,
+      "box_center": [
+        13.026,
+        -8.801,
+        24.981
+      ],
+      "box_size": [
+        20.0,
+        20.0,
+        20.0
+      ]
+    },
+    {
+      "pdb_id": "1ejn",
+      "pAff": 5.6198,
+      "affinity_type": "Ki",
+      "vina_score_kcal_mol": -9.163,
+      "box_center": [
+        27.248,
+        8.407,
+        28.367
+      ],
+      "box_size": [
+        23.251,
+        20.0,
+        20.0
+      ]
+    },
+    {
+      "pdb_id": "5drq",
+      "pAff": 10.9208,
+      "affinity_type": "Ki",
+      "vina_score_kcal_mol": -9.299,
+      "box_center": [
+        26.203,
+        14.876,
+        5.039
+      ],
+      "box_size": [
+        20.0,
+        26.184,
+        21.659
+      ]
+    },
+    {
+      "pdb_id": "2xhx",
+      "pAff": 6.6021,
+      "affinity_type": "Kd",
+      "vina_score_kcal_mol": -9.527,
+      "box_center": [
+        15.546,
+        -3.709,
+        7.709
+      ],
+      "box_size": [
+        20.0,
+        20.0,
+        20.0
+      ]
+    },
+    {
+      "pdb_id": "2qry",
+      "pAff": 8.6383,
+      "affinity_type": "Kd",
+      "vina_score_kcal_mol": -8.267,
+      "box_center": [
+        8.747,
+        50.955,
+        110.983
+      ],
+      "box_size": [
+        20.0,
+        23.571,
+        20.0
+      ]
+    },
+    {
+      "pdb_id": "1u33",
+      "pAff": 4.6021,
+      "affinity_type": "Ki",
+      "vina_score_kcal_mol": -7.601,
+      "box_center": [
+        13.829,
+        15.456,
+        39.189
+      ],
+      "box_size": [
+        20.0,
+        20.0,
+        21.992
+      ]
+    },
+    {
+      "pdb_id": "5dhu",
+      "pAff": 6.301,
+      "affinity_type": "Ki",
+      "vina_score_kcal_mol": -9.261,
+      "box_center": [
+        9.705,
+        -19.446,
+        -45.842
+      ],
+      "box_size": [
+        20.0,
+        20.0,
+        20.0
+      ]
+    },
+    {
+      "pdb_id": "1o86",
+      "pAff": 9.5686,
+      "affinity_type": "Ki",
+      "vina_score_kcal_mol": -7.541,
+      "box_center": [
+        41.014,
+        34.325,
+        46.441
+      ],
+      "box_size": [
+        20.0,
+        20.048,
+        21.865
+      ]
+    },
+    {
+      "pdb_id": "4wke",
+      "pAff": 8.0969,
+      "affinity_type": "Kd",
+      "vina_score_kcal_mol": -9.47,
+      "box_center": [
+        -6.835,
+        3.2,
+        23.852
+      ],
+      "box_size": [
+        21.011,
+        20.0,
+        20.0
+      ]
+    },
+    {
+      "pdb_id": "5dro",
+      "pAff": 10.585,
+      "affinity_type": "Ki",
+      "vina_score_kcal_mol": -9.104,
+      "box_center": [
+        -31.515,
+        7.589,
+        19.412
+      ],
+      "box_size": [
+        22.705,
+        26.383,
+        20.0
+      ]
+    },
+    {
+      "pdb_id": "5ueu",
+      "pAff": 7.7773,
+      "affinity_type": "Ki",
+      "vina_score_kcal_mol": -8.098,
+      "box_center": [
+        24.106,
+        11.694,
+        -12.289
+      ],
+      "box_size": [
+        20.0,
+        20.0,
+        20.0
+      ]
+    },
+    {
+      "pdb_id": "4ha5",
+      "pAff": 7.2366,
+      "affinity_type": "Ki",
+      "vina_score_kcal_mol": -8.178,
+      "box_center": [
+        24.268,
+        10.825,
+        21.637
+      ],
+      "box_size": [
+        20.0,
+        20.0,
+        20.0
+      ]
+    },
+    {
+      "pdb_id": "1ndz",
+      "pAff": 8.1135,
+      "affinity_type": "Ki",
+      "vina_score_kcal_mol": -10.09,
+      "box_center": [
+        48.489,
+        52.618,
+        19.26
+      ],
+      "box_size": [
+        20.0,
+        20.938,
+        20.0
+      ]
+    },
+    {
+      "pdb_id": "4l2l",
+      "pAff": 5.699,
+      "affinity_type": "Ki",
+      "vina_score_kcal_mol": -11.23,
+      "box_center": [
+        12.297,
+        -14.124,
+        16.55
+      ],
+      "box_size": [
+        20.0,
+        20.0,
+        20.0
+      ]
+    },
+    {
+      "pdb_id": "3qx8",
+      "pAff": 2.8633,
+      "affinity_type": "Kd",
+      "vina_score_kcal_mol": -8.629,
+      "box_center": [
+        21.095,
+        7.335,
+        -23.79
+      ],
+      "box_size": [
+        20.0,
+        21.704,
+        31.927
+      ]
+    },
+    {
+      "pdb_id": "1fv0",
+      "pAff": 5.9281,
+      "affinity_type": "Ki",
+      "vina_score_kcal_mol": -7.927,
+      "box_center": [
+        16.076,
+        22.973,
+        42.904
+      ],
+      "box_size": [
+        20.0,
+        20.0,
+        20.24
+      ]
+    },
+    {
+      "pdb_id": "1fax",
+      "pAff": 7.3872,
+      "affinity_type": "Ki",
+      "vina_score_kcal_mol": -9.609,
+      "box_center": [
+        7.719,
+        6.123,
+        21.953
+      ],
+      "box_size": [
+        20.0,
+        20.0,
+        22.808
+      ]
+    },
+    {
+      "pdb_id": "4dff",
+      "pAff": 7.4559,
+      "affinity_type": "Ki",
+      "vina_score_kcal_mol": -6.967,
+      "box_center": [
+        8.658,
+        38.787,
+        56.634
+      ],
+      "box_size": [
+        20.0,
+        20.0,
+        20.0
+      ]
+    },
+    {
+      "pdb_id": "4mr3",
+      "pAff": 5.9423,
+      "affinity_type": "Kd",
+      "vina_score_kcal_mol": -7.785,
+      "box_center": [
+        23.691,
+        36.615,
+        21.388
+      ],
+      "box_size": [
+        20.0,
+        20.982,
+        20.0
+      ]
+    },
+    {
+      "pdb_id": "1etz",
+      "pAff": 7.2366,
+      "affinity_type": "Kd",
+      "vina_score_kcal_mol": -10.08,
+      "box_center": [
+        7.341,
+        40.142,
+        -29.592
+      ],
+      "box_size": [
+        20.0,
+        20.0,
+        21.393
+      ]
+    },
+    {
+      "pdb_id": "4jck",
+      "pAff": 2.3665,
+      "affinity_type": "Kd",
+      "vina_score_kcal_mol": -5.301,
+      "box_center": [
+        21.08,
+        38.2,
+        33.556
+      ],
+      "box_size": [
+        20.0,
+        20.0,
+        20.0
+      ]
+    },
+    {
+      "pdb_id": "2g8n",
+      "pAff": 7.2007,
+      "affinity_type": "Ki",
+      "vina_score_kcal_mol": -11.4,
+      "box_center": [
+        27.58,
+        44.513,
+        15.377
+      ],
+      "box_size": [
+        20.0,
+        20.0,
+        23.332
+      ]
+    },
+    {
+      "pdb_id": "5aqq",
+      "pAff": 3.0969,
+      "affinity_type": "Kd",
+      "vina_score_kcal_mol": -5.758,
+      "box_center": [
+        327.615,
+        5.712,
+        254.112
+      ],
+      "box_size": [
+        20.0,
+        20.0,
+        20.0
+      ]
+    },
+    {
+      "pdb_id": "4q9o",
+      "pAff": 5.7696,
+      "affinity_type": "Kd",
+      "vina_score_kcal_mol": -11.38,
+      "box_center": [
+        23.036,
+        -17.837,
+        7.072
+      ],
+      "box_size": [
+        20.0,
+        20.05,
+        20.0
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "pdb_id": "4prb",
+      "reason": "timeout"
+    },
+    {
+      "pdb_id": "2ndg",
+      "reason": "timeout"
+    },
+    {
+      "pdb_id": "1nzl",
+      "reason": "timeout"
+    },
+    {
+      "pdb_id": "2lo6",
+      "reason": "timeout"
+    },
+    {
+      "pdb_id": "2p3a",
+      "reason": "timeout"
+    },
+    {
+      "pdb_id": "4zhm",
+      "reason": "timeout"
+    }
+  ]
+}

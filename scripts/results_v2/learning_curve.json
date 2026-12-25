@@ -1,0 +1,535 @@
+{
+  "split": "Bemis-Murcko scaffold split unchanged (val=997, test=992)",
+  "fractions": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "rf_params": {
+    "n_estimators": 200,
+    "max_depth": null,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt"
+  },
+  "mlp_params": {
+    "hidden": 512,
+    "dropout": 0.4,
+    "lr": 0.0005,
+    "weight_decay": 0.001
+  },
+  "runtime_seconds": 270.7,
+  "results": {
+    "random_forest": {
+      "25pct": {
+        "n_train": 1993,
+        "summary": {
+          "pearson_r": {
+            "mean": 0.509,
+            "std": 0.0103,
+            "per_seed": [
+              0.5234,
+              0.5071,
+              0.4949,
+              0.5074,
+              0.512
+            ]
+          },
+          "spearman_rho": {
+            "mean": 0.5049,
+            "std": 0.0156,
+            "per_seed": [
+              0.5306,
+              0.4905,
+              0.4955,
+              0.5013,
+              0.5064
+            ]
+          },
+          "rmse": {
+            "mean": 1.6155,
+            "std": 0.0162,
+            "per_seed": [
+              1.6028,
+              1.6163,
+              1.6412,
+              1.6005,
+              1.6169
+            ]
+          },
+          "mae": {
+            "mean": 1.2877,
+            "std": 0.0127,
+            "per_seed": [
+              1.2707,
+              1.2945,
+              1.3026,
+              1.2791,
+              1.2915
+            ]
+          }
+        },
+        "per_seed": [
+          {
+            "pearson_r": 0.5234,
+            "spearman_rho": 0.5306,
+            "rmse": 1.6028,
+            "mae": 1.2707
+          },
+          {
+            "pearson_r": 0.5071,
+            "spearman_rho": 0.4905,
+            "rmse": 1.6163,
+            "mae": 1.2945
+          },
+          {
+            "pearson_r": 0.4949,
+            "spearman_rho": 0.4955,
+            "rmse": 1.6412,
+            "mae": 1.3026
+          },
+          {
+            "pearson_r": 0.5074,
+            "spearman_rho": 0.5013,
+            "rmse": 1.6005,
+            "mae": 1.2791
+          },
+          {
+            "pearson_r": 0.512,
+            "spearman_rho": 0.5064,
+            "rmse": 1.6169,
+            "mae": 1.2915
+          }
+        ]
+      },
+      "50pct": {
+        "n_train": 3986,
+        "summary": {
+          "pearson_r": {
+            "mean": 0.5423,
+            "std": 0.0087,
+            "per_seed": [
+              0.5327,
+              0.5558,
+              0.5405,
+              0.5376,
+              0.5447
+            ]
+          },
+          "spearman_rho": {
+            "mean": 0.5351,
+            "std": 0.0101,
+            "per_seed": [
+              0.5277,
+              0.551,
+              0.5273,
+              0.5303,
+              0.5391
+            ]
+          },
+          "rmse": {
+            "mean": 1.5725,
+            "std": 0.0058,
+            "per_seed": [
+              1.5803,
+              1.5646,
+              1.574,
+              1.5736,
+              1.5699
+            ]
+          },
+          "mae": {
+            "mean": 1.2508,
+            "std": 0.0095,
+            "per_seed": [
+              1.2577,
+              1.2345,
+              1.2567,
+              1.2545,
+              1.2505
+            ]
+          }
+        },
+        "per_seed": [
+          {
+            "pearson_r": 0.5327,
+            "spearman_rho": 0.5277,
+            "rmse": 1.5803,
+            "mae": 1.2577
+          },
+          {
+            "pearson_r": 0.5558,
+            "spearman_rho": 0.551,
+            "rmse": 1.5646,
+            "mae": 1.2345
+          },
+          {
+            "pearson_r": 0.5405,
+            "spearman_rho": 0.5273,
+            "rmse": 1.574,
+            "mae": 1.2567
+          },
+          {
+            "pearson_r": 0.5376,
+            "spearman_rho": 0.5303,
+            "rmse": 1.5736,
+            "mae": 1.2545
+          },
+          {
+            "pearson_r": 0.5447,
+            "spearman_rho": 0.5391,
+            "rmse": 1.5699,
+            "mae": 1.2505
+          }
+        ]
+      },
+      "100pct": {
+        "n_train": 7971,
+        "summary": {
+          "pearson_r": {
+            "mean": 0.5669,
+            "std": 0.0034,
+            "per_seed": [
+              0.5642,
+              0.5725,
+              0.5676,
+              0.5661,
+              0.5643
+            ]
+          },
+          "spearman_rho": {
+            "mean": 0.5596,
+            "std": 0.0034,
+            "per_seed": [
+              0.5566,
+              0.5642,
+              0.5591,
+              0.5618,
+              0.5563
+            ]
+          },
+          "rmse": {
+            "mean": 1.5407,
+            "std": 0.0041,
+            "per_seed": [
+              1.5437,
+              1.5345,
+              1.5388,
+              1.5424,
+              1.5443
+            ]
+          },
+          "mae": {
+            "mean": 1.2248,
+            "std": 0.0027,
+            "per_seed": [
+              1.2249,
+              1.2226,
+              1.2234,
+              1.2237,
+              1.2295
+            ]
+          }
+        },
+        "per_seed": [
+          {
+            "pearson_r": 0.5642,
+            "spearman_rho": 0.5566,
+            "rmse": 1.5437,
+            "mae": 1.2249
+          },
+          {
+            "pearson_r": 0.5725,
+            "spearman_rho": 0.5642,
+            "rmse": 1.5345,
+            "mae": 1.2226
+          },
+          {
+            "pearson_r": 0.5676,
+            "spearman_rho": 0.5591,
+            "rmse": 1.5388,
+            "mae": 1.2234
+          },
+          {
+            "pearson_r": 0.5661,
+            "spearman_rho": 0.5618,
+            "rmse": 1.5424,
+            "mae": 1.2237
+          },
+          {
+            "pearson_r": 0.5643,
+            "spearman_rho": 0.5563,
+            "rmse": 1.5443,
+            "mae": 1.2295
+          }
+        ]
+      }
+    },
+    "pocket_conditioned_mlp_ligand_only": {
+      "25pct": {
+        "n_train": 1993,
+        "summary": {
+          "pearson_r": {
+            "mean": 0.4393,
+            "std": 0.0319,
+            "per_seed": [
+              0.4584,
+              0.3944,
+              0.4397,
+              0.4257,
+              0.4782
+            ]
+          },
+          "spearman_rho": {
+            "mean": 0.4277,
+            "std": 0.0432,
+            "per_seed": [
+              0.4593,
+              0.3655,
+              0.4471,
+              0.4006,
+              0.4661
+            ]
+          },
+          "rmse": {
+            "mean": 1.7078,
+            "std": 0.0632,
+            "per_seed": [
+              1.675,
+              1.7519,
+              1.7824,
+              1.7077,
+              1.6219
+            ]
+          },
+          "mae": {
+            "mean": 1.3514,
+            "std": 0.0396,
+            "per_seed": [
+              1.3128,
+              1.3864,
+              1.3842,
+              1.369,
+              1.3047
+            ]
+          }
+        },
+        "per_seed": [
+          {
+            "pearson_r": 0.4584,
+            "spearman_rho": 0.4593,
+            "rmse": 1.675,
+            "mae": 1.3128,
+            "best_epoch": 13
+          },
+          {
+            "pearson_r": 0.3944,
+            "spearman_rho": 0.3655,
+            "rmse": 1.7519,
+            "mae": 1.3864,
+            "best_epoch": 20
+          },
+          {
+            "pearson_r": 0.4397,
+            "spearman_rho": 0.4471,
+            "rmse": 1.7824,
+            "mae": 1.3842,
+            "best_epoch": 12
+          },
+          {
+            "pearson_r": 0.4257,
+            "spearman_rho": 0.4006,
+            "rmse": 1.7077,
+            "mae": 1.369,
+            "best_epoch": 6
+          },
+          {
+            "pearson_r": 0.4782,
+            "spearman_rho": 0.4661,
+            "rmse": 1.6219,
+            "mae": 1.3047,
+            "best_epoch": 11
+          }
+        ]
+      },
+      "50pct": {
+        "n_train": 3986,
+        "summary": {
+          "pearson_r": {
+            "mean": 0.4836,
+            "std": 0.0239,
+            "per_seed": [
+              0.4564,
+              0.5025,
+              0.4586,
+              0.4978,
+              0.5026
+            ]
+          },
+          "spearman_rho": {
+            "mean": 0.4693,
+            "std": 0.0246,
+            "per_seed": [
+              0.443,
+              0.4879,
+              0.4434,
+              0.4773,
+              0.4948
+            ]
+          },
+          "rmse": {
+            "mean": 1.6536,
+            "std": 0.038,
+            "per_seed": [
+              1.6786,
+              1.6358,
+              1.7079,
+              1.6218,
+              1.6241
+            ]
+          },
+          "mae": {
+            "mean": 1.2909,
+            "std": 0.0291,
+            "per_seed": [
+              1.3073,
+              1.277,
+              1.3337,
+              1.2749,
+              1.2618
+            ]
+          }
+        },
+        "per_seed": [
+          {
+            "pearson_r": 0.4564,
+            "spearman_rho": 0.443,
+            "rmse": 1.6786,
+            "mae": 1.3073,
+            "best_epoch": 7
+          },
+          {
+            "pearson_r": 0.5025,
+            "spearman_rho": 0.4879,
+            "rmse": 1.6358,
+            "mae": 1.277,
+            "best_epoch": 14
+          },
+          {
+            "pearson_r": 0.4586,
+            "spearman_rho": 0.4434,
+            "rmse": 1.7079,
+            "mae": 1.3337,
+            "best_epoch": 10
+          },
+          {
+            "pearson_r": 0.4978,
+            "spearman_rho": 0.4773,
+            "rmse": 1.6218,
+            "mae": 1.2749,
+            "best_epoch": 5
+          },
+          {
+            "pearson_r": 0.5026,
+            "spearman_rho": 0.4948,
+            "rmse": 1.6241,
+            "mae": 1.2618,
+            "best_epoch": 3
+          }
+        ]
+      },
+      "100pct": {
+        "n_train": 7971,
+        "summary": {
+          "pearson_r": {
+            "mean": 0.5218,
+            "std": 0.0077,
+            "per_seed": [
+              0.524,
+              0.5132,
+              0.5142,
+              0.5287,
+              0.529
+            ]
+          },
+          "spearman_rho": {
+            "mean": 0.4968,
+            "std": 0.0096,
+            "per_seed": [
+              0.4868,
+              0.491,
+              0.4925,
+              0.5096,
+              0.504
+            ]
+          },
+          "rmse": {
+            "mean": 1.593,
+            "std": 0.0174,
+            "per_seed": [
+              1.5979,
+              1.6084,
+              1.6047,
+              1.5889,
+              1.5649
+            ]
+          },
+          "mae": {
+            "mean": 1.261,
+            "std": 0.0108,
+            "per_seed": [
+              1.2673,
+              1.2723,
+              1.2666,
+              1.2496,
+              1.2494
+            ]
+          }
+        },
+        "per_seed": [
+          {
+            "pearson_r": 0.524,
+            "spearman_rho": 0.4868,
+            "rmse": 1.5979,
+            "mae": 1.2673,
+            "best_epoch": 14
+          },
+          {
+            "pearson_r": 0.5132,
+            "spearman_rho": 0.491,
+            "rmse": 1.6084,
+            "mae": 1.2723,
+            "best_epoch": 7
+          },
+          {
+            "pearson_r": 0.5142,
+            "spearman_rho": 0.4925,
+            "rmse": 1.6047,
+            "mae": 1.2666,
+            "best_epoch": 5
+          },
+          {
+            "pearson_r": 0.5287,
+            "spearman_rho": 0.5096,
+            "rmse": 1.5889,
+            "mae": 1.2496,
+            "best_epoch": 8
+          },
+          {
+            "pearson_r": 0.529,
+            "spearman_rho": 0.504,
+            "rmse": 1.5649,
+            "mae": 1.2494,
+            "best_epoch": 2
+          }
+        ]
+      }
+    }
+  }
+}
