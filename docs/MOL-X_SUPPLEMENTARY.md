@@ -1,0 +1,103 @@
+# Supplementary Information — MOL-X: Diagnostic Benchmarking and Scientific Audit on PDBbind v2020R1
+
+**Companion Manuscript:** *MOL-X: Diagnostic Benchmarking of Affinity Scoring, Generation, and Docking on PDBbind v2020R1*  
+**Authors:** Mandadi Yeshwanth Reddy\*, Madichetty Manoj Srivathsal (Supervisor: Prof. Balarama Murthy `[AUTHORS CONFIRM]`)  
+**Repository:** https://github.com/reyashwanthreddy343-byte/MOL-X (MIT License)  
+**Version:** v1.0 faculty-review supplement — December 27, 2026
+
+---
+
+## S1. Experiment-ID Mapping Table
+
+| Internal ID | Descriptive Name in Main Manuscript | Result JSON Artifact | Status |
+| --- | --- | --- | --- |
+| `v2-S` | Fixed Murcko scaffold ligand-only baselines | `scripts/results_v2/scorer.json` | Completed |
+| `E1` | Three-way split comparison (seed 42) | `scripts/results_v3/split_comparison.json` | Completed (superseded by `EXP-8/9/10`) |
+| `E2` | Charge/tautomer standardization dataset & VAE | `scripts/results_v3/standardized/` | Completed (note: separate FCD ref set) |
+| `EXP-1` | Initial docking template audit (`1HVR`, `6LU7`) | `scripts/results_v4/template_audit.json` | Superseded by `EXP-1R` (PDBQT parser bug) |
+| `EXP-1R` | Repaired Meeko non-covalent redocking | `scripts/results_v4/exp1r_docking_repair.json` | Completed |
+| `EXP-2A` | Unmatched standardization comparison | `scripts/results_v4/sensitivity_suite.json` | Superseded by `EXP-14` |
+| `EXP-2B` | High-$p\text{Aff}$ outlier sensitivity (`>12`, `n=24`) | `scripts/results_v4/sensitivity_suite.json` | Completed |
+| `EXP-2C` | Zero-overlap external $\text{IC}_{50}$ rank probe | `scripts/results_v4/sensitivity_suite.json` | Completed |
+| `EXP-4` | Crystal-complex RF-Score baseline (36 pairs) | `scripts/results_v4/rfscore_baseline.json` | Completed (incorporated in `EXP-10`) |
+| `EXP-7` | Initial multi-seed split robustness | `scripts/results_v4/e1_multisplit.json` | **Superseded** by `EXP-8/9/10` |
+| `EXP-8` | Canonical split manifests (seeds `42–46`) | `scripts/results_v4/exp8_splits.json` | Completed |
+| `EXP-9` | Protein30 global-identity clustering (30% ID, cov ≥ 0.8) | `scripts/results_v4/exp9_protein30.json` | Completed |
+| `EXP-10` | Canonical affinity re-evaluation + controls | `scripts/results_v4/exp10_affinity_controls.json` | Completed |
+| `EXP-11` | Pose-perturbed docked-pose evaluation (`94/120`) | `scripts/results_v4/exp11_docked_pose_exp4.json` | Completed (`underpowered=false`) |
+| `EXP-12` | Controlled 2×2 VAE ablation | `scripts/results_v4/exp12_vae_2x2.json` | Not completed (running) |
+| `EXP-13` | Character-level SMILES-LSTM baseline | `scripts/results_v4/exp13_smiles_lstm.json` | Not completed (seed 0 done) |
+| `EXP-14` | Matched standardization control (`8,533/835`) | `scripts/results_v4/exp14_matched_standardization.json` | Completed |
+
+---
+
+## S2. Superseded Multi-Seed Split Experiment (`EXP-7`)
+
+`EXP-7` (`scripts/results_v4/e1_multisplit.json`) is retained here strictly for audit continuity. Its seed-42 scaffold split (`train=8,589 / test=995`) differed from the canonical `processed_v2` split (`train=7,971 / test=992`) because `assign_groups_80_10_10` shuffled the 962-row acyclic empty-scaffold block rather than reusing `preprocess_pdbbind_v2.assign_scaffold_splits()`.
+
+| Split | Seed 42 $r$ | Seed 43 $r$ | Seed 44 $r$ | Mean ± SD $r$ | SMILES / Scaffold Overlap |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Random row | `0.7051` | `0.6772` | `0.7107` | `0.6977 ± 0.0179` | `232,237,251` / `314,306,312` |
+| Murcko scaffold (non-canonical) | `0.7123` | `0.5883` | `0.6252` | `0.6419 ± 0.0637` | `0,0,0` / `0,0,0` |
+| Protein 3-mer proxy | `0.4723` | `0.4306` | `0.5365` | `0.4798 ± 0.0533` | `127,160,147` / `136,162,159` |
+
+---
+
+## S3. Canonical Split Overlap Audit (`EXP-8` & `EXP-9`, Seeds 42–46)
+
+Seed 42 canonical scaffold reproduces `backend/app/data/processed_v2/{train,val,test}.csv` exactly (`7,971 / 997 / 992`, identical `pdb_id` sets). Protein30 clusters `4,792` unique longest-chain `SEQRES` sequences (`0` missing) into `2,144` clusters (`1,939` exact Needleman-Wunsch global alignments, identity $\ge 0.30$, coverage $\ge 0.80$, singleton clusters `1,341`, max size `108`, median `1.0`, p90 `4.0`).
+
+| Split | Seed 42 (smi/scaf) | Seed 43 | Seed 44 | Seed 45 | Seed 46 | Cluster Overlap |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Random row | `232 / 314` | `237 / 306` | `251 / 312` | `242 / 316` | `232 / 315` | — |
+| Murcko scaffold | **`0 / 0`** | **`0 / 0`** | **`0 / 0`** | **`0 / 0`** | **`0 / 0`** | — |
+| Protein30 (30% global ID) | `115 / 156` | `161 / 158` | `136 / 157` | `132 / 145` | `146 / 133` | **`0` (all 5 seeds)** |
+| Secondary 3-mer proxy (`2,277` cl.) | `142 / 151` | `138 / 140` | `148 / 155` | `120 / 135` | `108 / 130` | `0` |
+
+---
+
+## S4. Full Per-Seed Results for Canonical Affinity & Controls (`EXP-10`)
+
+Source: `scripts/results_v4/exp10_affinity_controls.json` (each entry averages 3 model seeds `0–2`; 5 split seeds `42–46`).
+
+| Split | Model | Seed 42 | Seed 43 | Seed 44 | Seed 45 | Seed 46 | Mean ± Split SD | Model SD |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Random | `ligand_only_rf` | `0.7068` | `0.6762` | `0.7129` | `0.6929` | `0.6923` | `0.6962 ± 0.0143` | `0.0012` |
+| Random | `pocket_only_rf` | `0.6982` | `0.6842` | `0.7065` | `0.7179` | `0.7045` | `0.7023 ± 0.0124` | `0.0018` |
+| Random | `combined_rf` | `0.7523` | `0.7335` | `0.7548` | `0.7513` | `0.7375` | `0.7459 ± 0.0097` | `0.0016` |
+| Random | `size_only_rf` | `0.6296` | `0.6131` | `0.6436` | `0.6075` | `0.6006` | `0.6189 ± 0.0175` | `0.0019` |
+| Scaffold | `ligand_only_rf` | `0.5660` | `0.6369` | `0.5882` | `0.6103` | `0.5845` | `0.5972 ± 0.0272` | `0.0028` |
+| Scaffold | `pocket_only_rf` | `0.5976` | `0.6604` | `0.7056` | `0.6351` | `0.6353` | `0.6468 ± 0.0398` | `0.0027` |
+| Scaffold | `combined_rf` | `0.6305` | `0.7070` | `0.6992` | `0.6722` | `0.6741` | `0.6766 ± 0.0299` | `0.0034` |
+| Scaffold | `size_only_rf` | `0.4652` | `0.5307` | `0.6043` | `0.4770` | `0.5479` | `0.5250 ± 0.0564` | `0.0047` |
+| Protein30 | `ligand_only_rf` | `0.4403` | `0.5107` | `0.6050` | `0.5200` | `0.5088` | `0.5170 ± 0.0586` | `0.0030` |
+| Protein30 | `pocket_only_rf` | `0.5021` | `0.5640` | `0.6203` | `0.6332` | `0.5399` | `0.5719 ± 0.0549` | `0.0026` |
+| Protein30 | `combined_rf` | `0.5690` | `0.5966` | `0.6808` | `0.6341` | `0.5862` | `0.6133 ± 0.0446` | `0.0016` |
+| Protein30 | `size_only_rf` | `0.4701` | `0.4638` | `0.5216` | `0.5260` | `0.4731` | `0.4909 ± 0.0302` | `0.0012` |
+
+---
+
+## S5. Full Docking Audit & Invalidated `EXP-1` History
+
+- **Invalidated legacy `EXP-1` `1HVR` RMSDs (do NOT cite as valid):** seed 42 = `0.9561 Å`, seed 43 = `0.8057 Å`, seed 44 = `0.9422 Å` (caused by `line[77:].strip()` matching only `14/46` heavy atoms).
+- **Meeko `1HVR` atom-type audit:** SDF `46` HA (`C41H38N2O3`). Meeko PDBQT contains `{'A': 32, 'C': 7, 'CG0': 2, 'G0': 2, 'HD': 2, 'N': 2, 'OA': 3}` — `46` real heavy atoms + `2 G0` macrocycle glue pseudo-atoms (`48` non-H lines).
+- **Repaired `EXP-1R` exact-match `rdMolAlign.CalcRMS` (seed 42):** `1X70 = 0.3925 Å (28/28 HA)`, `1IEP = 0.6322 Å (37/37 HA)`, `2B8L = 0.6252 Å (41/41 HA)`, **`1HVR = 3.6249 Å (46/46 HA, FAIL > 2.0 Å)`**.
+- **Excluded covalent complex `6LU7`:** Chain C contains `49` HA across `02J (8), ALA (5), VAL (7), LEU (8), PJE (13), 010 (8)`; direct covalent bond verified: `LINK SG CYS A 145 --- C20 PJE C 5 (~1.79 Å)`.
+- **Scoring-power probe (`results_v2/scoring_power.json`):** `24/30` finished, `6` timeouts (`4prb, 2ndg, 1nzl, 2lo6, 2p3a, 4zhm`); Pearson $r=-0.3337$ ($p=0.1111$), Spearman $\rho=-0.1574$ ($p=0.4626$).
+
+---
+
+## S6. Exact Reproduction Commands
+
+```bash
+python scripts/preprocess_pdbbind_v2.py
+python scripts/results_v4/canonical_splits.py
+python scripts/results_v4/exp10_affinity_controls.py
+python scripts/results_v4/exp14_matched_standardization.py
+python scripts/results_v4/exp1r_docking_repair.py
+python scripts/results_v4/exp11_docked_pose_exp4.py
+python scripts/results_v4/exp12_vae_2x2.py
+python scripts/results_v4/exp13_smiles_lstm.py
+python -m pytest tests/test_api.py -v
+cd frontend && npx tsc --noEmit
+```

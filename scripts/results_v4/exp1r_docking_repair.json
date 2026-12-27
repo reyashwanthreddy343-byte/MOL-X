@@ -1,0 +1,103 @@
+{
+  "experiment": "EXP-1R_repaired_noncovalent_redocking",
+  "saved_pose_files_found": false,
+  "note": "No saved Vina output PDBQT files were present on disk; re-docked 1X70, 1IEP, 2B8L, 1HVR once (seed 42) and mapped strictly via Meeko PDBQTMolecule + RDKitMolCreate.",
+  "results": [
+    {
+      "pdb_id": "1X70",
+      "status": "ok",
+      "seed": 42,
+      "vina_score_kcal_mol": -9.06,
+      "rmsd_angstrom": 0.3925,
+      "rmsd_method": "rdMolAlign.CalcRMS (symmetry-aware, no superposition)",
+      "passed_under_2A": true,
+      "crystal_heavy_atoms": 28,
+      "docked_heavy_atoms_raw_meeko": 28,
+      "docked_heavy_atoms_clean": 28,
+      "exact_heavy_atom_match": true,
+      "dummy_atoms_removed": 0,
+      "pseudo_atoms_in_pdbqt": {},
+      "pseudo_atoms_out_pdbqt": {},
+      "elapsed_seconds": 65.47,
+      "v2_redocking_rmsd_angstrom": 0.477,
+      "diff_vs_v2_angstrom": -0.0845,
+      "within_0.1A_of_v2": true
+    },
+    {
+      "pdb_id": "1IEP",
+      "status": "ok",
+      "seed": 42,
+      "vina_score_kcal_mol": -12.797,
+      "rmsd_angstrom": 0.6322,
+      "rmsd_method": "rdMolAlign.CalcRMS (symmetry-aware, no superposition)",
+      "passed_under_2A": true,
+      "crystal_heavy_atoms": 37,
+      "docked_heavy_atoms_raw_meeko": 37,
+      "docked_heavy_atoms_clean": 37,
+      "exact_heavy_atom_match": true,
+      "dummy_atoms_removed": 0,
+      "pseudo_atoms_in_pdbqt": {},
+      "pseudo_atoms_out_pdbqt": {},
+      "elapsed_seconds": 52.58,
+      "v2_redocking_rmsd_angstrom": 0.8593,
+      "diff_vs_v2_angstrom": -0.2271,
+      "within_0.1A_of_v2": false
+    },
+    {
+      "pdb_id": "2B8L",
+      "status": "ok",
+      "seed": 42,
+      "vina_score_kcal_mol": -11.211,
+      "rmsd_angstrom": 0.6252,
+      "rmsd_method": "rdMolAlign.CalcRMS (symmetry-aware, no superposition)",
+      "passed_under_2A": true,
+      "crystal_heavy_atoms": 41,
+      "docked_heavy_atoms_raw_meeko": 41,
+      "docked_heavy_atoms_clean": 41,
+      "exact_heavy_atom_match": true,
+      "dummy_atoms_removed": 0,
+      "pseudo_atoms_in_pdbqt": {},
+      "pseudo_atoms_out_pdbqt": {},
+      "elapsed_seconds": 214.45,
+      "v2_redocking_rmsd_angstrom": 1.1665,
+      "diff_vs_v2_angstrom": -0.5413,
+      "within_0.1A_of_v2": false
+    },
+    {
+      "pdb_id": "1HVR",
+      "status": "ok",
+      "seed": 42,
+      "vina_score_kcal_mol": -10.38,
+      "rmsd_angstrom": 3.6249,
+      "rmsd_method": "rdMolAlign.CalcRMS (symmetry-aware, no superposition, Meeko macrocycle G0 excluded)",
+      "passed_under_2A": false,
+      "crystal_heavy_atoms": 46,
+      "docked_heavy_atoms_clean": 46,
+      "exact_heavy_atom_match": true,
+      "pseudo_atoms_out_pdbqt": {
+        "CG0": 2,
+        "G0": 2
+      },
+      "v2_redocking_rmsd_angstrom": 1.9828,
+      "diff_vs_v2_angstrom": 1.6421,
+      "within_0.1A_of_v2": false,
+      "elapsed_seconds": 485.01
+    }
+  ],
+  "excluded_covalent": [
+    {
+      "pdb_id": "6LU7",
+      "excluded_from_noncovalent_summary": true,
+      "reason": "Confirmed covalent peptidomimetic inhibitor (49 heavy atoms across 02J/ALA/VAL/LEU/PJE/010); direct LINK SG CYS A 145 --- C20 PJE C 5 (~1.79 A). No covalent docking performed."
+    }
+  ],
+  "audit_history": {
+    "invalidated_exp1_1hvr_rmsds_angstrom": {
+      "seed_42": 0.9561,
+      "seed_43": 0.8057,
+      "seed_44": 0.9422
+    },
+    "invalidation_reason": "Legacy parse_pdbqt_heavy_atoms sliced line[77:].strip() and matched only 14/46 atoms."
+  },
+  "elapsed_seconds": 753.13
+}

@@ -811,39 +811,48 @@ def get_diffusion_stages(smiles_b64: str):
     rng  = random.Random(hash(smiles) % 10000)
     s1   = rng.choice(noise_smiles)
 
-    # Stage 2 — Intermediate: take the first fragment of the real SMILES
-    # (simulates partial denoising — structure emerging)
+    # Stage 2 — Intermediate: return a VALID Murcko scaffold (or benzene fallback)
+    # for illustrative animation only (never a truncated/invalid SMILES string).
+    s2 = "c1ccccc1"
     if RDKIT_AVAILABLE:
         try:
+            from rdkit.Chem.Scaffolds import MurckoScaffold
             mol = Chem.MolFromSmiles(smiles)
-            if mol and mol.GetNumAtoms() > 6:
-                # Return a truncated/simplified version
-                frags = smiles.split(".")
-                s2    = frags[0][:max(8, len(smiles) // 2)] if frags else smiles
-            else:
-                s2 = smiles
+            if mol is not None:
+                scaf = MurckoScaffold.MurckoScaffoldSmiles(mol=mol)
+                if scaf and Chem.MolFromSmiles(scaf) is not None:
+                    s2 = scaf
+                else:
+                    s2 = Chem.MolToSmiles(mol)
         except Exception:
-            s2 = smiles
-    else:
-        s2 = smiles[:len(smiles) // 2] or smiles
+            s2 = "c1ccccc1"
 
-    # Stage 3 — Final: the actual molecule
+    # Stage 3 — Final: canonicalize if RDKit is available
     s3 = smiles
+    if RDKIT_AVAILABLE:
+        try:
+            mol_final = Chem.MolFromSmiles(smiles)
+            if mol_final is not None:
+                s3 = Chem.MolToSmiles(mol_final)
+        except Exception:
+            s3 = smiles
 
     return {
+        "illustrative_only": True,
+        "disclaimer": "Illustrative animation only — NOT a trained diffusion or EGNN trajectory.",
         "stages": [
             {
                 "stage":       1,
-                "label":       "Noise",
-                "description": "Prior noise illustration (random fragment)",
+                "label":       "Noise (Illustrative)",
+                "description": "Illustrative animation only: random valid small fragment (not a trained diffusion prior)",
                 "smiles":      s1,
                 "opacity":     0.3,
                 "color":       "#ff4444",
             },
             {
                 "stage":       2,
-                "label":       "Intermediate",
-                "description": "Denoising: EGNN reconstructing molecular structure",
+                "label":       "Scaffold (Illustrative)",
+                "description": "Illustrative animation only: valid Bemis-Murcko scaffold snapshot (not a trained diffusion or EGNN model)",
                 "smiles":      s2,
                 "opacity":     0.6,
                 "color":       "#ffaa00",
@@ -851,7 +860,7 @@ def get_diffusion_stages(smiles_b64: str):
             {
                 "stage":       3,
                 "label":       "Final Molecule",
-                "description": "Fully denoised: valid drug-like candidate",
+                "description": "Final input molecule (canonical SMILES)",
                 "smiles":      s3,
                 "opacity":     1.0,
                 "color":       "#00ffaa",

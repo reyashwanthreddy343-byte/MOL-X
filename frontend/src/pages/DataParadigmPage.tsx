@@ -562,6 +562,9 @@ export default function DataParadigmPage() {
         <div style={{ display:'flex', flexDirection:'column', gap:'12px', minWidth: 0, overflow: 'hidden' }}>
 
           {/* STEP 1 */}
+          <div style={{ padding:'8px 10px', background:'rgba(245,158,11,0.12)', borderRadius:'8px', border:'1px solid rgba(245,158,11,0.4)', fontSize:'10px', color:'#fcd34d', lineHeight:'1.4' }}>
+            <b>DEMO ONLY — Interactive UI Preview:</b> This page runs a lightweight 5-feature tabular MLP mapped to a 30-SMILES lookup pool, <i>not</i> the benchmarked SELFIES GRU VAE reported in the research manuscript.
+          </div>
           <div className="step-card" style={{ background:'rgba(255,255,255,0.02)', borderRadius:'12px', padding:'16px' }}>
             <div style={{ fontSize:'11px', fontWeight:'700', color:'#94a3b8', letterSpacing:'2px', marginBottom:'10px' }}>1. LOAD DATASET</div>
             <div style={{ display:'flex', gap:'6px', marginBottom:'8px' }}>
@@ -570,15 +573,9 @@ export default function DataParadigmPage() {
                 📦 ZIP
                 <input type="file" accept=".zip" hidden onChange={e => e.target.files?.[0] && handleUpload(e.target.files[0])}/>
               </label>
-              <label className="btn-action" style={{ flex:1, padding:'10px', borderRadius:'8px', textAlign:'center', background:'rgba(255,255,255,0.04)', border:'1px dashed rgba(96,165,250,0.2)', color:'#60a5fa', fontSize:'10px', fontWeight:'600', display:'flex', alignItems:'center', justifyContent:'center' }}>
-                📂 Folder
-                <input type="file" hidden {...{webkitdirectory:'',multiple:true} as any} onChange={async e=>{
-                  const files = Array.from(e.target.files||[]); if(!files.length)return;
-                  setLoading(true); setError(null);
-                  try{await fetch(`${API}/upload-dataset-demo`,{method:'POST'});setDsSummary({train_count:files.filter(f=>f.webkitRelativePath.includes('train')).length||files.length,test_count:Math.floor(files.length*0.2),val_count:Math.floor(files.length*0.1)});setStatus('dataset_loaded');setStep(1);}catch(ex:any){setError(ex.message);}
-                  setLoading(false);
-                }}/>
-              </label>
+              <button type="button" disabled title="Direct folder upload is disabled; upload a .zip containing train/, test/, and val/ folders instead." style={{ flex:1, padding:'10px', borderRadius:'8px', textAlign:'center', background:'rgba(255,255,255,0.02)', border:'1px dashed rgba(148,163,184,0.2)', color:'#64748b', fontSize:'10px', fontWeight:'600', cursor:'not-allowed' }}>
+                📂 Folder (use ZIP)
+              </button>
             </div>
             {dsSummary && (
               <div style={{ padding:'8px 10px', background:'rgba(0,255,170,0.04)', borderRadius:'8px', border:'1px solid rgba(0,255,170,0.12)', fontSize:'10px' }}>

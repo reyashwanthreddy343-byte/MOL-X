@@ -1,0 +1,65 @@
+{
+  "experiment": "EXP-11_pose_perturbed_retrospective_evaluation",
+  "label": "Pose-perturbed retrospective evaluation; box and pocket are still defined from the crystal ligand; NOT prospective validation.",
+  "n_requested": 120,
+  "n_finished": 94,
+  "underpowered": false,
+  "failures": {
+    "etkdg_embed_failed": 2,
+    "skipped_too_large_ha>65": 20,
+    "timeout_600s": 4
+  },
+  "evaluation": {
+    "ligand_only_rf": {
+      "pearson_r": 0.5593,
+      "spearman_rho": 0.5715,
+      "rmse": 1.6359,
+      "mae": 1.288
+    },
+    "pocket_only_crystal": {
+      "pearson_r": 0.5312,
+      "spearman_rho": 0.5585,
+      "rmse": 1.6289,
+      "mae": 1.2864
+    },
+    "pocket_only_docked": {
+      "pearson_r": 0.4861,
+      "spearman_rho": 0.5175,
+      "rmse": 1.6918,
+      "mae": 1.3277
+    },
+    "pocket_only_delta_dock_minus_crys": {
+      "delta_r": -0.0451,
+      "delta_rmse": 0.0629
+    },
+    "combined_crystal": {
+      "pearson_r": 0.6204,
+      "spearman_rho": 0.6288,
+      "rmse": 1.5175,
+      "mae": 1.2115
+    },
+    "combined_docked": {
+      "pearson_r": 0.6099,
+      "spearman_rho": 0.6197,
+      "rmse": 1.5365,
+      "mae": 1.2241
+    },
+    "combined_delta_dock_minus_crys": {
+      "delta_r": -0.0105,
+      "delta_rmse": 0.019
+    },
+    "vina_score_vs_pAff": {
+      "pearson_r": -0.425,
+      "pearson_p": 0.0,
+      "spearman_rho": -0.4221,
+      "spearman_p": 0.0
+    },
+    "docking_pose_recovery": {
+      "n_with_rmsd": 94,
+      "n_under_2A": 31,
+      "rate_under_2A": 0.3298,
+      "median_rmsd": 4.556
+    }
+  },
+  "elapsed_seconds": 4129.32
+}

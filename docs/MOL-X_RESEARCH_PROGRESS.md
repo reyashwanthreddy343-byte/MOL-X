@@ -117,3 +117,41 @@ Independently recomputed from individual seed records in `scripts/results_v4/e1_
 ## 9. Final Verdict on Manuscript Inclusion
 
 **Include now (with exact caveats):** `EXP-2` (Parts A/B/C), `EXP-4` (explicitly labeled *crystal-complex scoring, not prospective screening*), `EXP-7` (explicitly showing scaffold-seed variance and protein-proxy residual overlap), and the verified `6LU7` covalent `LINK` record (`1.79 Å`, `49` HA). **Hold back:** `EXP-1` `1HVR` re-docking RMSDs until the PDBQT element parser is corrected.
+
+
+---
+
+## 10. Iteration 2 & Finalization Pass Summary (2026-12-27)
+
+### Task Execution Table
+
+| Task | Status | `N` / Seeds | Runtime | Result Artifact |
+| --- | --- | --- | ---: | --- |
+| **T1 / EXP-8** Canonical splits | Completed | `9,960` rows, seeds `42–46` | `498.0s` | `scripts/results_v4/exp8_splits.json` |
+| **T2 / EXP-9** Protein30 identity split | Completed | `4,792` seqs → `2,144` cl. | `436.1s` | `scripts/results_v4/exp9_protein30.json` |
+| **T3 / EXP-10** Affinity + controls | Completed | `5` splits × `3` model seeds | `3,642.0s` | `scripts/results_v4/exp10_affinity_controls.json` |
+| **T4 / EXP-14** Matched standardization | Completed | `8,533 / 835` identical `pdb_id` | `55.7s` | `scripts/results_v4/exp14_matched_standardization.json` |
+| **T5 / EXP-1R** Repaired redocking | Completed | `4` non-cov (`6LU7` excl.) | `1,238.1s` | `scripts/results_v4/exp1r_docking_repair.json` |
+| **T6 / EXP-11** Docked-pose evaluation | Completed | `94 / 120` docked (`powered`) | `4,129.3s` | `scripts/results_v4/exp11_docked_pose_exp4.json` |
+| **T7a / EXP-12** VAE 2×2 ablation | Running (not completed) | 3 new cells × 2 seeds | — | `scripts/results_v4/exp12_vae_2x2.py` |
+| **T7b / EXP-13** SMILES-LSTM baseline | Running (seed 0 done) | 3 seeds × 10k mols | — | `scripts/results_v4/exp13_smiles_lstm.py` |
+| **T8** Layer A fixes + tests | Completed | `3/3` pytest + `tsc --noEmit` | `11.1s` | `tests/test_api.py` |
+| **T9 / F1–F4** Manuscript + Supplement | Completed | Main + Supp PDF/DOCX | `28s` | `MOL-X_Complete_Research_Manuscript.{pdf,docx}`, `docs/MOL-X_SUPPLEMENTARY.pdf` |
+
+### Key Iteration-2 Scientific Corrections & Discoveries
+
+1. **Exact seed-42 canonical scaffold reproduction verified:** `7,971 / 997 / 992` (`0` SMILES/scaffold overlap across all 5 seeds `42–46`).
+2. **Protein30 clustering:** `2,144` clusters (`1,939` exact Needleman–Wunsch global alignments, identity `≥ 0.30`, coverage `≥ 0.80`), `0` cluster overlap across all 5 seeds. Residual ligand overlap: `115–161` SMILES, `133–158` scaffolds.
+3. **Negative controls (`EXP-10`)** confirmed: `shuffled_pocket_rf` ≈ `0.0055–0.0326` (zero leakage); `target_identity_baseline` drops `0.6030 → 0.0390` on `protein30`; `size_only_rf` (4 descriptors) reaches `0.4909` on `protein30` (vs `0.5170` Morgan RF). Split-seed SD (`0.014–0.059`) is `10–35×` larger than model-seed SD (`0.001–0.003`).
+4. **Matched standardization (`EXP-14`) reversed the old unmatched finding:** on identical `8,533 / 835` `pdb_id` rows, `orig r = 0.5632` vs `std r = 0.5500` (`ΔRMSE = +0.0147`, cluster CI `[0.0020, 0.0273]`, Wilcoxon `p = 0.01897`, **original lower `|error|`**).
+5. **Repaired `EXP-1R` redocking identified Meeko `G0: 2` macrocycle glue pseudo-atoms in `1HVR`:** exact-connectivity `rdMolAlign.CalcRMS` (`46/46` HA) flipped `1HVR` from legacy `1.9828 Å` (pass) to **`3.6249 Å` (fail)**. Clean passes: `1X70 0.3925 Å`, `1IEP 0.6322 Å`, `2B8L 0.6252 Å`.
+6. **Pose-perturbed retrospective `EXP-11` (`n = 94/120`, powered):** pose recovery `< 2.0 Å` = `31/94 (32.98%)`, median RMSD `4.556 Å`; Vina score vs. `pAff`: `r = -0.4250, ρ = -0.4221 (p < 1e-4)`. Crystal-to-docked degradation: `pocket_only 0.5312 → 0.4861 (Δr = -0.0451, ΔRMSE = +0.0629)`, `combined 0.6204 → 0.6099 (Δr = -0.0105, ΔRMSE = +0.0190)`.
+7. **Preliminary `EXP-13` SMILES-LSTM seed 0:** `val = 0.4949`, `uniq = 0.9646`, **`FCD = 2.1884`**, **`Brenk clean = 53.23%`**, **`QED = 0.5437`** (vastly closer to real training ligands than SELFIES GRU VAE `v3`'s `FCD = 13.50`, `Brenk = 19.49%`).
+
+### Moved Internal Author-Verification Checklist
+
+- [ ] Confirm corresponding email address, ORCID IDs, and **Prof. Balarama Murthy's** official designation and placement (author list vs. acknowledgments).
+- [ ] Confirm CRediT contributions, funding statement, conflict-of-interest declaration, and AI-use disclosure.
+- [ ] Verify LIT-PCBA citation marked `[VERIFY]` in Table 7 before journal submission.
+- [ ] Wait for / ingest `EXP-12` (`exp12_vae_2x2.json`) and `EXP-13` (`exp13_smiles_lstm.json`) once background training completes.
+- [ ] Audit tracked files containing per-complex PDB IDs + experimental `pAff` before public redistribution (note: PDBbind raw structures are not redistributed).

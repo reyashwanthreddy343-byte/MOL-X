@@ -10,14 +10,19 @@ Provides three high‑level APIs:
 from __future__ import annotations
 
 import json
+import logging
 import os
 from typing import List, Tuple
 
+logger = logging.getLogger(__name__)
+
 try:
     from rdkit import Chem
-    from rdkit.Chem import AllChem, DataStructs
+    from rdkit.Chem import DataStructs, rdFingerprintGenerator
+    _MORGAN_GEN = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048)
     RDKIT_OK = True
 except ImportError:
+    _MORGAN_GEN = None
     RDKIT_OK = False
 
 # Path to where the JSON reference library will be stored (within the repo)
@@ -49,45 +54,49 @@ def _load_fda_drugs() -> List[dict]:
         json.dump(fallback, f, indent=2)
     return fallback
 
-def fingerprint(smiles: str) -> bytes:
-    """Return the Morgan (ECFP4) fingerprint as ``bytes``.
-
-    The fingerprint is a 2048‑bit vector, identical to the default used by
-    most cheminformatics tools. ``bytes`` are used because they are JSON‑serialisable
-    via ``base64`` when sent over the API.
-    """
-    if not RDKIT_OK:
+def _fp_obj(smiles: str):
+    """Return an RDKit Morgan (ECFP4, 2048-bit, r=2) ExplicitBitVect."""
+    if not RDKIT_OK or _MORGAN_GEN is None:
         raise RuntimeError("RDKit is required for fingerprinting")
     mol = Chem.MolFromSmiles(smiles)
     if mol is None:
         raise ValueError(f"Invalid SMILES: {smiles}")
-    fp = AllChem.GetMorganFingerprintAsBitVect(mol, radius=2, nBits=2048)
-    return fp.ToBinary()
+    return _MORGAN_GEN.GetFingerprint(mol)
+
+
+def fingerprint(smiles: str) -> bytes:
+    """Return the Morgan (ECFP4) fingerprint as ``bytes`` (compatible with RDKit 2026.3.1)."""
+    return _fp_obj(smiles).ToBinary()
+
 
 def tanimoto_similarity(fp_a: bytes, fp_b: bytes) -> float:
-    """Calculate Tanimoto similarity between two bit‑vectors (bytes)."""
+    """Calculate Tanimoto similarity between two binary bit-vectors."""
     if not RDKIT_OK:
         raise RuntimeError("RDKit is required for similarity calculation")
-    a = DataStructs.ExplicitBitVect(DataStructs.CreateFromBinary(fp_a))
-    b = DataStructs.ExplicitBitVect(DataStructs.CreateFromBinary(fp_b))
-    return DataStructs.TanimotoSimilarity(a, b)
+    a = DataStructs.ExplicitBitVect(2048)
+    a.FromBinary(fp_a)
+    b = DataStructs.ExplicitBitVect(2048)
+    b.FromBinary(fp_b)
+    return float(DataStructs.TanimotoSimilarity(a, b))
+
 
 def most_similar(smiles: str, top_n: int = 5) -> List[Tuple[str, str, float]]:
     """Return a list of the ``top_n`` most similar FDA drugs.
 
     Each entry is a tuple ``(drug_name, drug_smiles, similarity)`` sorted from
-    highest to lowest similarity.
+    highest to lowest similarity. Errors are logged explicitly rather than
+    silently swallowed.
     """
-    query_fp = fingerprint(smiles)
+    query_fp = _fp_obj(smiles)
     drug_lib = _load_fda_drugs()
     results: List[Tuple[str, str, float]] = []
     for drug in drug_lib:
         try:
-            fp = fingerprint(drug["smiles"])
-            sim = tanimoto_similarity(query_fp, fp)
+            fp = _fp_obj(drug["smiles"])
+            sim = float(DataStructs.TanimotoSimilarity(query_fp, fp))
             results.append((drug["name"], drug["smiles"], sim))
-        except Exception:
-            continue
+        except Exception as exc:
+            logger.warning("Similarity skipped for %s (%s): %s", drug.get("name"), drug.get("smiles"), exc)
     results.sort(key=lambda x: x[2], reverse=True)
     return results[:top_n]
 

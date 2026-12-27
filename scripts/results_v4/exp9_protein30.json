@@ -1,0 +1,83 @@
+{
+  "experiment": "EXP-9_protein30_identity_split",
+  "clustering_stats": {
+    "method": "3-mer Jaccard prefilter (>=0.08, >=3 shared k-mers, cov>=0.8) + exact global Needleman-Wunsch identity (>=0.30) greedy clustering (mmseqs2/cd-hit/Biopython unavailable in sandbox/env)",
+    "identity_threshold": 0.3,
+    "coverage_threshold": 0.8,
+    "unique_sequences": 4792,
+    "n_clusters": 2144,
+    "n_dp_alignments": 1939,
+    "size_min": 1,
+    "size_median": 1.0,
+    "size_p90": 4.0,
+    "size_max": 108,
+    "singleton_clusters": 1341,
+    "elapsed_seconds": 436.07
+  },
+  "missing_seqres_count": 0,
+  "secondary_3mer_proxy_clusters": 2277,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "overlaps_by_seed": {
+    "42": {
+      "counts": {
+        "train": 7969,
+        "val": 996,
+        "test": 995
+      },
+      "train_test_unique_smiles_overlap": 115,
+      "train_val_unique_smiles_overlap": 159,
+      "train_test_unique_nonempty_scaffold_overlap": 156,
+      "train_test_protein30_cluster_overlap": 0
+    },
+    "43": {
+      "counts": {
+        "train": 7968,
+        "val": 1000,
+        "test": 992
+      },
+      "train_test_unique_smiles_overlap": 161,
+      "train_val_unique_smiles_overlap": 123,
+      "train_test_unique_nonempty_scaffold_overlap": 158,
+      "train_test_protein30_cluster_overlap": 0
+    },
+    "44": {
+      "counts": {
+        "train": 7968,
+        "val": 1001,
+        "test": 991
+      },
+      "train_test_unique_smiles_overlap": 136,
+      "train_val_unique_smiles_overlap": 125,
+      "train_test_unique_nonempty_scaffold_overlap": 157,
+      "train_test_protein30_cluster_overlap": 0
+    },
+    "45": {
+      "counts": {
+        "train": 7973,
+        "val": 1007,
+        "test": 980
+      },
+      "train_test_unique_smiles_overlap": 132,
+      "train_val_unique_smiles_overlap": 169,
+      "train_test_unique_nonempty_scaffold_overlap": 145,
+      "train_test_protein30_cluster_overlap": 0
+    },
+    "46": {
+      "counts": {
+        "train": 7969,
+        "val": 1010,
+        "test": 981
+      },
+      "train_test_unique_smiles_overlap": 146,
+      "train_val_unique_smiles_overlap": 130,
+      "train_test_unique_nonempty_scaffold_overlap": 133,
+      "train_test_protein30_cluster_overlap": 0
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "experiment": "EXP-14_matched_standardization_control",
+  "partition": "backend/app/data/processed_v3_std/{train,test}.csv (identical pdb_id sets for BOTH models)",
+  "counts": {
+    "train": 8533,
+    "test": 835
+  },
+  "n_smiles_changed_in_train": 6473,
+  "n_smiles_changed_in_test": 584,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "rf_params": {
+    "n_estimators": 200,
+    "max_depth": null,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt"
+  },
+  "original_smiles_rf": {
+    "pearson_r": {
+      "mean": 0.5632,
+      "std": 0.0031
+    },
+    "spearman_rho": {
+      "mean": 0.5569,
+      "std": 0.0043
+    },
+    "rmse": {
+      "mean": 1.559,
+      "std": 0.0029
+    },
+    "mae": {
+      "mean": 1.2434,
+      "std": 0.0045
+    }
+  },
+  "standardized_smiles_rf": {
+    "pearson_r": {
+      "mean": 0.55,
+      "std": 0.0019
+    },
+    "spearman_rho": {
+      "mean": 0.545,
+      "std": 0.0017
+    },
+    "rmse": {
+      "mean": 1.5737,
+      "std": 0.0019
+    },
+    "mae": {
+      "mean": 1.252,
+      "std": 0.0024
+    }
+  },
+  "delta_std_minus_orig_mean_seed": {
+    "pearson_r": -0.0132,
+    "spearman_rho": -0.0119,
+    "rmse": 0.0147,
+    "mae": 0.0086
+  },
+  "cluster_bootstrap_95ci": {
+    "bootstrap_type": "cluster_bootstrap_on_test_scaffolds",
+    "n_clusters": 536,
+    "n_resamples": 1000,
+    "delta_r_std_minus_orig_95ci": [
+      -0.0282,
+      -0.0004
+    ],
+    "delta_rmse_std_minus_orig_95ci": [
+      0.002,
+      0.0273
+    ],
+    "delta_mae_std_minus_orig_95ci": [
+      -0.0036,
+      0.0195
+    ]
+  },
+  "wilcoxon_abs_error_mean_pred": {
+    "statistic_W": 158158.5,
+    "p_value": 0.01897,
+    "mean_abs_err_orig": 1.2419,
+    "mean_abs_err_std": 1.2501,
+    "mean_diff_std_minus_orig": 0.0082,
+    "median_diff_std_minus_orig": 0.0106,
+    "direction": "original lower |error|"
+  },
+  "elapsed_seconds": 55.67
+}
