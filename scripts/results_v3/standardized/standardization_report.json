@@ -1,0 +1,99 @@
+{
+  "experiment": "E2_charge_standardization",
+  "elapsed_seconds": 473.3,
+  "main_kd_ki": {
+    "n_input_rows": 9960,
+    "n_failed_standardize": 0,
+    "n_smiles_changed": 7484,
+    "frac_smiles_changed": 0.7514,
+    "charge_dist_before": {
+      "-13": 1,
+      "-12": 1,
+      "-11": 12,
+      "-9": 5,
+      "-8": 17,
+      "-7": 5,
+      "-6": 30,
+      "-5": 64,
+      "-4": 254,
+      "-3": 398,
+      "-2": 814,
+      "-1": 1506,
+      "0": 3919,
+      "1": 2043,
+      "2": 579,
+      "3": 154,
+      "4": 102,
+      "5": 44,
+      "6": 11,
+      "10": 1
+    },
+    "charge_dist_after": {
+      "-2": 1,
+      "-1": 11,
+      "0": 9820,
+      "1": 112,
+      "2": 16
+    },
+    "nonzero_charge_before": 6041,
+    "nonzero_charge_after": 140,
+    "within_split_duplicates": {
+      "train": {
+        "orig_within_split_dups": 1758,
+        "std_within_split_dups": 1859,
+        "dropped_newly_created_dups": 101
+      },
+      "val": {
+        "orig_within_split_dups": 395,
+        "std_within_split_dups": 399,
+        "dropped_newly_created_dups": 4
+      },
+      "test": {
+        "orig_within_split_dups": 167,
+        "std_within_split_dups": 173,
+        "dropped_newly_created_dups": 6
+      }
+    },
+    "moved_to_train_for_zero_overlap": {
+      "val_to_train": 512,
+      "test_to_train": 151
+    },
+    "new_split_sizes": {
+      "train": 8533,
+      "val": 481,
+      "test": 835
+    },
+    "new_unique_smiles": {
+      "train": 6393,
+      "val": 423,
+      "test": 695
+    },
+    "new_unique_scaffolds": {
+      "train": 3053,
+      "val": 316,
+      "test": 536
+    },
+    "leakage_assertions_passed": true
+  },
+  "generator_smiles": {
+    "n_input": 11454,
+    "n_failed": 0,
+    "n_smiles_changed": 7813,
+    "dropped_within_split_dups": {
+      "train": 142,
+      "val": 8,
+      "test": 7
+    },
+    "moved_to_train_for_zero_overlap": {
+      "val_to_train": 222,
+      "test_to_train": 126
+    },
+    "new_counts_by_split": {
+      "train": 9467,
+      "val": 783,
+      "test": 1020
+    },
+    "total_unique_after": 11270,
+    "leakage_assertions_passed": true
+  }
+}

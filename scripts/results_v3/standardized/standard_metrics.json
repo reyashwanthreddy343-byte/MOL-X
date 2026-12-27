@@ -1,0 +1,478 @@
+{
+  "experiment": "E2_standardized_metrics",
+  "elapsed_seconds": 531.0,
+  "fcd_computed": true,
+  "models": {
+    "vae_v3_standardized": {
+      "summary_mean_std": {
+        "n_seeds": 3,
+        "pass_rates": {
+          "lipinski_ro5": {
+            "mean": 0.822,
+            "std": 0.0127
+          },
+          "veber": {
+            "mean": 0.7754,
+            "std": 0.0161
+          },
+          "pains_abc_clean": {
+            "mean": 0.968,
+            "std": 0.0024
+          },
+          "brenk_clean": {
+            "mean": 0.2007,
+            "std": 0.0042
+          }
+        },
+        "properties": {
+          "mw": {
+            "mean_across_seeds": {
+              "mean": 324.5571,
+              "std": 4.1802
+            },
+            "within_seed_std_mean": 145.7438
+          },
+          "logp": {
+            "mean_across_seeds": {
+              "mean": 1.8762,
+              "std": 0.0835
+            },
+            "within_seed_std_mean": 1.9965
+          },
+          "tpsa": {
+            "mean_across_seeds": {
+              "mean": 86.4053,
+              "std": 0.4162
+            },
+            "within_seed_std_mean": 50.0344
+          },
+          "hbd": {
+            "mean_across_seeds": {
+              "mean": 2.5498,
+              "std": 0.0473
+            },
+            "within_seed_std_mean": 1.7941
+          },
+          "hba": {
+            "mean_across_seeds": {
+              "mean": 4.8494,
+              "std": 0.0525
+            },
+            "within_seed_std_mean": 2.7551
+          },
+          "rotatable_bonds": {
+            "mean_across_seeds": {
+              "mean": 5.9988,
+              "std": 0.2624
+            },
+            "within_seed_std_mean": 5.1286
+          }
+        },
+        "snn_mean_max_tanimoto_to_train": {
+          "mean": 0.2365,
+          "std": 0.0049
+        },
+        "predicted_pAff_weak_rf": {
+          "label": "predicted by a weak ligand-only model, r=0.57",
+          "mean": 5.9645,
+          "std": 0.0172
+        },
+        "fcd": {
+          "mean": 16.048,
+          "std": 0.3407
+        }
+      },
+      "per_seed": [
+        {
+          "n_unique_valid": 9920,
+          "pass_rates": {
+            "lipinski_ro5": 0.8268,
+            "veber": 0.773,
+            "pains_abc_clean": 0.9664,
+            "brenk_clean": 0.1966
+          },
+          "properties": {
+            "mw": {
+              "mean": 325.371,
+              "std": 145.5281
+            },
+            "logp": {
+              "mean": 1.9181,
+              "std": 1.9414
+            },
+            "tpsa": {
+              "mean": 86.8356,
+              "std": 49.8972
+            },
+            "hbd": {
+              "mean": 2.5168,
+              "std": 1.7746
+            },
+            "hba": {
+              "mean": 4.8212,
+              "std": 2.7419
+            },
+            "rotatable_bonds": {
+              "mean": 6.0721,
+              "std": 5.1149
+            }
+          },
+          "snn_mean_max_tanimoto_to_train": 0.2422,
+          "snn_sample_size": 2000,
+          "predicted_pAff_weak_rf": {
+            "label": "predicted by a weak ligand-only model, r=0.57",
+            "mean": 5.9653,
+            "std": 0.7198
+          },
+          "fcd": 15.6711,
+          "fcd_dropped_untokenizable": 0
+        },
+        {
+          "n_unique_valid": 9943,
+          "pass_rates": {
+            "lipinski_ro5": 0.8315,
+            "veber": 0.7926,
+            "pains_abc_clean": 0.9707,
+            "brenk_clean": 0.205
+          },
+          "properties": {
+            "mw": {
+              "mean": 320.0298,
+              "std": 141.4265
+            },
+            "logp": {
+              "mean": 1.7801,
+              "std": 1.988
+            },
+            "tpsa": {
+              "mean": 86.0047,
+              "std": 48.5338
+            },
+            "hbd": {
+              "mean": 2.5286,
+              "std": 1.7659
+            },
+            "hba": {
+              "mean": 4.9099,
+              "std": 2.7214
+            },
+            "rotatable_bonds": {
+              "mean": 5.7075,
+              "std": 4.9192
+            }
+          },
+          "snn_mean_max_tanimoto_to_train": 0.2335,
+          "snn_sample_size": 2000,
+          "predicted_pAff_weak_rf": {
+            "label": "predicted by a weak ligand-only model, r=0.57",
+            "mean": 5.947,
+            "std": 0.7184
+          },
+          "fcd": 16.1388,
+          "fcd_dropped_untokenizable": 0
+        },
+        {
+          "n_unique_valid": 9943,
+          "pass_rates": {
+            "lipinski_ro5": 0.8076,
+            "veber": 0.7606,
+            "pains_abc_clean": 0.9668,
+            "brenk_clean": 0.2006
+          },
+          "properties": {
+            "mw": {
+              "mean": 328.2705,
+              "std": 150.2769
+            },
+            "logp": {
+              "mean": 1.9304,
+              "std": 2.0601
+            },
+            "tpsa": {
+              "mean": 86.3757,
+              "std": 51.6723
+            },
+            "hbd": {
+              "mean": 2.6039,
+              "std": 1.8418
+            },
+            "hba": {
+              "mean": 4.817,
+              "std": 2.802
+            },
+            "rotatable_bonds": {
+              "mean": 6.2168,
+              "std": 5.3517
+            }
+          },
+          "snn_mean_max_tanimoto_to_train": 0.2339,
+          "snn_sample_size": 2000,
+          "predicted_pAff_weak_rf": {
+            "label": "predicted by a weak ligand-only model, r=0.57",
+            "mean": 5.9813,
+            "std": 0.7087
+          },
+          "fcd": 16.3341,
+          "fcd_dropped_untokenizable": 0
+        }
+      ]
+    },
+    "stoned_style_standardized": {
+      "summary_mean_std": {
+        "n_seeds": 3,
+        "pass_rates": {
+          "lipinski_ro5": {
+            "mean": 0.7413,
+            "std": 0.0052
+          },
+          "veber": {
+            "mean": 0.7517,
+            "std": 0.0044
+          },
+          "pains_abc_clean": {
+            "mean": 0.9497,
+            "std": 0.0047
+          },
+          "brenk_clean": {
+            "mean": 0.1616,
+            "std": 0.003
+          }
+        },
+        "properties": {
+          "mw": {
+            "mean_across_seeds": {
+              "mean": 366.6571,
+              "std": 1.5182
+            },
+            "within_seed_std_mean": 161.977
+          },
+          "logp": {
+            "mean_across_seeds": {
+              "mean": 1.6624,
+              "std": 0.0237
+            },
+            "within_seed_std_mean": 2.3266
+          },
+          "tpsa": {
+            "mean_across_seeds": {
+              "mean": 98.5777,
+              "std": 0.6924
+            },
+            "within_seed_std_mean": 64.0018
+          },
+          "hbd": {
+            "mean_across_seeds": {
+              "mean": 2.7563,
+              "std": 0.0193
+            },
+            "within_seed_std_mean": 2.2144
+          },
+          "hba": {
+            "mean_across_seeds": {
+              "mean": 5.2185,
+              "std": 0.0411
+            },
+            "within_seed_std_mean": 3.0356
+          },
+          "rotatable_bonds": {
+            "mean_across_seeds": {
+              "mean": 6.5924,
+              "std": 0.0426
+            },
+            "within_seed_std_mean": 5.2311
+          }
+        },
+        "snn_mean_max_tanimoto_to_train": {
+          "mean": 0.3773,
+          "std": 0.0029
+        },
+        "predicted_pAff_weak_rf": {
+          "label": "predicted by a weak ligand-only model, r=0.57",
+          "mean": 6.0681,
+          "std": 0.0107
+        },
+        "fcd": {
+          "mean": 8.5711,
+          "std": 0.0636
+        }
+      },
+      "per_seed": [
+        {
+          "n_unique_valid": 9833,
+          "pass_rates": {
+            "lipinski_ro5": 0.7459,
+            "veber": 0.7566,
+            "pains_abc_clean": 0.9525,
+            "brenk_clean": 0.1585
+          },
+          "properties": {
+            "mw": {
+              "mean": 365.3575,
+              "std": 162.0892
+            },
+            "logp": {
+              "mean": 1.6875,
+              "std": 2.3054
+            },
+            "tpsa": {
+              "mean": 97.7791,
+              "std": 63.1077
+            },
+            "hbd": {
+              "mean": 2.7355,
+              "std": 2.1982
+            },
+            "hba": {
+              "mean": 5.178,
+              "std": 2.9964
+            },
+            "rotatable_bonds": {
+              "mean": 6.557,
+              "std": 5.2328
+            }
+          },
+          "snn_mean_max_tanimoto_to_train": 0.3766,
+          "snn_sample_size": 2000,
+          "predicted_pAff_weak_rf": {
+            "label": "predicted by a weak ligand-only model, r=0.57",
+            "mean": 6.0606,
+            "std": 0.9442
+          },
+          "fcd": 8.6394,
+          "fcd_dropped_untokenizable": 5
+        },
+        {
+          "n_unique_valid": 9844,
+          "pass_rates": {
+            "lipinski_ro5": 0.7423,
+            "veber": 0.7482,
+            "pains_abc_clean": 0.9523,
+            "brenk_clean": 0.1618
+          },
+          "properties": {
+            "mw": {
+              "mean": 366.2879,
+              "std": 162.0388
+            },
+            "logp": {
+              "mean": 1.6403,
+              "std": 2.3527
+            },
+            "tpsa": {
+              "mean": 98.9438,
+              "std": 64.8581
+            },
+            "hbd": {
+              "mean": 2.7597,
+              "std": 2.236
+            },
+            "hba": {
+              "mean": 5.2174,
+              "std": 3.059
+            },
+            "rotatable_bonds": {
+              "mean": 6.6397,
+              "std": 5.256
+            }
+          },
+          "snn_mean_max_tanimoto_to_train": 0.3804,
+          "snn_sample_size": 2000,
+          "predicted_pAff_weak_rf": {
+            "label": "predicted by a weak ligand-only model, r=0.57",
+            "mean": 6.0633,
+            "std": 0.9522
+          },
+          "fcd": 8.5603,
+          "fcd_dropped_untokenizable": 9
+        },
+        {
+          "n_unique_valid": 9846,
+          "pass_rates": {
+            "lipinski_ro5": 0.7357,
+            "veber": 0.7503,
+            "pains_abc_clean": 0.9442,
+            "brenk_clean": 0.1645
+          },
+          "properties": {
+            "mw": {
+              "mean": 368.3259,
+              "std": 161.803
+            },
+            "logp": {
+              "mean": 1.6595,
+              "std": 2.3216
+            },
+            "tpsa": {
+              "mean": 99.0102,
+              "std": 64.0397
+            },
+            "hbd": {
+              "mean": 2.7736,
+              "std": 2.209
+            },
+            "hba": {
+              "mean": 5.2601,
+              "std": 3.0513
+            },
+            "rotatable_bonds": {
+              "mean": 6.5804,
+              "std": 5.2044
+            }
+          },
+          "snn_mean_max_tanimoto_to_train": 0.3748,
+          "snn_sample_size": 2000,
+          "predicted_pAff_weak_rf": {
+            "label": "predicted by a weak ligand-only model, r=0.57",
+            "mean": 6.0804,
+            "std": 0.94
+          },
+          "fcd": 8.5135,
+          "fcd_dropped_untokenizable": 7
+        }
+      ]
+    },
+    "train_reference_standardized": {
+      "n_unique_valid": 6242,
+      "pass_rates": {
+        "lipinski_ro5": 0.6615,
+        "veber": 0.7275,
+        "pains_abc_clean": 0.959,
+        "brenk_clean": 0.5559
+      },
+      "properties": {
+        "mw": {
+          "mean": 398.5217,
+          "std": 154.6063
+        },
+        "logp": {
+          "mean": 2.049,
+          "std": 2.7761
+        },
+        "tpsa": {
+          "mean": 114.639,
+          "std": 71.777
+        },
+        "hbd": {
+          "mean": 3.1107,
+          "std": 2.5464
+        },
+        "hba": {
+          "mean": 5.5516,
+          "std": 3.1156
+        },
+        "rotatable_bonds": {
+          "mean": 6.2917,
+          "std": 5.041
+        }
+      },
+      "snn_mean_max_tanimoto_to_train": 1.0,
+      "snn_sample_size": 2000,
+      "predicted_pAff_weak_rf": {
+        "label": "predicted by a weak ligand-only model, r=0.57",
+        "mean": 6.3672,
+        "std": 1.368
+      },
+      "fcd": "not computed"
+    }
+  }
+}

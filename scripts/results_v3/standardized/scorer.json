@@ -1,0 +1,127 @@
+{
+  "experiment": "E2_standardized_scorer",
+  "counts": {
+    "train": 8533,
+    "val": 481,
+    "test": 835
+  },
+  "elapsed_seconds": 570.7,
+  "models": {
+    "train_mean_baseline": {
+      "test_metrics": {
+        "pearson_r": 0.0,
+        "spearman_rho": 0.0,
+        "rmse": 1.9243,
+        "mae": 1.5587
+      }
+    },
+    "random_forest": {
+      "selected_params": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "max_features": 0.3
+      },
+      "test_summary": {
+        "pearson_r": {
+          "mean": 0.5485,
+          "std": 0.006,
+          "per_seed": [
+            0.5433,
+            0.5524,
+            0.5502,
+            0.5553,
+            0.5411
+          ]
+        },
+        "spearman_rho": {
+          "mean": 0.5404,
+          "std": 0.0083,
+          "per_seed": [
+            0.5351,
+            0.5459,
+            0.5408,
+            0.5505,
+            0.5297
+          ]
+        },
+        "rmse": {
+          "mean": 1.5511,
+          "std": 0.0069,
+          "per_seed": [
+            1.5571,
+            1.5462,
+            1.55,
+            1.5432,
+            1.5592
+          ]
+        },
+        "mae": {
+          "mean": 1.2236,
+          "std": 0.0061,
+          "per_seed": [
+            1.2275,
+            1.2204,
+            1.2216,
+            1.2166,
+            1.232
+          ]
+        }
+      }
+    },
+    "ligand_only_mlp": {
+      "selected_params": {
+        "hidden": 512,
+        "dropout": 0.3,
+        "lr": 0.001,
+        "weight_decay": 0.0001
+      },
+      "test_summary": {
+        "pearson_r": {
+          "mean": 0.4903,
+          "std": 0.0139,
+          "per_seed": [
+            0.5019,
+            0.4828,
+            0.4799,
+            0.4783,
+            0.5084
+          ]
+        },
+        "spearman_rho": {
+          "mean": 0.4654,
+          "std": 0.0157,
+          "per_seed": [
+            0.4729,
+            0.4666,
+            0.4459,
+            0.4553,
+            0.4865
+          ]
+        },
+        "rmse": {
+          "mean": 1.6534,
+          "std": 0.0295,
+          "per_seed": [
+            1.6314,
+            1.688,
+            1.6663,
+            1.6663,
+            1.6151
+          ]
+        },
+        "mae": {
+          "mean": 1.2701,
+          "std": 0.0186,
+          "per_seed": [
+            1.255,
+            1.2912,
+            1.2842,
+            1.2724,
+            1.2475
+          ]
+        }
+      }
+    }
+  }
+}
