@@ -54,7 +54,12 @@ def eval_generated(raw_smiles: List[str], train_smiles: List[str], train_set: se
     uniq = list(dict.fromkeys(valid))
     mols = [Chem.MolFromSmiles(s) for s in uniq]
     mols = [m for m in mols if m is not None]
-    scafs = {MurckoScaffold.MurckoScaffoldSmiles(mol=m) for m in mols}
+    scafs = set()
+    for m in mols:
+        try:
+            scafs.add(MurckoScaffold.MurckoScaffoldSmiles(mol=m))
+        except Exception:
+            pass
     qeds = [QED.qed(m) for m in mols]
     sas = [tv3.sascorer.calculateScore(m) for m in mols]
     brenk_clean = sum(1 for m in mols if not brenk_cat.HasMatch(m)) / max(1, len(mols))

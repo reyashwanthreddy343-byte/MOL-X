@@ -1,0 +1,107 @@
+{
+  "experiment": "EXP-13_smiles_lstm_baseline",
+  "architecture": "Char-level 2-layer LSTM, emb=128, hidden=256, epochs=30",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "n_sample_per_seed": 10000,
+  "fcd_reference": "backend/app/data/processed_v2/generator_smiles.csv (train split; same as results_v2/standard_metrics.json)",
+  "summary_mean_std": {
+    "validity": {
+      "mean": 0.4816,
+      "std": 0.0255
+    },
+    "uniqueness": {
+      "mean": 0.9682,
+      "std": 0.0094
+    },
+    "novelty_vs_train": {
+      "mean": 0.9734,
+      "std": 0.0039
+    },
+    "scaffold_novelty": {
+      "mean": 0.9141,
+      "std": 0.0096
+    },
+    "internal_diversity": {
+      "mean": 0.9025,
+      "std": 0.003
+    },
+    "mean_qed": {
+      "mean": 0.5056,
+      "std": 0.0332
+    },
+    "mean_sa": {
+      "mean": 3.6556,
+      "std": 0.0948
+    },
+    "brenk_clean": {
+      "mean": 0.4981,
+      "std": 0.033
+    },
+    "snn_to_train": {
+      "mean": 0.3384,
+      "std": 0.0058
+    },
+    "fcd": {
+      "mean": 2.5304,
+      "std": 0.4632
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 0,
+      "train_seconds": 3874.3,
+      "n_generated": 10000,
+      "n_valid": 4949,
+      "n_unique": 4774,
+      "validity": 0.4949,
+      "uniqueness": 0.9646,
+      "novelty_vs_train": 0.9728,
+      "scaffold_novelty": 0.9127,
+      "internal_diversity": 0.9035,
+      "mean_qed": 0.5437,
+      "mean_sa": 3.5887,
+      "brenk_clean": 0.5323,
+      "snn_to_train": 0.336,
+      "fcd": 2.1884
+    },
+    {
+      "seed": 1,
+      "train_seconds": 1841.0,
+      "n_generated": 10000,
+      "n_valid": 4977,
+      "n_unique": 4872,
+      "validity": 0.4977,
+      "uniqueness": 0.9789,
+      "novelty_vs_train": 0.9776,
+      "scaffold_novelty": 0.9243,
+      "internal_diversity": 0.8991,
+      "mean_qed": 0.4834,
+      "mean_sa": 3.614,
+      "brenk_clean": 0.4665,
+      "snn_to_train": 0.3343,
+      "fcd": 2.3453
+    },
+    {
+      "seed": 2,
+      "train_seconds": 1235.8,
+      "n_generated": 10000,
+      "n_valid": 4522,
+      "n_unique": 4346,
+      "validity": 0.4522,
+      "uniqueness": 0.9611,
+      "novelty_vs_train": 0.9699,
+      "scaffold_novelty": 0.9053,
+      "internal_diversity": 0.9049,
+      "mean_qed": 0.4896,
+      "mean_sa": 3.7641,
+      "brenk_clean": 0.4956,
+      "snn_to_train": 0.345,
+      "fcd": 3.0575
+    }
+  ],
+  "elapsed_seconds": 6958.69
+}

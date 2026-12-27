@@ -26,7 +26,7 @@
 | `EXP-10` | Canonical affinity re-evaluation + controls | `scripts/results_v4/exp10_affinity_controls.json` | Completed |
 | `EXP-11` | Pose-perturbed docked-pose evaluation (`94/120`) | `scripts/results_v4/exp11_docked_pose_exp4.json` | Completed (`underpowered=false`) |
 | `EXP-12` | Controlled 2×2 VAE ablation | `scripts/results_v4/exp12_vae_2x2.json` | Not completed (running) |
-| `EXP-13` | Character-level SMILES-LSTM baseline | `scripts/results_v4/exp13_smiles_lstm.json` | Not completed (seed 0 done) |
+| `EXP-13` | Character-level SMILES-LSTM baseline (`3` seeds) | `scripts/results_v4/exp13_smiles_lstm.json` | Completed (`FCD 2.53 ± 0.46`) |
 | `EXP-14` | Matched standardization control (`8,533/835`) | `scripts/results_v4/exp14_matched_standardization.json` | Completed |
 
 ---

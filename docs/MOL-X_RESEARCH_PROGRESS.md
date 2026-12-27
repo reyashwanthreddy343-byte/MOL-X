@@ -155,3 +155,7 @@ Independently recomputed from individual seed records in `scripts/results_v4/e1_
 - [ ] Verify LIT-PCBA citation marked `[VERIFY]` in Table 7 before journal submission.
 - [ ] Wait for / ingest `EXP-12` (`exp12_vae_2x2.json`) and `EXP-13` (`exp13_smiles_lstm.json`) once background training completes.
 - [ ] Audit tracked files containing per-complex PDB IDs + experimental `pAff` before public redistribution (note: PDBbind raw structures are not redistributed).
+
+- **`EXP-12` (`task-2883`) update:** Cell `fb0.0_wd0.0` seed 0 completed 30 epochs and collapsed completely (`raw_kl = 0.0016`, `recon = 0.9110`, `loss = 0.9112`), then hit an RDKit `2026.03.1` `bad bond stereo` exception inside `MurckoScaffoldSmiles()` during evaluation. Fixed with `try/except` in `scripts/results_v4/exp12_vae_2x2.py` (ready to re-run when desired).
+
+- **`EXP-13` (`task-2784`, 3-seed SMILES-LSTM baseline) COMPLETED (`6,958.69s`, exit `0`):** `validity = 0.4816 ± 0.0255`, `uniqueness = 0.9682 ± 0.0094`, `novelty = 0.9734 ± 0.0039`, `scaffold_novelty = 0.9141 ± 0.0096`, `IntDiv = 0.9025 ± 0.0030`, `QED = 0.5056 ± 0.0332`, `SA = 3.6556 ± 0.0948`, **`Brenk clean = 49.81% ± 3.30%`**, `SNN = 0.3384 ± 0.0058`, **`FCD = 2.5304 ± 0.4632`** (saved to `scripts/results_v4/exp13_smiles_lstm.json`). Integrated into `MOL-X_RESEARCH_MANUSCRIPT.md`, `MOL-X_SUPPLEMENTARY.md`, and rebuilt PDF/DOCX.
