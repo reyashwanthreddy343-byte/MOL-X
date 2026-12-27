@@ -101,3 +101,16 @@ python scripts/results_v4/exp13_smiles_lstm.py
 python -m pytest tests/test_api.py -v
 cd frontend && npx tsc --noEmit
 ```
+
+
+---
+
+## S7. Redocking Reconciliation Table (`results_v2/redocking.json` vs. `EXP-1R`)
+
+| PDB ID | Legacy Hungarian (Å) | Repaired `CalcRMS` (Å) | Diff (Å) | HA (v2 / EXP-1R) | Cause |
+| --- | ---: | ---: | ---: | :---: | --- |
+| `1X70` | `0.4770` | `0.3925` | `−0.0845` | `28/28` / `28/28` | Within `0.1 Å` (minor conformer/mapping variation) |
+| `1IEP` | `0.8593` | `0.6322` | `−0.2271` | `37/37` / `37/37` | Independent seed-42 re-dock + exact connectivity `CalcRMS` |
+| `2B8L` | `1.1665` | `0.6252` | `−0.5413` | `41/41` / `41/41` | Independent seed-42 re-dock + exact connectivity `CalcRMS` |
+| `1HVR` | `1.9828` | **`3.6249`** | **`+1.6421`** | `46/48` / `46/46` | Meeko `G0:2/CG0:2` pseudo-atoms + legacy Hungarian cross-symmetry atom swaps |
+| `6LU7` | `4.0306` | Excluded | — | `49/44` / covalent | Covalent `LINK SG CYS A 145 --- C20 PJE C 5 (~1.79 Å)` |

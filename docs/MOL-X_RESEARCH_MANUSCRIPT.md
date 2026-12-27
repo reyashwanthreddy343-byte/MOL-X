@@ -159,21 +159,24 @@ Local AutoDock Vina v1.2.7 [29] with Meeko v0.8.0 [31] prepared five receptors (
 
 Across five canonical split seeds (**Table 3**, **Figure 4**), random-row splitting yielded the highest correlations for every model and dropped sharply under scaffold and 30%-identity protein partitioning. **Split-seed variance (`0.014–0.059`) exceeded within-split model-seed variance (`0.001–0.003`) by 10–35×.** Seed-42 scaffold ligand-only RF reproduced the baseline (`r = 0.5660` vs. `0.5669` legacy 5-seed mean).
 
-The negative controls cleanly exposed what each representation learns:
-- **Shuffled-pocket RF** collapsed to near zero (`0.0055–0.0326`), confirming zero target leakage inside the 36 contact features.
+The negative and compositional controls cleanly exposed what each representation actually learns:
+- **Shuffled-pocket RF** collapsed to near zero (`0.0055–0.0326`) when permuted globally, confirming zero target leakage. However, when shuffled **within ligand heavy-atom-count quintiles**, it recovered **`0.3403` (random), `0.3812` (scaffold), and `0.4059` (protein30)**—demonstrating substantial embedded ligand-size signal.
+- **Composition-only RF** (9 ligand element counts + 4 protein pocket contact totals, **zero pairwise terms**) reached **`0.7003 ± 0.0100` (random)**, **`0.6521 ± 0.0441` (scaffold)**, and **`0.5858 ± 0.0418` (protein30)**—matching or slightly *exceeding* the full 36-pair pocket-only RF (`0.7023 / 0.6468 / 0.5719`)! This strongly indicates that the pocket gain reflects **element composition and size** rather than specific pairwise 3D interactions.
 - **Target-identity baseline** plunged from **`0.6030`** (random) and **`0.5419`** (scaffold) to **`0.0390`** on 30%-identity protein splits, confirming that protein30 removes target-identity memorization.
-- **Size-only RF** (4 descriptors) achieved **`r = 0.4909`** on unseen proteins—almost matching 2,048-bit Morgan RF (`0.5170`, seed-42 cluster-bootstrap $\Delta r$ CI `[-0.0286, +0.0824]`).
+- **Size-only RF** (4 descriptors) achieved **`r = 0.4909`** on unseen proteins—statistically indistinguishable from 2,048-bit Morgan RF (seed-42 paired `size − ligand`: `random −0.0775 [−0.1054, −0.0492]`, `scaffold −0.1022 [−0.1574, −0.0543]`, `protein30 +0.0292 [−0.0104, +0.0748]`).
 - **Combined crystal-pose RF** outperformed ligand-only RF on every split with cluster-bootstrap 95% CIs strictly above zero (`random`: `[0.0307, 0.0607]`; `scaffold`: `[0.0404, 0.0891]`; `protein30`: `[0.0735, 0.1934]`).
 
 | Model / Control | Random Row $r$ (RMSE) | Murcko Scaffold $r$ (RMSE) | Protein30 $r$ (RMSE) | Protein30 $\Delta r$ 95% CI |
 | --- | ---: | ---: | ---: | :---: |
 | Combined RF *(crystal)* | `0.7459 ± 0.0097` (`1.3200`) | `0.6766 ± 0.0299` (`1.4073`) | `0.6133 ± 0.0446` (`1.4435`) | `[+0.0735, +0.1934]` |
+| Composition-only RF *(no pairs)* | `0.7003 ± 0.0100` (—) | `0.6521 ± 0.0441` (—) | `0.5858 ± 0.0418` (—) | — |
 | Pocket-only RF *(crystal)* | `0.7023 ± 0.0124` (`1.3874`) | `0.6468 ± 0.0398` (`1.4417`) | `0.5719 ± 0.0549` (`1.4998`) | `[−0.0190, +0.1497]` |
 | Ligand-only RF | `0.6962 ± 0.0143` (`1.4223`) | `0.5972 ± 0.0272` (`1.5478`) | `0.5170 ± 0.0586` (`1.5602`) | `[0.0000, 0.0000]` |
 | Ligand-only MLP | `0.6802 ± 0.0123` (`1.4718`) | `0.5576 ± 0.0419` (`1.6630`) | `0.4886 ± 0.0626` (`1.6917`) | `[−0.0458, +0.0220]` |
 | Size-only RF (4 desc.) | `0.6189 ± 0.0175` (`1.5282`) | `0.5250 ± 0.0564` (`1.6198`) | `0.4909 ± 0.0302` (`1.6183`) | `[−0.0286, +0.0824]` |
 | Target-identity mean | `0.6030 ± 0.0323` (`1.5639`) | `0.5419 ± 0.0655` (`1.6477`) | `0.0390 ± 0.1404` (`1.8839`) | `[−0.5265, −0.0767]` |
-| Shuffled-pocket RF | `0.0055 ± 0.0176` (`1.9968`) | `0.0214 ± 0.0458` (`1.9593`) | `0.0326 ± 0.0303` (`1.8637`) | `[−0.5670, −0.3351]` |
+| Quintile-shuffled pocket RF | `0.3403 ± 0.0157` (—) | `0.3812 ± 0.0527` (—) | `0.4059 ± 0.0662` (—) | — |
+| Shuffled-pocket RF (global) | `0.0055 ± 0.0176` (`1.9968`) | `0.0214 ± 0.0458` (`1.9593`) | `0.0326 ± 0.0303` (`1.8637`) | `[−0.5670, −0.3351]` |
 | Train-mean baseline | — (`1.9441`) | — (`1.9283`) | — (`1.8390`) | — |
 
 **Table 3.** Canonical split comparison and controls (5 split seeds `42–46` $\times$ 3 model seeds; mean ± **split SD**; cluster-bootstrap 95% CIs on seed-42 test clusters vs. ligand-only RF). Pocket-only and combined RF use oracle co-crystal coordinates.
@@ -238,10 +241,26 @@ Exact-connectivity Meeko pose reconstruction resolved the legacy column-slicing 
 
 ### 6.5 Pose-Perturbed Retrospective Evaluation (Docked-Pose Contact Scoring)
 
-On `94 / 120` stratified scaffold-test complexes that docked cleanly (`20` skipped `HA>65`, `4` timeouts, `2` embedding failures; **powered**, `underpowered=false`), top-pose recovery `<2.0 Å` succeeded for **`31/94` (`32.98%`)**, with **median RMSD `4.556 Å`**. Using these docked poses rather than oracle crystal coordinates degraded pocket-only RF (`r: 0.5312 → 0.4861`, $\Delta r=-0.0451$, $\Delta\text{RMSE}=+0.0629$) and slightly degraded combined RF (`r: 0.6204 → 0.6099`, $\Delta r=-0.0105$, $\Delta\text{RMSE}=+0.0190$; pose-invariant ligand-only RF: `0.5593`, RMSE `1.6359`; **Figure 9**). Vina docking scores on this larger sample correlated moderately with experimental $p\text{Aff}$ ($r=-0.4250, p<10^{-4}$; $\rho=-0.4221, p<10^{-4}$). **Caveat:** Because the docking box and pocket atoms remain defined from the crystal ligand, this is a *pose-perturbed retrospective evaluation*, not prospective virtual screening.
+On `94 / 120` stratified scaffold-test complexes that docked cleanly (`20` skipped `HA>65`, `4` timeouts, `2` embedding failures; **powered**, `underpowered=false`), top-pose recovery `<2.0 Å` succeeded for **`31/94` (`32.98%`)**, with **median RMSD `4.556 Å`**. Using these docked poses rather than oracle crystal coordinates degraded pocket-only RF (`r: 0.5312 → 0.4861`, $\Delta r=-0.0451$, $\Delta\text{RMSE}=+0.0629$) and slightly degraded combined RF (`r: 0.6204 → 0.6099`, $\Delta r=-0.0105$, $\Delta\text{RMSE}=+0.0190$; pose-invariant ligand-only RF: `0.5593`, RMSE `1.6359`; **Figure 9**). Vina docking scores on this larger sample correlated moderately with experimental $p\text{Aff}$ ($r=-0.4250, p=1.96\times 10^{-5}$; $\rho=-0.4221, p<10^{-4}$). Controlling for ligand heavy-atom count (Vina vs. HA: $r=-0.3713$), partial correlation remained significant (**partial $r=-0.3615, p=3.45\times 10^{-4}$; partial $\rho=-0.3099, p=2.37\times 10^{-3}$**). **Caveat:** Because the docking box and pocket atoms remain defined from the crystal ligand, this is a *pose-perturbed retrospective evaluation*, not prospective virtual screening.
 
 ![Crystal vs docked-pose degradation](../scripts/results_v4/figures/fig10_docked_pose_degradation.png)  
 **Figure 9.** Pose-perturbed retrospective evaluation (`n = 94` stratified scaffold-test complexes): (A) crystal-pose vs. Vina docked-pose RF Pearson $r$, and (B) fraction of poses $<2.0\text{ Å}$ alongside absolute Vina score correlation with $p\text{Aff}$.
+
+### 6.6 Goal-Directed Molecular Optimization Benchmark
+
+Under a fixed budget of `5,000` calls against a weak frozen ligand-only RF oracle (`r ≈ 0.57`) gated by `QED ≥ 0.5` and `SA ≤ 4.5` (**Table 8**, **Figure 10**), **no optimization algorithm outperformed simple random training-set sampling** (`top-100 = 8.1587 ± 0.0331`, `top-1 = 9.1845`, `Brenk clean = 71.33%`). Both STONED-style search (`scaffold diversity = 0.1200`) and GraphGA-style mutation (`scaffold diversity = 0.1367`) collapsed onto narrow structural families, and GraphGA-style exhibited severe out-of-distribution divergence against an independent MLP (`oracle − MLP = −1.5362`).
+
+| Method (`5,000` calls, 3 seeds) | Top-100 Obj | Top-1 Obj | Scaf. Div. | IntDiv | Brenk Clean | `oracle − indep RF` | `oracle − indep MLP` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Random train sampling** | **`8.1587 ± 0.0331`** | **`9.1845`** | `0.7200` | `0.8689` | **`71.33%`** | `+0.0141` | `−0.3354` |
+| STONED-style search | `8.1032 ± 0.2470` | `8.2927` | `0.1200` | `0.4409` | `41.33%` | `−0.0132` | `+0.0649` |
+| GraphGA-style mutation | `8.0032 ± 0.2472` | `8.4232` | `0.1367` | `0.5198` | `63.00%` | `+0.1031` | `−1.5362` |
+| VAE latent ES (`v3 seed 0`) | `6.6631 ± 0.0168` | `7.2417` | `0.9167` | `0.8776` | `33.33%` | `+0.0191` | `−0.0331` |
+
+**Table 8.** Goal-directed optimization benchmark (`scripts/results_v4/exp15_goal_directed.json`, mean ± SD over 3 seeds).
+
+![Goal-directed optimization curves](../scripts/results_v4/figures/exp15.png)  
+**Figure 10.** Top-100 mean objective trajectory over `5,000` calls to the weak ligand-only RF oracle gated by `QED ≥ 0.5` and `SA ≤ 4.5` (mean over 3 seeds).
 
 ---
 
@@ -256,7 +275,7 @@ MOL-X contributes an integrated diagnostic audit rather than a new predictive ar
 | GuacaMol [15] / MOSES [16] | Generative benchmarks | FCD, SNN, diversity, alerts | Applies metrics to expose SELFIES VAE gaps |
 | CASF-2016 [2] | Docking scoring suites | Separates 4 docking powers | Audits Meeko pseudo-atoms & covalent `LINK` |
 | RF-Score [33] | Crystal-complex scoring | 36 element-pair counts | Pairs with shuffled, size & target-ID controls |
-| LIT-PCBA `[VERIFY]` | Debiased VS benchmarks | Unbiased prospective decoy sets | Retrospective PDBbind audit only |
+| LIT-PCBA [37] | Debiased VS benchmarks | Unbiased prospective decoy sets | Retrospective PDBbind audit only |
 | **MOL-X (this study)** | **Diagnostic pipeline audit** | Unified negative-result audit | Separates demo UI, splits, controls & parser bugs |
 
 **Table 7.** Task-scope positioning of MOL-X against established benchmarks (scope only, not performance superiority).
@@ -329,3 +348,4 @@ Across PDBbind v2020R1, MOL-X demonstrates that split definitions, negative cont
 34. Jensen JH. A graph-based genetic algorithm and generative model/MCTS for exploration of chemical space. *Chem Sci*. 2019;10(12):3567–3572. [https://doi.org/10.1039/c8sc05372c](https://doi.org/10.1039/c8sc05372c)
 35. Olivecrona M, Blaschke T, Engkvist O, Chen H. Molecular de-novo design through deep reinforcement learning. *J Cheminform*. 2017;9:48. [https://doi.org/10.1186/s13321-017-0235-x](https://doi.org/10.1186/s13321-017-0235-x)
 36. Jin W, Barzilay R, Jaakkola T. Junction tree variational autoencoder for molecular graph generation. *ICML (PMLR)*. 2018;80:2323–2332.
+37. Tran-Nguyen V-K, Jacquemard C, Rognan D. LIT-PCBA: An unbiased data set for machine learning and virtual screening. *J Chem Inf Model*. 2020;60(9):4263–4273. [https://doi.org/10.1021/acs.jcim.0c00155](https://doi.org/10.1021/acs.jcim.0c00155)

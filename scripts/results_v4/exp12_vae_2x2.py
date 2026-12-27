@@ -55,11 +55,18 @@ def eval_generated(raw_smiles: List[str], train_smiles: List[str], train_set: se
     mols = [Chem.MolFromSmiles(s) for s in uniq]
     mols = [m for m in mols if m is not None]
     scafs = set()
+    n_scaf_failed = 0
     for m in mols:
         try:
             scafs.add(MurckoScaffold.MurckoScaffoldSmiles(mol=m))
         except Exception:
-            pass
+            n_scaf_failed += 1
+            try:
+                flat = Chem.MolFromSmiles(Chem.MolToSmiles(m, isomericSmiles=False))
+                if flat is not None:
+                    scafs.add(MurckoScaffold.MurckoScaffoldSmiles(mol=flat))
+            except Exception:
+                pass
     qeds = [QED.qed(m) for m in mols]
     sas = [tv3.sascorer.calculateScore(m) for m in mols]
     brenk_clean = sum(1 for m in mols if not brenk_cat.HasMatch(m)) / max(1, len(mols))
@@ -80,7 +87,9 @@ def eval_generated(raw_smiles: List[str], train_smiles: List[str], train_set: se
         "validity": round(len(valid) / max(1, len(raw_smiles)), 4),
         "uniqueness": round(len(uniq) / max(1, len(valid)), 4),
         "novelty_vs_train": round(sum(1 for s in uniq if s not in train_set) / max(1, len(uniq)), 4),
+        "yield_valid_unique_novel": round(sum(1 for s in uniq if s not in train_set) / max(1, len(raw_smiles)), 4),
         "scaffold_novelty": round(sum(1 for sc in scafs if sc not in train_scafs) / max(1, len(scafs)), 4),
+        "n_murcko_stereo_fallback": int(n_scaf_failed),
         "internal_diversity": round(intdiv, 4),
         "mean_qed": round(float(np.mean(qeds)), 4),
         "mean_sa": round(float(np.mean(sas)), 4),

@@ -1,0 +1,162 @@
+{
+  "experiment": "EXP-17_additional_controls_and_reconciliation",
+  "elapsed_seconds": 1025.71,
+  "composition_feature_note": "9 ligand element counts + 4 protein pocket element contact totals (marginals of the 36-pair matrix, no pair terms)",
+  "splits": {
+    "random": {
+      "composition_only_rf_pearson_r": {
+        "mean": 0.7003,
+        "split_sd": 0.01,
+        "per_seed": [
+          0.6874,
+          0.7005,
+          0.71,
+          0.7101,
+          0.6934
+        ]
+      },
+      "quintile_shuffled_pocket_rf_pearson_r": {
+        "mean": 0.3403,
+        "split_sd": 0.0157,
+        "per_seed": [
+          0.34,
+          0.3379,
+          0.3161,
+          0.3575,
+          0.3501
+        ]
+      },
+      "size_vs_ligand_paired_seed42": {
+        "seed42_size_minus_ligand_delta_r": -0.0775,
+        "cluster_bootstrap_95ci": [
+          -0.1054,
+          -0.0492
+        ],
+        "cluster_unit": "rows"
+      }
+    },
+    "scaffold": {
+      "composition_only_rf_pearson_r": {
+        "mean": 0.6521,
+        "split_sd": 0.0441,
+        "per_seed": [
+          0.5969,
+          0.6703,
+          0.714,
+          0.6505,
+          0.6286
+        ]
+      },
+      "quintile_shuffled_pocket_rf_pearson_r": {
+        "mean": 0.3812,
+        "split_sd": 0.0527,
+        "per_seed": [
+          0.3191,
+          0.3649,
+          0.4512,
+          0.3535,
+          0.4174
+        ]
+      },
+      "size_vs_ligand_paired_seed42": {
+        "seed42_size_minus_ligand_delta_r": -0.1022,
+        "cluster_bootstrap_95ci": [
+          -0.1574,
+          -0.0543
+        ],
+        "cluster_unit": "scaffold_groups"
+      }
+    },
+    "protein30": {
+      "composition_only_rf_pearson_r": {
+        "mean": 0.5858,
+        "split_sd": 0.0418,
+        "per_seed": [
+          0.536,
+          0.5734,
+          0.6311,
+          0.627,
+          0.5613
+        ]
+      },
+      "quintile_shuffled_pocket_rf_pearson_r": {
+        "mean": 0.4059,
+        "split_sd": 0.0662,
+        "per_seed": [
+          0.3705,
+          0.3563,
+          0.409,
+          0.5191,
+          0.3748
+        ]
+      },
+      "size_vs_ligand_paired_seed42": {
+        "seed42_size_minus_ligand_delta_r": 0.0292,
+        "cluster_bootstrap_95ci": [
+          -0.0104,
+          0.0748
+        ],
+        "cluster_unit": "scaffold_groups"
+      }
+    }
+  },
+  "exp11_vina_size_controlled": {
+    "n": 94,
+    "unconditional_vina_vs_pAff_r": -0.425,
+    "unconditional_vina_vs_pAff_p": 1.9554e-05,
+    "vina_vs_heavy_atoms_r": -0.3713,
+    "partial_vina_vs_pAff_given_ha": {
+      "pearson_r": -0.3615,
+      "pearson_p": 0.0003445,
+      "spearman_rho": -0.3099,
+      "spearman_p": 0.0023658
+    }
+  },
+  "redocking_reconciliation": [
+    {
+      "pdb_id": "1X70",
+      "v2_hungarian_rmsd": 0.477,
+      "exp1r_calcrms": 0.3925,
+      "diff_angstrom": -0.0845,
+      "crystal_docked_ha_v2": "28/28",
+      "crystal_docked_ha_exp1r": "28/28",
+      "cause": "Within 0.1 A (minor conformer/mapping variation)"
+    },
+    {
+      "pdb_id": "1IEP",
+      "v2_hungarian_rmsd": 0.8593,
+      "exp1r_calcrms": 0.6322,
+      "diff_angstrom": -0.2271,
+      "crystal_docked_ha_v2": "37/37",
+      "crystal_docked_ha_exp1r": "37/37",
+      "cause": "Independent Vina seed-42 re-dock + exact connectivity CalcRMS vs legacy element-only Hungarian matching"
+    },
+    {
+      "pdb_id": "2B8L",
+      "v2_hungarian_rmsd": 1.1665,
+      "exp1r_calcrms": 0.6252,
+      "diff_angstrom": -0.5413,
+      "crystal_docked_ha_v2": "41/41",
+      "crystal_docked_ha_exp1r": "41/41",
+      "cause": "Independent Vina seed-42 re-dock + exact connectivity CalcRMS vs legacy element-only Hungarian matching"
+    },
+    {
+      "pdb_id": "1HVR",
+      "v2_hungarian_rmsd": 1.9828,
+      "exp1r_calcrms": 3.6249,
+      "diff_angstrom": 1.6421,
+      "crystal_docked_ha_v2": "46/48",
+      "crystal_docked_ha_exp1r": "46/46",
+      "cause": "Meeko macrocycle glue pseudo-atoms (G0:2, CG0:2) + legacy Hungarian allowed cross-symmetry atom swaps; exact rdMolAlign.CalcRMS enforces bond connectivity"
+    },
+    {
+      "pdb_id": "6LU7",
+      "v2_hungarian_rmsd": 4.0306,
+      "exp1r_calcrms": null,
+      "diff_angstrom": null,
+      "crystal_docked_ha_v2": "49/44",
+      "crystal_docked_ha_exp1r": "excluded (covalent)",
+      "cause": "Excluded from non-covalent summary: verified covalent LINK SG CYS A 145 --- C20 PJE C 5 (~1.79 A)"
+    }
+  ]
+}

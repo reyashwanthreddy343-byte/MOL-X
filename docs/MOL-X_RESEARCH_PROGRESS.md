@@ -159,3 +159,21 @@ Independently recomputed from individual seed records in `scripts/results_v4/e1_
 - **`EXP-12` (`task-2883`) update:** Cell `fb0.0_wd0.0` seed 0 completed 30 epochs and collapsed completely (`raw_kl = 0.0016`, `recon = 0.9110`, `loss = 0.9112`), then hit an RDKit `2026.03.1` `bad bond stereo` exception inside `MurckoScaffoldSmiles()` during evaluation. Fixed with `try/except` in `scripts/results_v4/exp12_vae_2x2.py` (ready to re-run when desired).
 
 - **`EXP-13` (`task-2784`, 3-seed SMILES-LSTM baseline) COMPLETED (`6,958.69s`, exit `0`):** `validity = 0.4816 ± 0.0255`, `uniqueness = 0.9682 ± 0.0094`, `novelty = 0.9734 ± 0.0039`, `scaffold_novelty = 0.9141 ± 0.0096`, `IntDiv = 0.9025 ± 0.0030`, `QED = 0.5056 ± 0.0332`, `SA = 3.6556 ± 0.0948`, **`Brenk clean = 49.81% ± 3.30%`**, `SNN = 0.3384 ± 0.0058`, **`FCD = 2.5304 ± 0.4632`** (saved to `scripts/results_v4/exp13_smiles_lstm.json`). Integrated into `MOL-X_RESEARCH_MANUSCRIPT.md`, `MOL-X_SUPPLEMENTARY.md`, and rebuilt PDF/DOCX.
+
+
+---
+
+## 11. Iteration 3 (`v1.1-iter3`) Completed Updates (`EXP-17`, `EXP-15`, `LIT-PCBA`)
+
+- **`EXP-17` (`scripts/results_v4/exp17_controls.json`, `1,025.71s`, exit `0`):**
+  - `composition_only_rf` (9 ligand + 4 pocket contact totals, no pairs): random `0.7003 ± 0.0100`, scaffold `0.6521 ± 0.0441`, protein30 `0.5858 ± 0.0418`.
+  - `quintile_shuffled_pocket_rf`: random `0.3403 ± 0.0157`, scaffold `0.3812 ± 0.0527`, protein30 `0.4059 ± 0.0662`.
+  - Paired `size_only − ligand_only` (seed 42): random `−0.0775 [−0.1054, −0.0492]`, scaffold `−0.1022 [−0.1574, −0.0543]`, protein30 **`+0.0292 [−0.0104, +0.0748]`**.
+  - `EXP-11` Vina partial correlation controlling heavy-atom count (`n=94`): unconditional `r = −0.4250 (p = 1.96e-5)`, Vina-vs-HA `r = −0.3713`, **partial `r = −0.3615 (p = 3.45e-4)`, partial `ρ = −0.3099 (p = 2.37e-3)`**.
+- **`EXP-15` (`scripts/results_v4/exp15_goal_directed.json`, `644.32s`, exit `0`):**
+  - `random_train`: `top100 = 8.1587 ± 0.0331`, `top1 = 9.1845`, `scaf_div = 0.7200`, `Brenk = 71.33%`, `oracle − indep_rf = +0.0141`, `oracle − indep_mlp = −0.3354`.
+  - `stoned_search`: `top100 = 8.1032 ± 0.2470`, `scaf_div = 0.1200`, `Brenk = 41.33%`.
+  - `graphga_style`: `top100 = 8.0032 ± 0.2472`, `scaf_div = 0.1367`, `oracle − indep_mlp = −1.5362`.
+  - `vae_latent_es`: `top100 = 6.6631 ± 0.0168`, `scaf_div = 0.9167`, `Brenk = 33.33%`.
+- **`LIT-PCBA` reference verified (`[37]`):** `10.1021/acs.jcim.0c00155` (`Tran-Nguyen, Jacquemard, Rognan, JCIM 2020;60(9):4263–4273`).
+- **Tracked files with per-complex PDB IDs + experimental `pAff`:** `scripts/results_v2/scoring_power.json`, `scripts/results_v4/exp11_docked_checkpoints.jsonl` (reported only; not deleted).
