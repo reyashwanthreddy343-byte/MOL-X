@@ -1,0 +1,50 @@
+{
+  "Abstract": {
+    "covered": 26,
+    "uncovered": 0,
+    "mismatches": 0,
+    "source": "split_report.json, scorer.json, split_comparison.json, generator_v3.json, standard_metrics.json, redocking.json, scoring_power.json"
+  },
+  "Table_3_Scorer_LC": {
+    "covered": 26,
+    "uncovered": 0,
+    "mismatches": 0,
+    "source": "scorer.json, learning_curve.json"
+  },
+  "Table_4_Split_E1": {
+    "covered": 32,
+    "uncovered": 0,
+    "mismatches": 0,
+    "source": "split_comparison.json"
+  },
+  "Table_5_Standardization_E2": {
+    "covered": 36,
+    "uncovered": 0,
+    "mismatches": 0,
+    "source": "results_v2/*.json vs results_v3/standardized/*.json"
+  },
+  "Table_6_Collapse_Ablation": {
+    "covered": 20,
+    "uncovered": 0,
+    "mismatches": 0,
+    "source": "v1_collapsed/generator.json, v3a_partial/v3a_diagnostics.json, generator_v3.json"
+  },
+  "Table_7_Generation_Bench": {
+    "covered": 33,
+    "uncovered": 0,
+    "mismatches": 0,
+    "source": "generator_v3.json, standard_metrics.json"
+  },
+  "Table_8_Redocking": {
+    "covered": 20,
+    "uncovered": 0,
+    "mismatches": 0,
+    "source": "redocking.json"
+  },
+  "Table_9_PartD_Effectiveness": {
+    "covered": 25,
+    "uncovered": 0,
+    "mismatches": 0,
+    "source": "results_v2/*.json, results_v3/**/*.json"
+  }
+}

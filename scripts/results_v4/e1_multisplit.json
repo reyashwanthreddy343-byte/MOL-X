@@ -1,0 +1,295 @@
+{
+  "experiment": "EXP-7_multi_split_seed_robustness",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3",
+    "rdkit": "2026.03.1"
+  },
+  "split_seeds": [
+    42,
+    43,
+    44
+  ],
+  "rf_params": {
+    "n_estimators": 200,
+    "max_depth": null,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt"
+  },
+  "protein_proxy_clusters": 2278,
+  "elapsed_seconds": 87.25,
+  "per_seed": [
+    {
+      "split_seed": 42,
+      "splits": {
+        "random_row": {
+          "counts": {
+            "train": 7968,
+            "test": 996
+          },
+          "overlap": {
+            "row_overlap_pdb_id": 0,
+            "unique_smiles_overlap": 232,
+            "test_rows_with_smiles_in_train": 288,
+            "unique_nonempty_scaffold_overlap": 314,
+            "test_rows_with_nonempty_scaffold_in_train": 602
+          },
+          "rf_metrics": {
+            "pearson_r": 0.7051,
+            "spearman_rho": 0.7029,
+            "rmse": 1.4227,
+            "mae": 1.1138
+          }
+        },
+        "murcko_scaffold": {
+          "counts": {
+            "train": 8589,
+            "test": 995
+          },
+          "overlap": {
+            "row_overlap_pdb_id": 0,
+            "unique_smiles_overlap": 0,
+            "test_rows_with_smiles_in_train": 0,
+            "unique_nonempty_scaffold_overlap": 0,
+            "test_rows_with_nonempty_scaffold_in_train": 0
+          },
+          "rf_metrics": {
+            "pearson_r": 0.7123,
+            "spearman_rho": 0.7173,
+            "rmse": 1.5342,
+            "mae": 1.2196
+          }
+        },
+        "protein_cluster_proxy": {
+          "counts": {
+            "train": 7970,
+            "test": 923
+          },
+          "overlap": {
+            "row_overlap_pdb_id": 0,
+            "unique_smiles_overlap": 127,
+            "test_rows_with_smiles_in_train": 174,
+            "unique_nonempty_scaffold_overlap": 136,
+            "test_rows_with_nonempty_scaffold_in_train": 407
+          },
+          "rf_metrics": {
+            "pearson_r": 0.4723,
+            "spearman_rho": 0.4918,
+            "rmse": 1.701,
+            "mae": 1.33
+          }
+        }
+      },
+      "inflation_pearson_r": {
+        "random_minus_scaffold": -0.0072,
+        "scaffold_minus_protein": 0.24,
+        "random_minus_protein": 0.2328
+      }
+    },
+    {
+      "split_seed": 43,
+      "splits": {
+        "random_row": {
+          "counts": {
+            "train": 7968,
+            "test": 996
+          },
+          "overlap": {
+            "row_overlap_pdb_id": 0,
+            "unique_smiles_overlap": 237,
+            "test_rows_with_smiles_in_train": 288,
+            "unique_nonempty_scaffold_overlap": 306,
+            "test_rows_with_nonempty_scaffold_in_train": 564
+          },
+          "rf_metrics": {
+            "pearson_r": 0.6772,
+            "spearman_rho": 0.673,
+            "rmse": 1.4329,
+            "mae": 1.1148
+          }
+        },
+        "murcko_scaffold": {
+          "counts": {
+            "train": 7977,
+            "test": 996
+          },
+          "overlap": {
+            "row_overlap_pdb_id": 0,
+            "unique_smiles_overlap": 0,
+            "test_rows_with_smiles_in_train": 0,
+            "unique_nonempty_scaffold_overlap": 0,
+            "test_rows_with_nonempty_scaffold_in_train": 0
+          },
+          "rf_metrics": {
+            "pearson_r": 0.5883,
+            "spearman_rho": 0.6005,
+            "rmse": 1.6337,
+            "mae": 1.2814
+          }
+        },
+        "protein_cluster_proxy": {
+          "counts": {
+            "train": 7969,
+            "test": 979
+          },
+          "overlap": {
+            "row_overlap_pdb_id": 0,
+            "unique_smiles_overlap": 160,
+            "test_rows_with_smiles_in_train": 220,
+            "unique_nonempty_scaffold_overlap": 162,
+            "test_rows_with_nonempty_scaffold_in_train": 419
+          },
+          "rf_metrics": {
+            "pearson_r": 0.4306,
+            "spearman_rho": 0.4327,
+            "rmse": 1.6081,
+            "mae": 1.2512
+          }
+        }
+      },
+      "inflation_pearson_r": {
+        "random_minus_scaffold": 0.0889,
+        "scaffold_minus_protein": 0.1577,
+        "random_minus_protein": 0.2466
+      }
+    },
+    {
+      "split_seed": 44,
+      "splits": {
+        "random_row": {
+          "counts": {
+            "train": 7968,
+            "test": 996
+          },
+          "overlap": {
+            "row_overlap_pdb_id": 0,
+            "unique_smiles_overlap": 251,
+            "test_rows_with_smiles_in_train": 309,
+            "unique_nonempty_scaffold_overlap": 312,
+            "test_rows_with_nonempty_scaffold_in_train": 569
+          },
+          "rf_metrics": {
+            "pearson_r": 0.7107,
+            "spearman_rho": 0.6927,
+            "rmse": 1.4279,
+            "mae": 1.1182
+          }
+        },
+        "murcko_scaffold": {
+          "counts": {
+            "train": 7968,
+            "test": 995
+          },
+          "overlap": {
+            "row_overlap_pdb_id": 0,
+            "unique_smiles_overlap": 0,
+            "test_rows_with_smiles_in_train": 0,
+            "unique_nonempty_scaffold_overlap": 0,
+            "test_rows_with_nonempty_scaffold_in_train": 0
+          },
+          "rf_metrics": {
+            "pearson_r": 0.6252,
+            "spearman_rho": 0.6296,
+            "rmse": 1.5531,
+            "mae": 1.2095
+          }
+        },
+        "protein_cluster_proxy": {
+          "counts": {
+            "train": 8021,
+            "test": 995
+          },
+          "overlap": {
+            "row_overlap_pdb_id": 0,
+            "unique_smiles_overlap": 147,
+            "test_rows_with_smiles_in_train": 226,
+            "unique_nonempty_scaffold_overlap": 159,
+            "test_rows_with_nonempty_scaffold_in_train": 450
+          },
+          "rf_metrics": {
+            "pearson_r": 0.5365,
+            "spearman_rho": 0.5483,
+            "rmse": 1.5939,
+            "mae": 1.2486
+          }
+        }
+      },
+      "inflation_pearson_r": {
+        "random_minus_scaffold": 0.0855,
+        "scaffold_minus_protein": 0.0887,
+        "random_minus_protein": 0.1742
+      }
+    }
+  ],
+  "summary_mean_std": {
+    "random_row": {
+      "pearson_r": {
+        "mean": 0.6977,
+        "std": 0.0179
+      },
+      "spearman_rho": {
+        "mean": 0.6895,
+        "std": 0.0152
+      },
+      "rmse": {
+        "mean": 1.4278,
+        "std": 0.0051
+      },
+      "mae": {
+        "mean": 1.1156,
+        "std": 0.0023
+      }
+    },
+    "murcko_scaffold": {
+      "pearson_r": {
+        "mean": 0.6419,
+        "std": 0.0637
+      },
+      "spearman_rho": {
+        "mean": 0.6491,
+        "std": 0.0608
+      },
+      "rmse": {
+        "mean": 1.5737,
+        "std": 0.0528
+      },
+      "mae": {
+        "mean": 1.2368,
+        "std": 0.0389
+      }
+    },
+    "protein_cluster_proxy": {
+      "pearson_r": {
+        "mean": 0.4798,
+        "std": 0.0533
+      },
+      "spearman_rho": {
+        "mean": 0.4909,
+        "std": 0.0578
+      },
+      "rmse": {
+        "mean": 1.6343,
+        "std": 0.0582
+      },
+      "mae": {
+        "mean": 1.2766,
+        "std": 0.0463
+      }
+    }
+  },
+  "inflation_pearson_r_mean_std": {
+    "random_minus_scaffold": {
+      "mean": 0.0557,
+      "std": 0.0545
+    },
+    "scaffold_minus_protein": {
+      "mean": 0.1621,
+      "std": 0.0757
+    },
+    "random_minus_protein": {
+      "mean": 0.2179,
+      "std": 0.0384
+    }
+  },
+  "caveat": "Protein-cluster split is a greedy 3-mer Jaccard >= 0.15 proxy, NOT an alignment-based sequence-identity split."
+}

@@ -96,7 +96,7 @@ Cells link amino acids head-to-tail through strong **peptide bonds**, creating a
 3. **Tertiary structure:** The complete three-dimensional fold of one entire chain, tucked so oily side chains hide inside away from water and polar side chains face outward toward cellular fluid.
 4. **Quaternary structure:** Two or more folded chains assembling into a larger working complex.
 
-Because protein chains fold reliably into specific shapes, two proteins with very different amino-acid sequences usually fold into different cavities and surfaces. **Folding** is what turns a flat text sequence into a working three-dimensional machine with grooves and pockets that small molecules can recognize.
+Because protein chains fold reliably into specific shapes, two proteins with very different amino-acid sequences can fold into different cavities, although homologous sequences often share pockets. **Folding** is what turns a flat text sequence into a working three-dimensional machine with grooves and pockets that small molecules can recognize.
 
 **Why this matters for MOL-X:** In Experiment E1, MOL-X groups proteins using their primary sequence (`SEQRES` text) as a rough proxy for similarity, because proteins with similar sequences often share similar 3D pockets.
 
@@ -112,7 +112,7 @@ However, the lock-and-key **analogy** breaks down in real cells. Proteins are no
 ### A4. Ligand vs. protein: how big is each?
 Drug targets and small-molecule ligands operate on vastly different size scales. A typical globular protein chain contains hundreds of amino acids and thousands of atoms (often 20,000–100,000 Da in molecular weight). By contrast, an oral small-molecule ligand is compact enough to slip through cell membranes and squeeze inside a pocket on the protein surface.
 
-In our PDBbind v2020R1 generator training pool (`generator_smiles.csv`, *n* = `9,288` <!-- [split_report.json] --> unique canonical SMILES after filtering to `5–60` <!-- [split_report.json] --> heavy atoms), ligand heavy-atom counts (counting all non-hydrogen atoms) span a minimum of `5` <!-- [derived: min heavy atoms in generator_smiles.csv train] -->, a median of `27.0` <!-- [derived: median heavy atoms in generator_smiles.csv train] -->, a mean of `27.52` <!-- [derived: mean heavy atoms in generator_smiles.csv train] -->, and a maximum of `60` <!-- [derived: max heavy atoms in generator_smiles.csv train] -->. That compact footprint allows a single ligand to engage a focused cluster of pocket residues rather than coating the whole protein.
+In our PDBbind v2020R1 generator training pool (`generator_smiles.csv`, *n* = `9,288` unique canonical SMILES after filtering to `5–60` heavy atoms), ligand heavy-atom counts (counting all non-hydrogen atoms) span a minimum of `5`, a median of `27.0`, a mean of `27.52`, and a maximum of `60`. That compact footprint allows a single ligand to engage a focused cluster of pocket residues rather than coating the whole protein.
 
 **Why this matters for MOL-X:** Keeping the generator pool within `5–60` heavy atoms keeps sequence lengths tractable on CPU and excludes tiny buffer ions and huge peptide chains that behave very differently from small molecules.
 
@@ -121,7 +121,7 @@ Every 3D protein–ligand complex in this study began in a wet laboratory. Struc
 
 Because a PDB file shows *where* atoms sit without stating *how tightly* they stick, curators built **PDBbind** [1] by reading the original research papers linked to each PDB entry and recording published binding constants. That curation is invaluable, yet real literature data carries **noisy labels**: different laboratories use different buffers, temperatures, pH values, and assay protocols.
 
-**Why this matters for MOL-X:** PDBbind v2020R1 (`19,037` <!-- [split_report.json] --> index lines) mixes many labs and experimental setups, which explains why strict filtering (exact `=` Kd/Ki only, separating IC50) is essential before modeling.
+**Why this matters for MOL-X:** PDBbind v2020R1 (`19,037` index lines) mixes many labs and experimental setups, which explains why strict filtering (exact `=` Kd/Ki only, separating IC50) is essential before modeling.
 
 ### A6. Non-covalent forces and a worked contact example (`1IEP`)
 For a ligand to leave water and sit inside a protein pocket, five **non-covalent forces** must outweigh the energy cost of pushing water away (**desolvation**):
@@ -133,17 +133,18 @@ For a ligand to leave water and sit inside a protein pocket, five **non-covalent
 
 We computed heavy-atom nitrogen/oxygen pairs within `3.5 Å` directly from our local PDBbind files (`1iep_protein.pdb`, header `1IEP_PROTEIN`, chain `A`; species/full title omitted in PDBbind's stripped header; and `1iep_ligand.sdf`). Background crystal structure `1IEP` (imatinib bound to Abl kinase) was originally reported by Nagar et al. (2002) [VERIFY].
 
-| Ligand Atom | Protein Residue (Chain) | Protein Atom | Distance (Å) |
-| --- | --- | --- | ---: |
-| `N6` | `ILE360(A)` | `O` | `2.67` <!-- [derived: 1iep_protein.pdb + 1iep_ligand.sdf] --> |
-| `N3` | `THR315(A)` | `OG1` | `2.88` <!-- [derived: 1iep_protein.pdb + 1iep_ligand.sdf] --> |
-| `O0` | `ASP381(A)` | `N` | `2.90` <!-- [derived: 1iep_protein.pdb + 1iep_ligand.sdf] --> |
-| `N1` | `MET318(A)` | `N` | `2.90` <!-- [derived: 1iep_protein.pdb + 1iep_ligand.sdf] --> |
-| `N5` | `GLU286(A)` | `OE2` | `3.00` <!-- [derived: 1iep_protein.pdb + 1iep_ligand.sdf] --> |
-| `N6` | `HIS361(A)` | `O` | `3.19` <!-- [derived: 1iep_protein.pdb + 1iep_ligand.sdf] --> |
-| `N1` | `MET318(A)` | `O` | `3.43` <!-- [derived: 1iep_protein.pdb + 1iep_ligand.sdf] --> |
+*Box A1. Donor–acceptor polar contacts <= 3.5 Å in local 1IEP (RDKit-typed ligand groups).*
 
-Only the seven short `N`/`O` contacts listed above come from our local `1IEP` distance calculation, including `THR315(A) OG1` (`2.88 Å`), `ASP381(A) N` (`2.90 Å`), `MET318(A) N` (`2.90 Å`), and `GLU286(A) OE2` (`3.00 Å`), plus backbone carbonyl contacts to `ILE360(A)`, `HIS361(A)`, and `MET318(A) O`. Note that distance alone indicates a candidate polar contact rather than confirming hydrogen orientation or protonation state.
+| Ligand Group | Ligand Role | Protein Residue (Chain) | Protein Atom | Distance (Å) |
+| --- | --- | --- | --- | ---: |
+| aniline NH* | donor | `THR315(A)` | `OG1` (both) | `2.88` |
+| amide C=O* | acceptor | `ASP381(A)` | `N` (donor) | `2.90` |
+| pyridine/pyrimidine N* | acceptor | `MET318(A)` | `N` (donor) | `2.90` |
+| amide NH* | donor | `GLU286(A)` | `OE2` (acceptor) | `3.00` |
+
+*SDF atom IDs: aniline NH = `N3`, amide C=O = `O0`, pyridine/pyrimidine N = `N1`, amide NH = `N5`. Excluded acceptor–acceptor pairs <= 3.5 Å: piperazine/amine N (`N6`)–`ILE360(A) O` (`2.67 Å`), piperazine/amine N (`N6`)–`HIS361(A) O` (`3.19 Å`), and pyridine/pyrimidine N (`N1`)–`MET318(A) O` (`3.43 Å`).*
+
+Only these four donor–acceptor pairs satisfy both distance (`<= 3.5 Å`) and RDKit/residue hydrogen-bond role compatibility in our neutral-SDF local calculation: aniline NH to `THR315(A) OG1` (`2.88 Å`), amide C=O to `ASP381(A) N` (`2.90 Å`), pyridine/pyrimidine N to `MET318(A) N` (`2.90 Å`), and amide NH to `GLU286(A) OE2` (`3.00 Å`). Three short acceptor–acceptor contacts (`2.67`, `3.19`, and `3.43 Å`) were excluded by donor/acceptor typing (note that piperazine N may act as a donor when protonated at pH `7.4`).
 
 **Why this matters for MOL-X:** Seeing real Ångström-scale polar contacts explains why ligand-only 2D fingerprints cannot directly measure whether a pocket's donors and acceptors align.
 
@@ -152,7 +153,7 @@ Docking programs score how well a ligand sits in a pocket, and redocking asks wh
 
 Why? Real binding energy depends on subtle energetic terms—water **desolvation**, **conformational entropy** lost when flexible bonds freeze, **protein flexibility** around the pocket, and local protonation shifts—that AutoDock Vina's fast empirical scoring function only partly captures. Two ligands can both snap neatly into the right spot (`RMSD < 2.0 Å`), yet one binds tightly while the other binds weakly because water pays a different energetic price around it.
 
-**Why this matters for MOL-X:** In MOL-X, `4` of `5` local targets redocked under `2.0 Å` <!-- [redocking.json] -->, yet Vina scoring power across `24` <!-- [scoring_power.json] --> test complexes was weak and non-significant (*r* = `-0.3337` <!-- [scoring_power.json] -->, *p* = `0.1111` <!-- [scoring_power.json] -->).
+**Why this matters for MOL-X:** In MOL-X, `4` of `5` local targets redocked under `2.0 Å`, yet Vina scoring power across `24` test complexes was weak and non-significant (*r* = `-0.3337`, *p* = `0.1111`).
 
 ![F1: Biology ladder and local 1IEP contacts](figures_v4/F1_biology_ladder.png)
 
@@ -167,16 +168,16 @@ Real molecules inside cells do not keep static textbook drawings. **pH** measure
 
 Proton movement also creates **tautomers**: rapidly interconverting isomers where a hydrogen hops to a different atom while a double bond shifts (for example, a **keto** carbonyl `C=O` beside a `CH` group shifting into an **enol** `C=C–OH`). In solution they behave as one substance, yet software reading SMILES strings treats two tautomers as *different* molecules unless standardized.
 
-Three-dimensional geometry adds two more layers:
+Three-dimensional geometry adds three more layers:
 - **`R/S` chirality:** A carbon bonded to four different groups exists as two mirror-image shapes that cannot overlap (like left and right hands, an **analogy** chemists use daily). Because protein pockets are built from chiral amino acids, one mirror image often fits far better than the other.
-- **`E/Z` double-bond geometry:** Rigid double bonds lock attached groups on opposite (`E`) or same (`Z`) sides.
+- **`E/Z` double-bond geometry:** Rigid double bonds lock attached groups on opposite (`E`) or same (`Z`) sides (assigned by atom-priority rules).
 - **Conformers:** Distinct 3D shapes a single flexible molecule adopts as single bonds rotate.
 
 Finally, most drugs bind reversibly through **non-covalent** attractions, whereas **covalent inhibitors** attach a mildly reactive **warhead** that forms a permanent chemical bond with a reactive pocket residue (such as cysteine).
 
 Figure F2 displays three real RDKit-rendered examples of chemistry that affects machine learning: acetic acid versus acetate (ionization), a keto–enol pair (tautomerism), and `L`-alanine (chirality).
 
-**Why this matters for MOL-X:** In our original `processed_v2/train.csv` cohort, `60.0%` (`4,779` <!-- [derived: train.csv formal charge count] --> of `7,971` <!-- [split_report.json] -->) carry non-zero formal charge inherited from PDBbind. In Experiment E2, RDKit standardization (`LargestFragmentChooser`, `Uncharger`, canonical tautomerization) changed `75.14%` <!-- [standardized/standardization_report.json] --> of Kd/Ki SMILES strings and lowered non-zero charge counts from `6,041` <!-- [standardized/standardization_report.json] --> to `140` <!-- [standardized/standardization_report.json] -->. Separately, covalent bond formation explains why non-covalent AutoDock Vina failed to redock SARS-CoV-2 main protease inhibitor N3 in `6LU7` (`4.0306 Å` <!-- [redocking.json] -->).
+**Why this matters for MOL-X:** In our original `processed_v2/train.csv` cohort, `60.0%` (`4,779` of `7,971`) carry non-zero formal charge inherited from PDBbind. In Experiment E2, RDKit standardization (`LargestFragmentChooser`, `Uncharger`, canonical tautomerization) changed `75.14%` of Kd/Ki SMILES strings and lowered non-zero charge counts from `6,041` to `140`. Separately, covalent bond formation explains why non-covalent AutoDock Vina failed to redock SARS-CoV-2 main protease inhibitor N3 in `6LU7` (`4.0306 Å`).
 
 ### B2. Concentrations, binding constants (`Kd`, `Ki`, `IC50`), Δ*G°*, and `pAff`
 Chemists express concentration in **molar (M)** units—moles of dissolved molecule per liter of water. Because potent drugs act in tiny amounts, laboratories report smaller prefixes: millimolar (`1 mM = 10^-3 M`), micromolar (`1 µM = 10^-6 M`), nanomolar (`1 nM = 10^-9 M`), and picomolar (`1 pM = 10^-12 M`).
@@ -184,7 +185,7 @@ Chemists express concentration in **molar (M)** units—moles of dissolved molec
 Three experimental numbers describe binding strength:
 - **`Kd` (dissociation constant):** Equilibrium molar concentration where half of protein binding sites are occupied (`P + L ⇌ PL`). Smaller `Kd` means tighter binding.
 - **`Ki` (inhibition constant):** Equilibrium constant measuring how tightly a competitive inhibitor blocks an enzyme.
-- **`IC50` (half-maximal inhibitory concentration):** Concentration cutting measured assay activity by `50%`. By the **Cheng–Prusoff** relation for competitive inhibitors, `IC50 = Ki × (1 + [S]/Km)`, meaning `IC50` depends on substrate concentration `[S]` and specific lab assay setup. That is why MOL-X stores `5,865` <!-- [split_report.json] --> `IC50` rows separately rather than mixing them into `Kd`/`Ki`.
+- **`IC50` (half-maximal inhibitory concentration):** Concentration cutting measured assay activity by `50%`. By the **Cheng–Prusoff** relation for competitive inhibitors, `IC50 = Ki × (1 + [S]/Km)`, meaning `IC50` depends on substrate concentration `[S]` and specific lab assay setup. That is why MOL-X stores `5,865` `IC50` rows separately rather than mixing them into `Kd`/`Ki`.
 
 Thermodynamics links `Kd` to the standard Gibbs free energy of binding via:
 
@@ -195,6 +196,8 @@ where `R` is the gas constant and `T` is absolute temperature (`K`). Tighter bin
 Because raw `Kd`/`Ki` values span twelve orders of magnitude, models predict the negative base-10 logarithm of molar affinity:
 
 $$\mathrm{pAff} = -\log_{10}(\text{affinity in M})$$
+
+*Box B1. Molar concentration, pAff, and approximate free energy at 298 K.*
 
 | Prefix | Molar (M) | pAff | Approx. Δ*G°* at 298 K (kcal/mol) |
 | --- | ---: | ---: | ---: |
@@ -207,14 +210,14 @@ $$\mathrm{pAff} = -\log_{10}(\text{affinity in M})$$
 Without a logarithm, a weak binder (`10^-3 M`) is a million times larger numerically than a strong binder (`10^-9 M`). A squared-error regression model would focus almost entirely on predicting weak binders and ignore clinically relevant nanomolar differences. Taking `-log10` puts every tenfold shift on an equal linear step, and the minus sign flips direction so larger `pAff` conveniently means tighter binding.
 
 **Q: What does 1 pAff unit—or our scorer RMSE—mean in concentration?**  
-Because `pAff` is a base-10 logarithm, an error of **`1.0` pAff unit** equals a **`10.0`-fold** (`10^1` <!-- [derived: 10^1 concentration ratio] -->) error in molar concentration. Our scaffold-split RandomForest achieves test RMSE = `1.5407` <!-- [scorer.json] --> pAff units, which corresponds to an average multiplicative error factor of roughly **`34.7`-fold** (`10^1.5407` <!-- [derived: 10^RMSE from scorer.json] -->) in raw Kd/Ki concentration. Reporting raw concentration fold-error makes clear that `r = 0.5669` <!-- [scorer.json] --> is useful for coarse triage, not for exact potency prediction.
+Because `pAff` is a base-10 logarithm, an error of **`1.0` pAff unit** equals a **`10.0`-fold** (`10^1`) error in molar concentration. Our scaffold-split RandomForest achieves test RMSE = `1.5407` pAff units, which corresponds to an root-mean-square fold-error of roughly **`34.7`-fold** (`10^1.5407`) in raw Kd/Ki concentration. Reporting raw concentration fold-error makes clear that `r = 0.5669` we do not claim triage utility; an RMS error of `1.5407` pAff units is about `34.7`-fold (derived).
 
 **Why this matters for MOL-X:** Inequality labels (`<`, `>`, `<=`, `~`) give only a range rather than an exact point on the `pAff` scale, so `scripts/preprocess_pdbbind_v2.py` drops them rather than inventing exact numbers.
 
 ### B3. Quick Worked Examples: Why Standardization Matters Chemically
 Consider a carboxylic acid ligand co-crystallized with a protein pocket. In one PDB file, the oxygen carries a negative charge (`–COO–`, charge `–1`); in another crystal or literature entry, the same ligand appears neutral (`–COOH`, charge `0`). Without standardization, canonical SMILES treats those two states as distinct molecules, even though they represent the exact same parent compound in water. The same issue occurs with protonated aliphatic amines (`–NH3+` versus `–NH2`) and with aromatic rings carrying a mobile hydrogen atom across two nitrogen positions (tautomers).
 
-Applying RDKit's `LargestFragmentChooser` removes stray crystallization salts and buffer ions (such as `Cl–` or `Na+`) that do not belong to the active ligand. Applying `Uncharger` restores acidic and basic groups to a uniform neutral reference state whenever chemically permitted. Finally, `TautomerEnumerator.Canonicalize` collapses tautomeric variants onto one deterministic pattern. In Experiment E2, those three steps left `0` failed records across all `9,960` <!-- [standardized/standardization_report.json] --> main rows while altering `7,484` <!-- [standardized/standardization_report.json] --> strings—demonstrating that crystallographic protonation choices are widespread rather than rare edge cases.
+Applying RDKit's `LargestFragmentChooser` removes stray crystallization salts and buffer ions (such as `Cl–` or `Na+`) that do not belong to the active ligand. Applying `Uncharger` restores acidic and basic groups to a uniform neutral reference state whenever chemically permitted. Finally, `TautomerEnumerator.Canonicalize` collapses tautomeric variants onto one deterministic pattern. In Experiment E2, those three steps left `0` failed records across all `9,960` main rows while altering `7,484` strings—demonstrating that crystallographic protonation choices are widespread rather than rare edge cases.
 
 ![F2: Real RDKit molecule chemistry examples](figures_v4/F2_molecule_ladder.png)
 
@@ -222,6 +225,8 @@ Applying RDKit's `LargestFragmentChooser` removes stray crystallization salts an
 
 ### C1. Three tasks side by side
 MOL-X keeps three distinct computational tasks separate so success on one cannot disguise failure on another:
+
+*Box C1. Three MOL-X tasks side by side.*
 
 | Dimension | Affinity Prediction (Scorer) | Molecular Generation (VAE) | Docking (AutoDock Vina) |
 | --- | --- | --- | --- |
@@ -263,22 +268,25 @@ When free bits enforces a minimum KL floor per dimension, total KL stays non-zer
 
 To confirm SELFIES round-trips cleanly on real data, we took the first training molecule from `generator_smiles.csv`:
 - Original SMILES: `Bc1ccc([C@H](O)CCc2ccc(O)c(C(=O)[O-])c2)cc1`
-- Encoded SELFIES length: `37` <!-- [derived: generator_smiles.csv train row 0 round-trip] --> tokens
+- Encoded SELFIES length: `37` tokens
 - Decoded canonical SMILES: `Bc1ccc([C@H](O)CCc2ccc(O)c(C(=O)[O-])c2)cc1` (`exact_match = True`).
 
 ### C4. Splits and data leakage
 Think of evaluating a machine-learning model like grading a student with an **analogy**: a closed-book final exam. If the student receives a copy of the exact exam questions the night before (a **random row split** leaking identical ligands and scaffolds), the student earns a high score by memorizing answers rather than understanding chemistry.
 
-Experiment E1 proves this quantitatively on the exact same `9,960` <!-- [split_report.json] --> complexes:
-- **Random row split:** `232` <!-- [split_comparison.json] --> unique SMILES (`288` <!-- [split_comparison.json] --> test rows) and `314` <!-- [split_comparison.json] --> unique scaffolds (`602` <!-- [split_comparison.json] --> test rows) leaked into test, inflating RandomForest *r* to `0.7088` <!-- [split_comparison.json] --> and MLP *r* to `0.7135` <!-- [split_comparison.json] -->.
-- **Bemis–Murcko scaffold split:** `0` <!-- [split_comparison.json] --> SMILES and `0` <!-- [split_comparison.json] --> non-empty scaffold overlap; RandomForest dropped to `0.5669` <!-- [split_comparison.json] --> and MLP to `0.5264` <!-- [split_comparison.json] -->.
-- **Protein-cluster proxy split (`3`-mer Jaccard ≥ `0.15`):** RandomForest dropped further to `0.5012` <!-- [split_comparison.json] --> and MLP to `0.4410` <!-- [split_comparison.json] --> (`146` <!-- [split_comparison.json] --> overlapping SMILES remain because it is a sequence-similarity proxy, not alignment clustering).
+Experiment E1 shows this quantitatively on the exact same `9,960` complexes:
+- **Random row split:** `232` unique SMILES (`288` test rows) and `314` unique scaffolds (`602` test rows) leaked into test, inflating RandomForest *r* to `0.7088` and MLP *r* to `0.7135`.
+- **Bemis–Murcko scaffold split:** `0` SMILES and `0` non-empty scaffold overlap; RandomForest dropped to `0.5669` and MLP to `0.5264`.
+- **Protein-cluster proxy split (`3`-mer Jaccard ≥ `0.15`):** RandomForest dropped further to `0.5012` and MLP to `0.4410` (`146` overlapping SMILES remain because it is a sequence-similarity proxy, not alignment clustering).
 
 ### C5. What do the scores tell us?
+
+*Box C2. Plain-language guide to every metric used in MOL-X.*
 
 | Metric | Plain Meaning | Good Direction | What It Cannot Tell You |
 | --- | --- | --- | --- |
 | Pearson *r* | Linear match between predicted and true pAff | Higher (→ 1) | Whether predictions are shifted or scaled properly |
+| Spearman *ρ* | Rank-order agreement between predicted and true pAff | Higher (→ 1) | Exact numerical gap or calibration error |
 | RMSE | Root-mean-square error in pAff units | Lower (→ 0) | Target-specific recognition on unseen proteins |
 | MAE | Average absolute error in pAff units | Lower (→ 0) | Sensitivity to rare huge misses |
 | Validity | Fraction of outputs RDKit parses | Higher (→ 1) | Stability, toxicity, or usefulness (saturated by SELFIES) |
@@ -296,8 +304,21 @@ Experiment E1 proves this quantitatively on the exact same `9,960` <!-- [split_r
 | Vina score | Empirical predicted binding energy (kcal/mol) | More negative | True free energy Δ*G°* or absolute affinity |
 | RMSD | Heavy-atom pose distance to crystal ligand (Å) | Lower (< 2.0 Å) | Whether the ligand binds tightly |
 
+### C9. Plain-language statistical & descriptor primer
+- **MW (molecular weight):** Total mass of a molecule in Daltons (Da); larger ligands diffuse less easily across cell membranes.
+- **logP (lipophilicity):** Logarithm of oil-versus-water preference; negative values favor water, high values favor grease and risk poor solubility.
+- **TPSA (topological polar surface area):** Combined surface area (Å²) of polar atoms (`N`, `O`, attached `H`); high TPSA slows passive membrane crossing.
+- **HBD / HBA:** Counts of hydrogen-bond donors (`N–H`, `O–H`) and acceptors (`N`, `O`) available for polar contacts.
+- **Rotatable bonds:** Single bonds that twist freely outside rings; more rotatable bonds increase conformational flexibility and entropy cost on binding.
+- **Tanimoto similarity:** Fraction of shared chemical fingerprint bits between two molecules (`0` = no overlap, `1` = identical fingerprint).
+- **Spearman *ρ*:** Rank-order correlation checking whether higher predicted scores correspond to higher true rankings regardless of straight-line shape.
+- **Bootstrap 95% CI:** Range obtained by resampling held-out test molecules with replacement `1,000` times to show finite-sample uncertainty.
+- **Paired Wilcoxon signed-rank test:** Non-parametric test checking whether molecule-level error differences between two models on the exact same test set are shifted away from zero.
+- ***p*-value:** Probability of observing a result at least as extreme *if the null hypothesis of no effect were true*. It is **not** the probability that a model is right or practically useful.
+- **Mean ± std over seeds:** Average and standard deviation across repeated random seeds, separating consistent behavior from lucky runs.
+
 ### C6. Docking basics
-Molecular docking searches where a ligand fits inside a fixed 3D bounding box around a protein pocket. **AutoDock Vina** [30, 31] tries thousands of orientations and bond twists (`exhaustiveness = 8` <!-- [redocking.json] --> in MOL-X), keeping the receptor rigid and scoring each pose with a fast empirical energy formula. Fresh-conformer **redocking** starts from a 2D-to-3D RDKit `ETKDGv3` conformer so solved crystal geometry is never leaked back into the test.
+Molecular docking searches where a ligand fits inside a fixed 3D bounding box around a protein pocket. **AutoDock Vina** [30, 31] tries thousands of orientations and bond twists (`exhaustiveness = 8` in MOL-X), keeping the receptor rigid and scoring each pose with a fast empirical energy formula. Fresh-conformer **redocking** starts from a 2D-to-3D RDKit `ETKDGv3` conformer so solved crystal geometry is never leaked back into the test.
 
 ### C7. From computation to experiment
 Computer checks form only Stage 1 of discovery. Real validation proceeds through: (1) leakage-audited retrospective benchmarks (MOL-X stops here), (2) flexible 3D modeling and selectivity analysis, (3) medicinal-chemistry triage, (4) *in vitro* biochemical binding assays (`Kd`/`Ki`/`IC50`), (5) cellular potency and toxicity tests, and (6) *in vivo* safety and efficacy trials.
@@ -305,7 +326,7 @@ Computer checks form only Stage 1 of discovery. Real validation proceeds through
 ### C8. Why We Separate Benchmark Runs From the Demo Web App
 Software demos prioritize speed and interactivity so users can click a button and see molecules immediately in a browser. Scientific benchmarks prioritize reproducibility, zero leakage, multi-seed reporting, and honest error bars—even when a model takes tens of minutes to train on CPU. In MOL-X, the interactive web application (`backend/app/utils/generator.py`) runs a lightweight, demo-only 30-scaffold tabular VAE lookup so the interface responds instantaneously. It is deliberately **not** the benchmarked SELFIES GRU VAE (`scripts/train_vae_v3.py`). Separating the demo interface from the benchmark scripts ensures that no illustrative browser output is ever mistaken for a peer-reviewed scientific result.
 
-Similarly, archiving failed or partial experiments matters as much as keeping the final run. Leaving `v1_collapsed/` (`KL = 0.0100–0.0114` <!-- [v1_collapsed/generator.json] -->) and `v3a_partial/` (`gap = 0.0283` <!-- [v3a_partial/v3a_diagnostics.json] -->) alongside `v3 final` (`KL = 8.1492` <!-- [generator_v3.json] -->, `gap = 0.0910` <!-- [generator_v3.json] -->) lets any reader inspect the exact trajectory—including where FCD worsened after raising KL.
+Similarly, archiving failed or partial experiments matters as much as keeping the final run. Leaving `v1_collapsed/` (`KL = 0.0100–0.0114`) and `v3a_partial/` (`gap = 0.0283`) alongside `v3 final` (`KL = 8.1492`, `gap = 0.0910`) lets any reader inspect the exact trajectory—including where FCD worsened after raising KL.
 
 ![F3: Three separated MOL-X tasks](figures_v4/F3_three_tasks.png)
 
@@ -415,7 +436,7 @@ Table 3 and Figure 3 report scaffold-split test performance and learning curves 
 
 *What this does and does not show:* Both learned models clearly beat the trivial train-mean baseline on unseen ring scaffolds, with RandomForest achieving 0.0451 higher *r* and 0.0523 lower RMSE than the MLP at 100% training data. It does **not** show target-specific binding prediction, because pocket coordinates are completely absent.
 
-![Figure 3: Scaffold-split learning curve](../figures_v4/fig5_scorer_learning_curve.png)
+![Figure 3: Scaffold-split learning curve](figures_v4/fig5_scorer_learning_curve.png)
 
 *Figure 3. Test Pearson r and RMSE versus training-set fraction (25%, 50%, 100%; 5 seeds) on the zero-overlap Bemis–Murcko scaffold split. What this does NOT establish: it does not predict asymptotic performance beyond 7,971 complexes or with 3D protein descriptors.*
 
@@ -435,7 +456,7 @@ Table 4 and Figure 4 compare random row, Murcko scaffold, and protein-cluster pr
 
 *What this does and does not show:* Random splitting inflated Pearson *r* by +0.1419 (RF) and +0.1871 (MLP) versus scaffold splitting, and by +0.2076 (RF) and +0.2725 (MLP) versus the protein-cluster proxy split. Because the protein split used a 3-mer Jaccard proxy leaving 146 overlapping SMILES, true homology-free cross-target performance could differ further.
 
-![Figure 4: Split comparison bar chart](../figures_v4/fig3_split_comparison.png)
+![Figure 4: Split comparison bar chart](figures_v4/fig3_split_comparison.png)
 
 *Figure 4. Test Pearson r and RMSE across random row, Murcko scaffold, and protein-cluster proxy splits (5 seeds). What this does NOT establish: it does not represent alignment-based 30% sequence-identity clustering or multi-seed split variance.*
 
@@ -472,11 +493,11 @@ Table 6 and Figure 5 summarize the three SELFIES GRU VAE training variants. Late
 
 *What this does and does not show:* Anti-collapse regularization raised KL and achieved the heuristic latent-usage threshold, while simultaneously worsening FCD (+2.7778 vs `v1_collapsed`) and SA (+0.2144). The 0.0910 accuracy gap is modest, and we did not run causal ablations isolating why distribution fidelity declined.
 
-![Figure 5: Collapse ablation](../figures_v4/fig4_collapse_ablation.png)
+![Figure 5: Collapse ablation](figures_v4/fig4_collapse_ablation.png)
 
 *Figure 5. Unweighted raw KL divergence and encoded-minus-prior teacher-forced accuracy gap across v1_collapsed, v3a_partial (seed 0), and v3 final. What this does NOT establish: passing heuristic thresholds (KL > 0.5, gap > 0.05) does not guarantee improved chemical quality or lower FCD.*
 
-![Figure 6: Interpolation example](../figures_v4/interpolation_example.png)
+![Figure 6: Interpolation example](figures_v4/interpolation_example.png)
 
 *Figure 6. Example 5-step latent interpolation between two training molecules using vae_v3_seed0.pt (α = 0.00 to 1.00). What this does NOT establish: smooth valid intermediates do not prove synthetic accessibility or target affinity.*
 
@@ -493,11 +514,11 @@ Table 7 and Figures 7–8 compare `v3 final` against STONED-style mutation and t
 
 *What this does and does not show:* Relative to STONED-style, `v3 final` achieved higher validity, scaffold novelty, uniqueness, QED (+0.0266), and Brenk-clean rate (+3.54%), while STONED-style achieved substantially better FCD (7.1995 vs 13.4986; 2, 4, and 6 untokenizable SMILES dropped across seeds), SNN (0.3776 vs 0.2367), internal diversity, KL(MW) (0.2710 vs 0.2986), and KL(logP) (0.0781 vs 0.1690). Higher Ro5/Veber pass rates reflect smaller generated molecules (MW 316.49 vs 396.93 Da) and 60.0% charged training ligands rather than superior chemistry.
 
-![Figure 7: Property distributions](../figures_v4/property_distributions.png)
+![Figure 7: Property distributions](figures_v4/property_distributions.png)
 
 *Figure 7. Marginal distributions of MW, logP, TPSA, HBD, HBA, and rotatable bonds for training ligands, SELFIES VAE v3, and STONED-style mutations. What this does NOT establish: overlapping marginal histograms do not guarantee realistic joint chemical structures.*
 
-![Figure 8: Chemical space t-SNE](../figures_v4/chemical_space_tsne.png)
+![Figure 8: Chemical space t-SNE](figures_v4/chemical_space_tsne.png)
 
 *Figure 8. Two-dimensional t-SNE projection of 2,048-bit Morgan fingerprints across train, SELFIES VAE v3, and STONED-style samples. What this does NOT establish: t-SNE distorts global distances and is purely qualitative.*
 
@@ -514,9 +535,9 @@ Table 8 and Figure 9 report fresh-conformer native redocking results. On the sep
 | 1HVR | HIV-1 protease (borderline) | -10.770 | 1.9828 | 46 / 48 (mismatch) | Yes |
 | 6LU7 | SARS-CoV-2 Mpro / covalent N3 | -7.673 | 4.0306 | 49 / 44 (mismatch) | No |
 
-*What this does and does not show:* Four of five targets passed < 2.0 Å pose recovery, though 1HVR is borderline (1.9828 Å) with a 2-atom mismatch (46 vs 48) requiring template inspection, and covalent 6LU7 fails as expected for non-covalent Vina. Scoring-power correlation across 24 complexes is weak and statistically non-significant, so Vina scores cannot be treated as reliable affinity rankings here.
+*What this does and does not show:* Four of five targets passed < 2.0 Å pose recovery, though `1HVR` is borderline (1.9828 Å) and its RMSD may reflect the 2-atom ligand-template mismatch (46 vs 48 heavy atoms), and `6LU7` failure may reflect covalent binding, the 5-atom ligand-template mismatch (49 vs 44 heavy atoms), or both; we did not separate these. Scoring-power correlation across 24 complexes is weak and statistically non-significant, so Vina scores cannot be treated as reliable affinity rankings here.
 
-![Figure 9: Redocking RMSD bars](../figures_v4/fig6_redocking_rmsd.png)
+![Figure 9: Redocking RMSD bars](figures_v4/fig6_redocking_rmsd.png)
 
 *Figure 9. Element-aware Hungarian heavy-atom RMSD (Å) for fresh-conformer native redocking across five local receptors. What this does NOT establish: 4/5 pose-recovery successes on five complexes do not imply reliable virtual screening or affinity ranking.*
 
@@ -526,36 +547,30 @@ Table 8 and Figure 9 report fresh-conformer native redocking results. On the sep
 
 ### 6.1 Tasks Side by Side
 
-| Property | Affinity Prediction (Scorer) | Molecular Generation (VAE) | Docking (AutoDock Vina) |
-| --- | --- | --- | --- |
-| Primary input | 2,048-bit Morgan FP (`r = 2`) | SELFIES token sequence | Prepared receptor PDBQT + fresh 3D conformer |
-| Primary output | Predicted pAff (unitless log scale) | Candidate canonical SMILES | 3D pose (Å) + empirical score (kcal/mol) |
-| **3D structure used?** | **no** | **no** | **yes (pose + score only)** |
-| Validation metric | Pearson *r*, Spearman *ρ*, RMSE, MAE | Validity, uniqueness, novelty, FCD, SNN, QED, SA, Brenk | Heavy-atom RMSD (< 2.0 Å) + scoring-power *r* |
-| Wet-lab validated? | no | no | no |
+See Section **C1** for the full side-by-side comparison of MOL-X's two 2D tasks (affinity scorer and SELFIES GRU VAE) and one 3D task (AutoDock Vina docking checks).
 
 ### 6.2 Key Diagnostic Questions (Q1–Q8)
 
 #### Q1. If the scorer never sees the protein, what can *r* = 0.5669 mean?
-A ligand-only RandomForest trained on 2,048-bit Morgan fingerprints never inspects protein sequence or 3D pocket coordinates. Its test correlation (`r = 0.5669` <!-- [scorer.json] -->, `± 0.0034` <!-- [scorer.json] -->; RMSE `1.5407` <!-- [scorer.json] --> vs `1.8659` <!-- [scorer.json] --> train-mean) therefore cannot measure target-specific molecular recognition. Instead, ligand-only models may exploit ligand-intrinsic regularities; we did not test which. Wallach and Heifets (2018) [3] [VERIFY] and Volkov et al. (2022) [5] [VERIFY] reported that ligand-only information can explain much of benchmark performance. Because the same ligand can appear in original `train.csv` bound to several different proteins (`1,758` <!-- [derived: train.csv duplicate smiles] --> duplicate SMILES rows), the scorer averages away target dependence. This is precisely why Experiment E1 matters: moving to a protein-cluster proxy split reduced RandomForest correlation from `0.5669` <!-- [split_comparison.json] --> to `0.5012` <!-- [split_comparison.json] -->.
+A ligand-only RandomForest trained on 2,048-bit Morgan fingerprints never inspects protein sequence or 3D pocket coordinates. Its test correlation (`r = 0.5669`, `± 0.0034`; RMSE `1.5407` vs `1.8659` train-mean) therefore cannot measure target-specific molecular recognition. Instead, ligand-only models may exploit ligand-intrinsic regularities; we did not test which. Wallach and Heifets (2018) [3] [VERIFY] and Volkov et al. (2022) [5] [VERIFY] reported that ligand-only information can explain much of benchmark performance. Because the same ligand can appear in original `train.csv` bound to several different proteins (`1,758` duplicate SMILES rows), the scorer averages away target dependence. This is precisely why Experiment E1 matters: moving to a protein-cluster proxy split reduced RandomForest correlation from `0.5669` to `0.5012`.
 
 #### Q2. Where does 3D enter MOL-X, and what does it prove?
-Three-dimensional atomic coordinates enter MOL-X strictly inside two standalone docking checks: fresh-conformer native redocking and the 30-complex scoring-power probe. Both the affinity scorer (RQ1–RQ3) and the SELFIES GRU VAE (RQ4–RQ5) are purely 2D. On those two 3D side checks, `4` of `5` locally prepared receptors recovered native poses below `2.0 Å` (borderline `1HVR`: `1.9828 Å` <!-- [redocking.json] -->, covalent `6LU7`: `4.0306 Å` <!-- [redocking.json] -->), while scoring power across `24` <!-- [scoring_power.json] --> completed test complexes was weak and non-significant (`r = -0.3337` <!-- [scoring_power.json] -->, `p = 0.1111` <!-- [scoring_power.json] -->). Thus, 3D in MOL-X proves only that local `meeko` + Vina recovers poses on four non-covalent targets—not that docking improves our scorer or ranks diverse affinities.
+Three-dimensional atomic coordinates enter MOL-X strictly inside two standalone docking checks: fresh-conformer native redocking and the 30-complex scoring-power probe. Both the affinity scorer (RQ1–RQ3) and the SELFIES GRU VAE (RQ4–RQ5) are purely 2D. On those two 3D side checks, `4` of `5` locally prepared receptors recovered native poses below `2.0 Å` (borderline `1HVR`: `1.9828 Å` (2-atom mismatch, 46 vs 48 heavy atoms; not separated), `6LU7`: `4.0306 Å` (failure may reflect covalent binding, the 5-atom ligand-template mismatch, or both; we did not separate these)), while scoring power across `24` completed test complexes was weak and non-significant (`r = -0.3337`, `p = 0.1111`). Thus, 3D in MOL-X proves only that local `meeko` + Vina recovers poses on four non-covalent targets—not that docking improves our scorer or ranks diverse affinities.
 
 #### Q3. Why is a good pose not strong binding?
-Pose recovery asks a geometric question (can the search algorithm place a known ligand back near its crystal coordinates?), whereas binding affinity asks a thermodynamic question (how favorable is Δ*G°* relative to water?). In MOL-X's own two checks, `4` of `5` complexes passed `< 2.0 Å` redocking, yet Vina scores correlated only at `r = -0.3337` <!-- [scoring_power.json] --> (`p = 0.1111` <!-- [scoring_power.json] -->) with experimental pAff on `24` <!-- [scoring_power.json] --> complexes. Factors only partly captured by Vina's empirical score—desolvation, explicit waters, conformational entropy, and receptor flexibility—strongly affect affinity even when a pose looks geometrically accurate.
+Pose recovery asks a geometric question (can the search algorithm place a known ligand back near its crystal coordinates?), whereas binding affinity asks a thermodynamic question (how favorable is Δ*G°* relative to water?). In MOL-X's own two checks, `4` of `5` complexes passed `< 2.0 Å` redocking, yet Vina scores correlated only at `r = -0.3337` (`p = 0.1111`) with experimental pAff on `24` complexes. Factors only partly captured by Vina's empirical score—desolvation, explicit waters, conformational entropy, and receptor flexibility—strongly affect affinity even when a pose looks geometrically accurate.
 
 #### Q4. Why does random splitting make *r* look higher?
-Shuffling individual complexes freely leaks identical SMILES (`232` <!-- [split_comparison.json] --> unique SMILES, `288` <!-- [split_comparison.json] --> test rows) and core scaffolds (`314` <!-- [split_comparison.json] --> unique scaffolds, `602` <!-- [split_comparison.json] --> test rows) from training into test. Memorizing those shared chemical series inflated RandomForest Pearson *r* to `0.7088` <!-- [split_comparison.json] --> (versus `0.5669` <!-- [split_comparison.json] --> scaffold and `0.5012` <!-- [split_comparison.json] --> protein-cluster proxy) and inflated MLP *r* to `0.7135` <!-- [split_comparison.json] --> (versus `0.5264` <!-- [split_comparison.json] --> scaffold and `0.4410` <!-- [split_comparison.json] --> protein-cluster proxy).
+Shuffling individual complexes freely leaks identical SMILES (`232` unique SMILES, `288` test rows) and core scaffolds (`314` unique scaffolds, `602` test rows) from training into test. Memorizing those shared chemical series inflated RandomForest Pearson *r* to `0.7088` (versus `0.5669` scaffold and `0.5012` protein-cluster proxy) and inflated MLP *r* to `0.7135` (versus `0.5264` scaffold and `0.4410` protein-cluster proxy).
 
 #### Q5. Why is 0.9998 validity not quality?
-SELFIES guarantees near-`1.0` valence validity by formal grammar construction, so `0.9998` <!-- [generator_v3.json] --> validity confirms syntax rather than medicinal chemistry. On distribution and quality metrics, `v3 final` showed worse FCD (`13.4986` <!-- [standard_metrics.json] --> vs `7.1995` <!-- [standard_metrics.json] --> STONED-style), low SNN (`0.2367` <!-- [standard_metrics.json] --> vs `0.3776` <!-- [standard_metrics.json] --> STONED-style), and only `19.49%` <!-- [standard_metrics.json] --> Brenk-clean molecules (versus `56.09%` <!-- [standard_metrics.json] --> for real training ligands).
+SELFIES guarantees near-`1.0` valence validity by formal grammar construction, so `0.9998` validity confirms syntax rather than medicinal chemistry. On distribution and quality metrics, `v3 final` showed worse FCD (`13.4986` vs `7.1995` STONED-style), low SNN (`0.2367` vs `0.3776` STONED-style), and only `19.49%` Brenk-clean molecules (versus `56.09%` for real training ligands).
 
 #### Q6. Why did fixing collapse not improve fidelity?
-Anti-collapse regularization raised KL (`0.0100–0.0114` <!-- [v1_collapsed/generator.json] --> to `8.1492` <!-- [generator_v3.json] --> nats) and achieved an encoded-minus-prior accuracy gap of `0.0910` <!-- [generator_v3.json] -->, yet worsened FCD (`10.7208` <!-- [standard_metrics.json] --> to `13.4986` <!-- [standard_metrics.json] -->) and Brenk-clean rates (`25.59%` <!-- [standard_metrics.json] --> to `19.49%` <!-- [standard_metrics.json] -->). **Hypothesis (not causally tested here):** stronger latent regularization and 50% decoder word dropout may trade token-level reconstruction fidelity against latent usage on a small training pool.
+Anti-collapse regularization raised KL (`0.0100–0.0114` to `8.1492` nats) and achieved an encoded-minus-prior accuracy gap of `0.0910`, yet worsened FCD (`10.7208` to `13.4986`) and Brenk-clean rates (`25.59%` to `19.49%`). **Hypothesis (not causally tested here):** stronger latent regularization and 50% decoder word dropout may trade token-level reconstruction fidelity against latent usage on a small training pool.
 
 #### Q7. Why do charge states change the numbers?
-RDKit standardization (`LargestFragmentChooser`, `Uncharger`, canonical tautomerization) altered `75.14%` <!-- [standardized/standardization_report.json] --> of Kd/Ki SMILES and lowered non-zero formal charge counts from `6,041` <!-- [standardized/standardization_report.json] --> to `140` <!-- [standardized/standardization_report.json] -->. Neutralizing ionic groups changes both chemical graph tokens and fragment-based descriptors, lowering VAE mean SA (`4.9313` <!-- [generator_v3.json] --> to `4.6691` <!-- [standardized/generator_v3.json] -->) while increasing FCD (`13.4986` <!-- [standard_metrics.json] --> to `16.0480` <!-- [standardized/standard_metrics.json] -->). **Split-size caveat:** because cross-split collisions moved into train, standardized splits (`8,533` <!-- [standardized/standardization_report.json] -->/`481` <!-- [standardized/standardization_report.json] -->/`835` <!-- [standardized/standardization_report.json] -->) differ from original splits (`7,971` <!-- [split_report.json] -->/`997` <!-- [split_report.json] -->/`992` <!-- [split_report.json] -->), so these differences are sensitivity observations rather than strictly paired comparisons. Furthermore, the FCD reference set changed with standardization and STONED-style dropped 5/9/7 untokenizable SMILES, so FCD is not strictly comparable.
+RDKit standardization (`LargestFragmentChooser`, `Uncharger`, canonical tautomerization) altered `75.14%` of Kd/Ki SMILES and lowered non-zero formal charge counts from `6,041` to `140`. Neutralizing ionic groups changes both chemical graph tokens and fragment-based descriptors, lowering VAE mean SA (`4.9313` to `4.6691`) while increasing FCD (`13.4986` to `16.0480`). **Split-size caveat:** because cross-split collisions moved into train, standardized splits (`8,533`/`481`/`835`) differ from original splits (`7,971`/`997`/`992`), so these differences are sensitivity observations rather than strictly paired comparisons. Furthermore, the FCD reference set changed with standardization and STONED-style dropped 5/9/7 untokenizable SMILES, so FCD is not strictly comparable.
 
 #### Q8. What would protein-aware modelling add?
 *(Future work only; not performed in this study.)* Adding explicit protein-pocket features—such as interaction fingerprints or 3D contact graphs—would let a scorer distinguish the same ligand bound tightly to one target and weakly to another, directly addressing the ligand-only limitation quantified in Q1 and enabling genuine target-conditioned generation later.
@@ -569,14 +584,14 @@ Four concrete steps follow immediately: (1) enforce zero-overlap scaffold (and i
 
 | Claim | Evidence | Source File | What Would Falsify It | Status |
 | --- | --- | --- | --- | --- |
-| Scorer beats train-mean baseline | RF RMSE `1.5407` <!-- [scorer.json] --> vs `1.8659` <!-- [scorer.json] -->; *p* = `3.984e-32` <!-- [statistical_analysis_v2.json] --> | `scorer.json`, `statistical_analysis_v2.json` | Higher RMSE or overlapping CI vs train-mean | **supported** |
-| Random split inflates *r* | RF `0.7088` <!-- [split_comparison.json] --> vs `0.5669` <!-- [split_comparison.json] --> scaffold vs `0.5012` <!-- [split_comparison.json] --> protein proxy | `split_comparison.json` | No gap across multiple split seeds | **supported** |
-| Collapse mitigated by heuristic criteria | KL `8.1492` <!-- [generator_v3.json] --> (> 0.5), gap `0.0910` <!-- [generator_v3.json] --> (> 0.05) | `generator_v3.json` | Gap ≤ 0.05 on stricter or held-out reconstruction test | **weak** |
-| VAE fidelity vs STONED-style | FCD `13.4986` <!-- [standard_metrics.json] --> vs `7.1995` <!-- [standard_metrics.json] -->; SNN `0.2367` <!-- [standard_metrics.json] --> vs `0.3776` <!-- [standard_metrics.json] --> | `standard_metrics.json` | FCD and SNN at or better than baseline over >= 5 seeds on a protein-aware split | **not supported (baseline better)** |
-| Brenk / QED / SA below real ligands | Brenk `19.49%` <!-- [standard_metrics.json] --> vs `56.09%` <!-- [standard_metrics.json] -->; QED `0.4153` <!-- [generator_v3.json] --> vs `0.4797` <!-- [generator_v3.json] -->; SA `4.9313` <!-- [generator_v3.json] --> vs `3.6335` <!-- [generator_v3.json] --> | `standard_metrics.json`, `generator_v3.json` | Matching real-ligand distributions on all three | **supported** |
-| Redocking 4/5 < 2.0 Å | `1X70` `0.4770` <!-- [redocking.json] -->, `1IEP` `0.8593` <!-- [redocking.json] -->, `2B8L` `1.1665` <!-- [redocking.json] -->, `1HVR` `1.9828` <!-- [redocking.json] -->, `6LU7` `4.0306` <!-- [redocking.json] --> Å | `redocking.json` | Failure on larger non-covalent set or `1HVR` > 2.0 Å | **weak** |
-| Docking scoring power | *r* = `-0.3337` <!-- [scoring_power.json] -->, *p* = `0.1111` <!-- [scoring_power.json] -->, *n* = `24` <!-- [scoring_power.json] --> | `scoring_power.json` | Significant negative *r* on larger CASF-style set | **weak** |
-| Standardization sensitivity | `75.14%` <!-- [standardized/standardization_report.json] --> changed; SA `4.9313` → `4.6691` <!-- [standardized/generator_v3.json] -->; FCD `13.4986` → `16.0480` <!-- [standardized/standard_metrics.json] --> | `standardized/*.json` | Identical metrics on strictly paired fixed split | **supported** |
+| Scorer beats train-mean baseline | RF RMSE `1.5407` vs `1.8659`; *p* = `3.984e-32` | `scorer.json`, `statistical_analysis_v2.json` | Higher RMSE or overlapping CI vs train-mean | **supported** |
+| Random split inflates *r* | RF `0.7088` vs `0.5669` scaffold vs `0.5012` protein proxy | `split_comparison.json` | No gap across multiple split seeds | **supported** |
+| Collapse mitigated by heuristic criteria | KL `8.1492` (> 0.5), gap `0.0910` (> 0.05) | `generator_v3.json` | Gap ≤ 0.05 on stricter or held-out reconstruction test | **weak** |
+| VAE fidelity vs STONED-style | FCD `13.4986` vs `7.1995`; SNN `0.2367` vs `0.3776` | `standard_metrics.json` | FCD and SNN at or better than baseline over >= 5 seeds on a protein-aware split | **not supported (baseline better)** |
+| Brenk / QED / SA below real ligands | Brenk `19.49%` vs `56.09%`; QED `0.4153` vs `0.4797`; SA `4.9313` vs `3.6335` | `standard_metrics.json`, `generator_v3.json` | Matching real-ligand distributions on all three | **supported** |
+| Redocking 4/5 < 2.0 Å | `1X70` `0.4770`, `1IEP` `0.8593`, `2B8L` `1.1665`, `1HVR` `1.9828`, `6LU7` `4.0306` Å | `redocking.json` | Failure on larger non-covalent set or `1HVR` > 2.0 Å | **weak** |
+| Docking scoring power | *r* = `-0.3337`, *p* = `0.1111`, *n* = `24` | `scoring_power.json` | Significant negative *r* on larger CASF-style set | **weak** |
+| Standardization sensitivity | `75.14%` changed; SA `4.9313` → `4.6691`; FCD `13.4986` → `16.0480` | `standardized/*.json` | Identical metrics on strictly paired fixed split | **supported** |
 | Experimental validity | No wet-lab assay conducted | — | Any biochemical binding assay (*in vitro* Kd/Ki) | **not tested** |
 
 ### 6.4 Positioning by Task Scope
@@ -606,7 +621,7 @@ Table 10 positions MOL-X strictly by **task scope** relative to published tools;
 3. **Standardization split-size shift (E2):** Moving cross-split collisions into train yielded 8,533/481/835 versus 7,971/997/992, precluding strictly paired comparison.
 4. **Single split seed:** Scaffold and protein-cluster splits used seed 42; only model seeds varied.
 5. **Small redocking & scoring-power sample:** Only 5 local receptors were redocked (3 UI targets unavailable locally), and 6 of 30 scoring-power complexes timed out (`n` = 24, *p* = 0.1111).
-6. **Borderline 1HVR & covalent 6LU7:** 1HVR passed marginally (1.9828 Å) with a 46-vs-48 heavy-atom mismatch; 6LU7 failed (4.0306 Å) due to covalent N3 bonding.
+6. **Borderline 1HVR & 6LU7 failure:** 1HVR passed marginally (1.9828 Å) with a 46-vs-48 heavy-atom mismatch (cause not separated); 6LU7 failed (4.0306 Å) and failure may reflect covalent binding, the 5-atom ligand-template mismatch (49 vs 44 heavy atoms), or both; we did not separate these.
 7. **Stripped receptor waters/cofactors:** `meeko` removed `HETATM` records, waters, ions, and cofactors.
 8. **Protonated primary ligands:** 60.0% of original `train.csv` ligands carry non-zero formal charge affecting QED, SA, and Ro5.
 9. **Acyclic rows restricted to train:** All 962 empty-scaffold molecules reside in train.

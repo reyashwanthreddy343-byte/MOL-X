@@ -1,0 +1,218 @@
+{
+  "experiment": "EXP-1_docking_template_audit",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3",
+    "rdkit": "2026.03.1",
+    "vina_binary": "C:\\Users\\asus\\OneDrive\\Desktop\\mol-x\\tools\\vina\\vina.exe"
+  },
+  "elapsed_seconds": 722.51,
+  "1HVR": {
+    "redocking_v2_record": {
+      "pdb_id": "1HVR",
+      "status": "ok",
+      "vina_score_kcal_mol": -10.77,
+      "exhaustiveness": 8,
+      "seed": 42,
+      "ligand_start": "fresh_RDKit_ETKDGv3_from_canonical_SMILES",
+      "box_center": [
+        -9.192,
+        15.906,
+        27.946
+      ],
+      "box_size": [
+        20.0,
+        20.0,
+        27.102
+      ],
+      "element_aware_hungarian_rmsd_angstrom": 1.9828,
+      "centroid_displacement_angstrom": 0.6995,
+      "crystal_heavy_atoms": 46,
+      "docked_heavy_atoms": 48,
+      "matched_heavy_atoms": 46,
+      "unmatched_crystal_atoms": 0,
+      "unmatched_docked_atoms": 2,
+      "exact_atom_count_match": false,
+      "threshold_angstrom": 2.0,
+      "passed_under_2A": true
+    },
+    "crystal_sdf_unsanitized": {
+      "label": "1hvr_ligand.sdf (unsanitized, removeHs=True)",
+      "heavy_atoms": 46,
+      "elements": {
+        "C": 41,
+        "N": 2,
+        "O": 3
+      },
+      "total_formal_charge": 0,
+      "bond_types": {
+        "DOUBLE": 17,
+        "SINGLE": 73
+      },
+      "chiral_centers_count": 4,
+      "isomeric_smiles": "[H]O[C@]1([H])[C@@]([H])(O[H])[C@@]([H])(C([H])([H])C2=C([H])C([H])=C([H])C([H])=C2[H])N(C([H])([H])C2=C([H])C3=C([H])C([H])=C([H])C([H])=C3C([H])=C2[H])C(=O)N(C([H])([H])C2=C([H])C3=C([H])C([H])=C([H])C([H])=C3C([H])=C2[H])[C@]1([H])C([H])([H])C1=C([H])C([H])=C([H])C([H])=C1[H]",
+      "formula_no_explicit_H": "C41H38N2O3"
+    },
+    "crystal_sdf_sanitized": {
+      "label": "1hvr_ligand.sdf (sanitized, removeHs=True)",
+      "heavy_atoms": 46,
+      "elements": {
+        "C": 41,
+        "N": 2,
+        "O": 3
+      },
+      "total_formal_charge": 0,
+      "bond_types": {
+        "AROMATIC": 34,
+        "DOUBLE": 1,
+        "SINGLE": 17
+      },
+      "chiral_centers_count": 4,
+      "isomeric_smiles": "O=C1N(Cc2ccc3ccccc3c2)[C@H](Cc2ccccc2)[C@H](O)[C@@H](O)[C@@H](Cc2ccccc2)N1Cc1ccc2ccccc2c1",
+      "formula_no_explicit_H": "C41H38N2O3"
+    },
+    "crystal_mol2": {
+      "label": "1hvr_ligand.mol2 (removeHs=True)",
+      "heavy_atoms": 46,
+      "elements": {
+        "C": 41,
+        "N": 2,
+        "O": 3
+      },
+      "total_formal_charge": 0,
+      "bond_types": {
+        "AROMATIC": 34,
+        "DOUBLE": 1,
+        "SINGLE": 55
+      },
+      "chiral_centers_count": 4,
+      "isomeric_smiles": "[H]O[C@]1([H])[C@@]([H])(O[H])[C@@]([H])(C([H])([H])c2c([H])c([H])c([H])c([H])c2[H])N(C([H])([H])c2c([H])c([H])c3c([H])c([H])c([H])c([H])c3c2[H])C(=O)N(C([H])([H])c2c([H])c([H])c3c([H])c([H])c([H])c([H])c3c2[H])[C@]1([H])C([H])([H])c1c([H])c([H])c([H])c([H])c1[H]",
+      "formula_no_explicit_H": "C41H38N2O3"
+    },
+    "prepare_receptors_dict_smiles": null,
+    "root_cause_note": "See per-seed docked_pdbqt_stats for exact counts.",
+    "reruns_from_true_sdf_smiles_seeds_42_43_44": [
+      {
+        "seed": 42,
+        "status": "ok",
+        "vina_score_kcal_mol": -10.38,
+        "elapsed_seconds": 273.53,
+        "docked_pdbqt_stats": {
+          "heavy_atoms": 48,
+          "elements": {
+            "A": 32,
+            "C": 9,
+            "G": 2,
+            "N": 2,
+            "O": 3
+          }
+        },
+        "rmsd_angstrom": 0.9561,
+        "matched_heavy_atoms": 14,
+        "crystal_heavy_atoms": 46,
+        "docked_heavy_atoms": 48
+      },
+      {
+        "seed": 43,
+        "status": "ok",
+        "vina_score_kcal_mol": -11.554,
+        "elapsed_seconds": 236.63,
+        "docked_pdbqt_stats": {
+          "heavy_atoms": 48,
+          "elements": {
+            "A": 32,
+            "C": 9,
+            "G": 2,
+            "N": 2,
+            "O": 3
+          }
+        },
+        "rmsd_angstrom": 0.8057,
+        "matched_heavy_atoms": 14,
+        "crystal_heavy_atoms": 46,
+        "docked_heavy_atoms": 48
+      },
+      {
+        "seed": 44,
+        "status": "ok",
+        "vina_score_kcal_mol": -11.191,
+        "elapsed_seconds": 212.19,
+        "docked_pdbqt_stats": {
+          "heavy_atoms": 48,
+          "elements": {
+            "A": 32,
+            "C": 9,
+            "G": 2,
+            "N": 2,
+            "O": 3
+          }
+        },
+        "rmsd_angstrom": 0.9422,
+        "matched_heavy_atoms": 14,
+        "crystal_heavy_atoms": 46,
+        "docked_heavy_atoms": 48
+      }
+    ],
+    "rmsd_mean": 0.9013,
+    "rmsd_std": 0.0831
+  },
+  "6LU7": {
+    "redocking_v2_record": {
+      "pdb_id": "6LU7",
+      "status": "ok",
+      "vina_score_kcal_mol": -7.673,
+      "exhaustiveness": 8,
+      "seed": 42,
+      "ligand_start": "fresh_RDKit_ETKDGv3_from_canonical_SMILES",
+      "box_center": [
+        -10.729,
+        12.418,
+        68.816
+      ],
+      "box_size": [
+        20.0,
+        29.956,
+        21.343
+      ],
+      "element_aware_hungarian_rmsd_angstrom": 4.0306,
+      "centroid_displacement_angstrom": 1.1495,
+      "crystal_heavy_atoms": 49,
+      "docked_heavy_atoms": 44,
+      "matched_heavy_atoms": 44,
+      "unmatched_crystal_atoms": 5,
+      "unmatched_docked_atoms": 0,
+      "exact_atom_count_match": false,
+      "threshold_angstrom": 2.0,
+      "passed_under_2A": false,
+      "note": "6LU7 co-crystal ligand N3 is covalently bound in the crystal structure; non-covalent Vina redocking cannot reproduce covalent geometry."
+    },
+    "crystal_pdb_n3_stats": {
+      "label": "6LU7.pdb HETATM chain C N3 (heavy atoms)",
+      "heavy_atoms": 0,
+      "elements": {},
+      "covalent_LINK_records": []
+    },
+    "prepare_receptors_dict_smiles": null,
+    "covalent_warning": "6LU7 is a covalent SARS-CoV-2 Mpro + N3 complex; non-covalent Vina redocking is NOT valid as an ordinary non-covalent docking validation case, AND redocking_v2 used a 44-HA template versus 49 heavy atoms in 6LU7.pdb chain C N3 (5-atom mismatch). No new non-covalent 6LU7 redocking run executed."
+  },
+  "prepare_receptors_refs_preview": [
+    "- 1HVR (HIV-1 Protease)          <- backend/app/data/pdbbind/general-set/1981-2000/1hvr/",
+    "- 6LU7 (SARS-CoV-2 Mpro / N3)    <- dataset/_uploaded/extracted/pdbfiles/6LU7.pdb",
+    "Removes stale fake 1HVR copies for 1J3I, 2NSD, 7LI3 (leaves them explicitly unprepared).",
+    "LOCAL_6LU7_PDB = ROOT / \"dataset\" / \"_uploaded\" / \"extracted\" / \"pdbfiles\" / \"6LU7.pdb\"",
+    "# Canonical N3 inhibitor SMILES (6LU7 chain C; covalent peptidomimetic inhibitor)",
+    "N3_SMILES = \"CCOC(=O)/C=C/[C@H](C[C@@H]1CCNC1=O)NC(=O)[C@H](CC(C)C)NC(=O)[C@H](C(C)C)NC(=O)[C@H](C)NC(=O)c1cc(C)on1\"",
+    "\"pdb_id\": \"1HVR\",",
+    "\"pdb_id\": \"6LU7\",",
+    "\"protein_pdb\": LOCAL_6LU7_PDB,",
+    "\"ligand_chain\": \"C\",  # N3 inhibitor = chain C (02J-ALA-VAL-LEU-PJE-010)",
+    "\"\"\"Extract heavy-atom coordinates and elements for a ligand chain (e.g. 6LU7 chain C = N3).\"\"\"",
+    "# 1. Remove fake 1HVR copies for unprepared targets",
+    "# 6LU7 chain C (N3)",
+    "mol_template = Chem.MolFromSmiles(N3_SMILES)",
+    "raise RuntimeError(\"Failed to parse N3_SMILES\")",
+    "lig_source = f\"{src_pdb.relative_to(ROOT).as_posix()} (chain {t['ligand_chain']} N3; covalent complex)\"",
+    "if pid == \"6LU7\":",
+    "rd[\"note\"] = \"6LU7 co-crystal ligand N3 is covalently bound in the crystal structure; non-covalent Vina redocking cannot reproduce covalent geometry.\""
+  ]
+}

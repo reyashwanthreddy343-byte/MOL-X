@@ -1,0 +1,46 @@
+{
+  "manifest_version": "1.0",
+  "date": "2026-12-27",
+  "immutable_dirs_untouched": ["scripts/results_v2/", "scripts/results_v3/"],
+  "experiments": [
+    {
+      "id": "EXP-1",
+      "status": "PARTIAL",
+      "script": "scripts/results_v4/exp1_template_audit.py",
+      "outputs": ["scripts/results_v4/template_audit.json", "scripts/results_v4/template_audit.md"],
+      "dependencies": ["backend/app/data/receptors/receptors_config.json", "backend/app/data/pdbbind/general-set/1981-2000/1hvr/1hvr_ligand.sdf", "dataset/_uploaded/extracted/pdbfiles/6LU7.pdb", "tools/vina/vina.exe"],
+      "runtime_seconds": 722.51,
+      "note": "1HVR docking executed across seeds 42/43/44, but PDBQT atom-type parser matched only 14/46 atoms; 6LU7 N3 residue name filter returned 0 HA. Re-parse required before citing EXP-1 RMSDs."
+    },
+    {
+      "id": "EXP-2",
+      "status": "COMPLETED",
+      "script": "scripts/results_v4/exp2_sensitivity_suite.py",
+      "outputs": ["scripts/results_v4/sensitivity_suite.json", "scripts/results_v4/sensitivity_suite.md"],
+      "dependencies": ["backend/app/data/processed_v2/{train,val,test,ic50_data}.csv", "backend/app/data/processed_v3_std/{train,test}.csv", "scripts/results_v2/scorer.json", "scripts/results_v3/standardized/scorer.json"],
+      "runtime_seconds": 349.06,
+      "seeds": [0, 1, 2, 3, 4]
+    },
+    {
+      "id": "EXP-4",
+      "status": "COMPLETED",
+      "script": "scripts/results_v4/exp4_rfscore_baseline.py",
+      "outputs": ["scripts/results_v4/rfscore_baseline.json", "scripts/results_v4/rfscore_baseline.md"],
+      "dependencies": ["backend/app/data/processed_v2/{train,val,test}.csv", "backend/app/data/pdbbind/general-set/{1981-2000,2001-2010,2011-2019}/*/*_{protein.pdb,ligand.sdf}"],
+      "runtime_seconds": 298.97,
+      "coverage": "9960/9960",
+      "cutoff_angstrom": 12.0,
+      "n_pocket_features": 36,
+      "seeds": [0, 1, 2, 3, 4]
+    },
+    {
+      "id": "EXP-7",
+      "status": "COMPLETED",
+      "script": "scripts/results_v4/exp7_e1_multisplit.py",
+      "outputs": ["scripts/results_v4/e1_multisplit.json", "scripts/results_v4/e1_multisplit.md"],
+      "dependencies": ["backend/app/data/processed_v2/{train,val,test}.csv", "backend/app/data/pdbbind/general-set/{1981-2000,2001-2010,2011-2019}/*/*_protein.pdb"],
+      "runtime_seconds": 87.25,
+      "split_seeds": [42, 43, 44]
+    }
+  ]
+}

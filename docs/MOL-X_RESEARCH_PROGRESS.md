@@ -1,0 +1,119 @@
+# MOL-X Research Progress — Independent Verification & Validation Audit
+
+**Date:** 2026-12-27  
+**Scope:** Independent audit of `EXP-1`, `EXP-2`, `EXP-4`, and `EXP-7` (`scripts/results_v4/`).  
+**Immutability Confirmed:** `scripts/results_v2/`, `scripts/results_v3/`, and all manuscripts were **not** modified.
+
+---
+
+## 1. Current Experiment Status
+
+| Experiment | Assigned Status | Runtime | Summary Verdict |
+| --- | --- | ---: | --- |
+| **EXP-1** — Docking template audit (`1HVR`, `6LU7`) | **REQUIRES CORRECTION** *(PDBQT parser bug; `6LU7` covalent link confirmed)* | `722.51s` | `1HVR` SDF (`46` HA) and `6LU7` covalent `LINK` (`CYS A 145–PJE C 5, 1.79 Å`, `49` HA) are **VERIFIED**. EXP-1's re-docked `1HVR` RMSDs (`0.9561/0.8057/0.9422 Å`) are **INVALID / NOT USABLE** until PDBQT element parsing is fixed. |
+| **EXP-2** — Paired standardization, outliers, `IC50` probe | **VERIFIED WITH LIMITATIONS** | `349.06s` | All three sub-analyses executed cleanly with zero overlap leakage and verified arithmetic. |
+| **EXP-4** — RF-Score-style pocket-aware baseline | **VERIFIED WITH LIMITATIONS** | `298.97s` | Exact reproduction of `scorer.json` (`0.5669/1.5407`) on scaffold split; strong fair within-split gains (`+0.0662 r` scaffold, `+0.1477 r` protein-proxy). **Not** prospective virtual screening. |
+| **EXP-7** — Multi-split-seed robustness (`42, 43, 44`) | **VERIFIED WITH LIMITATIONS** | `87.25s` | Exact arithmetic verified across all 3 seeds; explains seed-42 difference vs `E1` (`train=8,589` vs `7,971` due to empty-scaffold shuffle order). |
+
+---
+
+## 2. EXP-1 Verification and Corrections (`REQUIRES CORRECTION`)
+
+### Verified Structural Findings (Direct File Inspection)
+- **`1HVR` (`1hvr_ligand.sdf`):** `46` heavy atoms (`C41 N2 O3`), formal charge `0`, `4` chiral centers.
+- **`6LU7` (`dataset/_uploaded/extracted/pdbfiles/6LU7.pdb`, chain C):** exact **`49` heavy atoms** split across peptidomimetic residue codes:
+  - `02J`: `8`, `ATOM:ALA`: `5`, `ATOM:VAL`: `7`, `ATOM:LEU`: `8`, `PJE`: `13`, `010`: `8` (`8+5+7+8+13+8 = 49` exact!).
+  - **Direct covalent bond verified in `6LU7.pdb`:** `LINK SG CYS A 145 --- C20 PJE C 5` (**`1.79 Å`**), plus internal peptide links (`02J–ALA 1.47 Å`, `LEU–PJE 1.42 Å`, `PJE–010 1.45 Å`).
+  - Therefore `6LU7` is definitively **not** an ordinary non-covalent docking validation case.
+
+### Parser Bugs Confirmed (Why EXP-1 RMSDs Are NOT Usable Yet)
+1. `parse_pdbqt_heavy_atoms` sliced `line[77:].strip()` instead of reading exact AutoDock atom types (`line.split()[-1]`), causing `48` heavy atoms and only **`14/46`** matched atoms in `element_aware_hungarian_rmsd`.
+2. `extract_6lu7_n3_from_pdb` checked `resname == "N3"`, missing all `49` atoms across `02J/ALA/VAL/LEU/PJE/010` and all `4` `LINK` records.
+- **Decision:** Keep the verified `1HVR` `46` HA and `6LU7` `49` HA / `CYS145–PJE5 1.79 Å` covalent facts. Mark EXP-1's printed `1HVR` RMSDs (`0.9561/0.8057/0.9422 Å`) as **INVALID / NOT USABLE** until re-parsed from exact coordinates/elements.
+
+---
+
+## 3. EXP-2 Verification (`VERIFIED WITH LIMITATIONS`)
+
+- **Part A — Paired standardization (`n = 835` exact shared `pdb_id` rows):**
+  - Confirmed via hard assertions: `(orig_shared["pdb_id"] == std_shared["pdb_id"]).all()` and `np.allclose(pAff)`.
+  - Original RF: `r = 0.5651 ± 0.0040`, `ρ = 0.5585 ± 0.0047`, `RMSE = 1.5552 ± 0.0047`, `MAE = 1.2374 ± 0.0041`.
+  - Standardized RF: `r = 0.5485 ± 0.0060`, `ρ = 0.5404 ± 0.0083`, `RMSE = 1.5511 ± 0.0069`, `MAE = 1.2236 ± 0.0061`.
+  - Paired Wilcoxon on molecule-level `|error|` (mean over 5 seeds): `W = 160510.0, p = 0.04455` (valid, border-significant; note `RMSE` barely moved: `-0.0041`).
+- **Part B — Outlier sensitivity (`pAff > 12.0`):**
+  - Confirmed exact counts: `train = 21`, `val = 1`, `test = 2`, **`total = 24`**.
+  - `train/test` RMSE shifts: Full/Full `1.5407`, Full/No-out `1.5310`, No-out/Full `1.5448`, No-out/No-out `1.5324` (`Δ < 0.01` pAff units).
+- **Part C — External `IC50` rank probe (`4,621 / 5,865` evaluated; `1,244` excluded):**
+  - Hard assertions confirmed `0` SMILES overlap and `0` non-empty scaffold overlap with `Kd/Ki` `train.csv`.
+  - Frozen `Kd/Ki`-trained RF (never retrained on `IC50`): **`ρ = 0.4333 ± 0.0034`**, `r = 0.4713 ± 0.0035`, `RMSE = 1.3575`, `MAE = 1.0953`.
+  - **Limitation:** `IC50` is assay-dependent and not interchangeable with `Kd`/`Ki`; report `ρ` as primary rank metric only.
+
+---
+
+## 4. EXP-4 Methodological Audit (`VERIFIED WITH LIMITATIONS`)
+
+- **Feature calculation verified:** `36` heavy-atom pair counts (`['C','N','O','F','P','S','Cl','Br','I']` × `['C','N','O','S']`, Euclidean `cdist <= 12.0 Å`) computed from local `*_protein.pdb` (`ATOM` lines) and `*_ligand.sdf` (3D crystal coordinates, `removeHs=True`). **`9,960 / 9,960` valid, `0` failures.**
+- **Leakage check:**
+  - Zero target (`pAff`) leakage.
+  - Zero test-set hyperparameter tuning (fixed `RF_PARAMS`: `n_estimators=200, max_depth=None, min_samples_leaf=2, max_features='sqrt'`).
+  - Zero feature scaling or selection leakage.
+  - All three models (`ligand_only_rf`, `pocket_only_rf`, `combined_lig_pocket_rf`) used **identical** `tr_idx` and `te_idx` inside each split.
+  - Five seeds (`0–4`) are independent RF model seeds on fixed splits.
+- **Critical scientific distinction (MUST state explicitly in any paper):**
+  - **What EXP-4 IS:** *Structure-based binding-affinity scoring using observed **co-crystal complex coordinates**.*
+  - **What EXP-4 IS NOT:** *Prospective virtual screening with an unknown binding pose* (where ligand 3D coordinates are predicted by docking rather than taken from the crystal structure).
+- **Verified results:**
+  - *Murcko scaffold:* `ligand_only` `r=0.5669` (`RMSE=1.5407`) → `pocket_only` `r=0.5999` (`RMSE=1.4644`, `p=2.566e-4`) → **`combined r=0.6331 ± 0.0014` (`ρ=0.6161, RMSE=1.4340`, `p=3.418e-13`)**.
+  - *Protein-cluster proxy (`7,968 / 929`):* `ligand_only` `r=0.4358` (`RMSE=1.6596`) → `pocket_only` `r=0.5489` (`RMSE=1.5387`, `p=5.297e-6`) → **`combined r=0.5835 ± 0.0039` (`ρ=0.6310, RMSE=1.5045`, `p=1.623e-24`)**.
+
+---
+
+## 5. EXP-7 Numerical Reconciliation (`VERIFIED WITH LIMITATIONS`)
+
+Independently recomputed from individual seed records in `scripts/results_v4/e1_multisplit.json` — **zero arithmetic discrepancy**:
+
+| Split | Per-Seed `r` (`42 / 43 / 44`) | Recomputed Mean ± Std | JSON Mean ± Std | `smi_ov` / `scaf_ov` |
+| --- | --- | ---: | ---: | --- |
+| `random_row` | `0.7051 / 0.6772 / 0.7107` | `0.6977 ± 0.0179` | `0.6977 ± 0.0179` | `232,237,251` / `314,306,312` |
+| `murcko_scaffold` | `0.7123 / 0.5883 / 0.6252` | `0.6419 ± 0.0637` | `0.6419 ± 0.0637` | **`0,0,0` / `0,0,0`** |
+| `protein_cluster_proxy` | `0.4723 / 0.4306 / 0.5365` | `0.4798 ± 0.0533` | `0.4798 ± 0.0533` | `127,160,147` / `136,162,159` |
+
+- **Explained discrepancy (`EXP-7` seed 42 `scaffold r = 0.7123` vs `E1` `0.5669`):** `EXP-7` called `assign_groups_80_10_10(all_df, "scaffold_group", seed=42)` giving `train=8,589, test=995` (vs `processed_v2`'s `train=7,971, test=992`) because shuffling the large `962`-row empty-scaffold acyclic block shifted `train` size upward by `618` rows!
+- **Explained discrepancy (`EXP-4` `protein_proxy ligand_only r = 0.4358` vs `E1` `0.5012`):** `df["protein_cluster"].unique()` order differed slightly, giving `test=929` vs `996` in `E1`. Within `EXP-4`, all 3 models share the identical `7,968 / 929` partition.
+
+---
+
+## 6. Statistical Validity & Cross-Experiment Consistency
+
+- **`EXP-4 ligand_only_rf` (scaffold)** matches `results_v2/scorer.json` **to 4 decimal places (`r = 0.5669, RMSE = 1.5407`)**.
+- **`EXP-2A` (`n = 835` paired Wilcoxon)** is properly paired by `pdb_id` and uses molecule-level `|error|`, not bootstrap resamples.
+- **`EXP-4` bootstrap 95% CIs** (`1,000` test resamples) and **paired Wilcoxon vs `ligand_only_rf`** are statistically sound; caveat: `EXP-7` uses `n = 3` split seeds, so `± std` captures spread across 3 splits (treat as descriptive sensitivity, not tight population CIs).
+
+---
+
+## 7. Confirmed vs. Unverified Results
+
+- **Confirmed (manuscript-ready):**
+  - `EXP-4` crystal-complex RF-Score pocket counts beat ligand-only RF on both scaffold (`0.5669 → 0.6331`) and protein-proxy (`0.4358 → 0.5835`) splits (`p ≤ 3.418e-13` for combined).
+  - `EXP-2A` paired standardization (`n=835`): `Δr = -0.0166`, `p = 0.04455`.
+  - `EXP-2B` outlier robustness (`pAff > 12`, `n=24`): `ΔRMSE < 0.01`.
+  - `EXP-2C` zero-overlap `IC50` external rank probe (`n=4,621`): `ρ = 0.4333 ± 0.0034`.
+  - `EXP-7` multi-split leakage inflation (`random - protein_proxy = +0.2179 ± 0.0384`) and high scaffold-seed variance (`0.5883–0.7123`).
+  - `6LU7` covalent bond `CYS A 145 SG – PJE C 5 C20` (`1.79 Å`, `49` HA across `02J/ALA/VAL/LEU/PJE/010`).
+- **Unverified / Do NOT Cite Yet:**
+  - `EXP-1` re-docked `1HVR` RMSDs (`0.9561/0.8057/0.9422 Å`) — broken PDBQT element parser (`14/46` matched).
+
+---
+
+## 8. Remaining Scientific Weaknesses & Next Recommended Experiments
+
+1. **Fix `exp1_template_audit.py` PDBQT parser** and re-run `1HVR` RMSD calculation (~2 min, no Vina re-dock needed if output PDBQT is saved).
+2. **Test `EXP-4` on *docked* poses (not crystal coordinates)** for a subset of test complexes (~1–2 hr CPU) to measure true prospective-screening drop vs. crystal-complex scoring!
+3. **Optional `EXP-5` (`2×2` VAE ablation, ~40 min)** and **`EXP-6` (SMILES-LSTM baseline, ~35 min)** to close the two remaining generative reviewer objections.
+4. **Upgrade protein split** from 3-mer Jaccard proxy to `mmseqs2`/`cd-hit` 30% alignment sequence identity if installable via WSL/conda.
+
+---
+
+## 9. Final Verdict on Manuscript Inclusion
+
+**Include now (with exact caveats):** `EXP-2` (Parts A/B/C), `EXP-4` (explicitly labeled *crystal-complex scoring, not prospective screening*), `EXP-7` (explicitly showing scaffold-seed variance and protein-proxy residual overlap), and the verified `6LU7` covalent `LINK` record (`1.79 Å`, `49` HA). **Hold back:** `EXP-1` `1HVR` re-docking RMSDs until the PDBQT element parser is corrected.

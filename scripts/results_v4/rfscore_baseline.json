@@ -1,0 +1,266 @@
+{
+  "experiment": "EXP-4_rfscore_pocket_aware_baseline",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3",
+    "rdkit": "2026.03.1"
+  },
+  "cutoff_angstrom": 12.0,
+  "ligand_elements": [
+    "C",
+    "N",
+    "O",
+    "F",
+    "P",
+    "S",
+    "Cl",
+    "Br",
+    "I"
+  ],
+  "protein_elements": [
+    "C",
+    "N",
+    "O",
+    "S"
+  ],
+  "n_pocket_features": 36,
+  "rf_params": {
+    "n_estimators": 200,
+    "max_depth": null,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "coverage": {
+    "valid_complexes": 9960,
+    "total_complexes": 9960,
+    "failures": {}
+  },
+  "protein_proxy_clusters": 2278,
+  "elapsed_seconds": 298.97,
+  "splits": {
+    "murcko_scaffold": {
+      "counts": {
+        "train": 7971,
+        "test": 992
+      },
+      "models": {
+        "ligand_only_rf": {
+          "test_summary": {
+            "pearson_r": {
+              "mean": 0.5669,
+              "std": 0.0034
+            },
+            "spearman_rho": {
+              "mean": 0.5596,
+              "std": 0.0034
+            },
+            "rmse": {
+              "mean": 1.5407,
+              "std": 0.0041
+            },
+            "mae": {
+              "mean": 1.2248,
+              "std": 0.0027
+            }
+          },
+          "bootstrap_95ci_mean_pred": {
+            "pearson_r_95ci": [
+              0.5254,
+              0.6124
+            ],
+            "rmse_95ci": [
+              1.4699,
+              1.6048
+            ]
+          }
+        },
+        "pocket_only_rf": {
+          "test_summary": {
+            "pearson_r": {
+              "mean": 0.5999,
+              "std": 0.0026
+            },
+            "spearman_rho": {
+              "mean": 0.5803,
+              "std": 0.0026
+            },
+            "rmse": {
+              "mean": 1.4644,
+              "std": 0.0037
+            },
+            "mae": {
+              "mean": 1.1597,
+              "std": 0.0028
+            }
+          },
+          "bootstrap_95ci_mean_pred": {
+            "pearson_r_95ci": [
+              0.5603,
+              0.6422
+            ],
+            "rmse_95ci": [
+              1.3933,
+              1.5247
+            ]
+          }
+        },
+        "combined_lig_pocket_rf": {
+          "test_summary": {
+            "pearson_r": {
+              "mean": 0.6331,
+              "std": 0.0014
+            },
+            "spearman_rho": {
+              "mean": 0.6161,
+              "std": 0.0024
+            },
+            "rmse": {
+              "mean": 1.434,
+              "std": 0.0021
+            },
+            "mae": {
+              "mean": 1.139,
+              "std": 0.0025
+            }
+          },
+          "bootstrap_95ci_mean_pred": {
+            "pearson_r_95ci": [
+              0.5954,
+              0.6725
+            ],
+            "rmse_95ci": [
+              1.3661,
+              1.4919
+            ]
+          }
+        }
+      },
+      "paired_wilcoxon_vs_ligand_only": {
+        "pocket_only_vs_ligand_only": {
+          "W": 213268.0,
+          "p_value": 0.0002566
+        },
+        "combined_vs_ligand_only": {
+          "W": 180582.0,
+          "p_value": 3.418e-13
+        }
+      }
+    },
+    "protein_cluster_proxy": {
+      "counts": {
+        "train": 7968,
+        "test": 929
+      },
+      "models": {
+        "ligand_only_rf": {
+          "test_summary": {
+            "pearson_r": {
+              "mean": 0.4358,
+              "std": 0.0026
+            },
+            "spearman_rho": {
+              "mean": 0.4667,
+              "std": 0.0044
+            },
+            "rmse": {
+              "mean": 1.6596,
+              "std": 0.0022
+            },
+            "mae": {
+              "mean": 1.2599,
+              "std": 0.003
+            }
+          },
+          "bootstrap_95ci_mean_pred": {
+            "pearson_r_95ci": [
+              0.3883,
+              0.4905
+            ],
+            "rmse_95ci": [
+              1.5618,
+              1.7583
+            ]
+          }
+        },
+        "pocket_only_rf": {
+          "test_summary": {
+            "pearson_r": {
+              "mean": 0.5489,
+              "std": 0.0029
+            },
+            "spearman_rho": {
+              "mean": 0.5852,
+              "std": 0.0041
+            },
+            "rmse": {
+              "mean": 1.5387,
+              "std": 0.004
+            },
+            "mae": {
+              "mean": 1.1349,
+              "std": 0.004
+            }
+          },
+          "bootstrap_95ci_mean_pred": {
+            "pearson_r_95ci": [
+              0.5022,
+              0.6019
+            ],
+            "rmse_95ci": [
+              1.4354,
+              1.634
+            ]
+          }
+        },
+        "combined_lig_pocket_rf": {
+          "test_summary": {
+            "pearson_r": {
+              "mean": 0.5835,
+              "std": 0.0039
+            },
+            "spearman_rho": {
+              "mean": 0.631,
+              "std": 0.0018
+            },
+            "rmse": {
+              "mean": 1.5045,
+              "std": 0.0047
+            },
+            "mae": {
+              "mean": 1.1087,
+              "std": 0.0027
+            }
+          },
+          "bootstrap_95ci_mean_pred": {
+            "pearson_r_95ci": [
+              0.5376,
+              0.6326
+            ],
+            "rmse_95ci": [
+              1.3968,
+              1.6038
+            ]
+          }
+        }
+      },
+      "paired_wilcoxon_vs_ligand_only": {
+        "pocket_only_vs_ligand_only": {
+          "W": 178749.0,
+          "p_value": 5.2967e-06
+        },
+        "combined_vs_ligand_only": {
+          "W": 132392.0,
+          "p_value": 1.6234e-24
+        }
+      }
+    }
+  },
+  "caveat": "Pocket-cluster split uses a greedy 3-mer Jaccard >= 0.15 proxy (not alignment-based 30% sequence identity). Including pocket element-pair counts does NOT by itself establish a validated structure-based predictor."
+}

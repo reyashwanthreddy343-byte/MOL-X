@@ -1,0 +1,183 @@
+{
+  "experiment": "EXP-2_sensitivity_suite",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3",
+    "rdkit": "2026.03.1"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "elapsed_seconds": 349.06,
+  "part_a_paired_standardization": {
+    "n_shared_test_pdb_ids": 835,
+    "original_rf_params": {
+      "n_estimators": 200,
+      "max_depth": null,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt"
+    },
+    "standardized_rf_params": {
+      "n_estimators": 300,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "max_features": 0.3
+    },
+    "original_on_shared": {
+      "pearson_r": {
+        "mean": 0.5651,
+        "std": 0.004
+      },
+      "spearman_rho": {
+        "mean": 0.5585,
+        "std": 0.0047
+      },
+      "rmse": {
+        "mean": 1.5552,
+        "std": 0.0047
+      },
+      "mae": {
+        "mean": 1.2374,
+        "std": 0.0041
+      }
+    },
+    "standardized_on_shared": {
+      "pearson_r": {
+        "mean": 0.5485,
+        "std": 0.006
+      },
+      "spearman_rho": {
+        "mean": 0.5404,
+        "std": 0.0083
+      },
+      "rmse": {
+        "mean": 1.5511,
+        "std": 0.0069
+      },
+      "mae": {
+        "mean": 1.2236,
+        "std": 0.0061
+      }
+    },
+    "delta_std_minus_orig": {
+      "pearson_r": -0.0166,
+      "spearman_rho": -0.0181,
+      "rmse": -0.0041,
+      "mae": -0.0138
+    },
+    "paired_wilcoxon_abs_error_mean_pred": {
+      "statistic_W": 160510.0,
+      "p_value": 0.04455,
+      "mean_abs_err_orig": 1.2355,
+      "mean_abs_err_std": 1.222
+    }
+  },
+  "part_b_outlier_sensitivity_pAff_gt_12": {
+    "outlier_counts_pAff_gt_12": {
+      "train": 21,
+      "val": 1,
+      "test": 2,
+      "total": 24
+    },
+    "train_full_test_full": {
+      "pearson_r": {
+        "mean": 0.5669,
+        "std": 0.0034
+      },
+      "spearman_rho": {
+        "mean": 0.5596,
+        "std": 0.0034
+      },
+      "rmse": {
+        "mean": 1.5407,
+        "std": 0.0041
+      },
+      "mae": {
+        "mean": 1.2248,
+        "std": 0.0027
+      }
+    },
+    "train_full_test_no_outliers": {
+      "pearson_r": {
+        "mean": 0.5627,
+        "std": 0.0031
+      },
+      "spearman_rho": {
+        "mean": 0.5584,
+        "std": 0.0034
+      },
+      "rmse": {
+        "mean": 1.531,
+        "std": 0.0038
+      },
+      "mae": {
+        "mean": 1.2204,
+        "std": 0.0027
+      }
+    },
+    "train_no_outliers_test_full": {
+      "pearson_r": {
+        "mean": 0.568,
+        "std": 0.0011
+      },
+      "spearman_rho": {
+        "mean": 0.5623,
+        "std": 0.0026
+      },
+      "rmse": {
+        "mean": 1.5448,
+        "std": 0.0016
+      },
+      "mae": {
+        "mean": 1.2248,
+        "std": 0.0015
+      }
+    },
+    "train_no_outliers_test_no_outliers": {
+      "pearson_r": {
+        "mean": 0.5645,
+        "std": 0.0012
+      },
+      "spearman_rho": {
+        "mean": 0.5609,
+        "std": 0.0025
+      },
+      "rmse": {
+        "mean": 1.5324,
+        "std": 0.0015
+      },
+      "mae": {
+        "mean": 1.2184,
+        "std": 0.0014
+      }
+    }
+  },
+  "part_c_ic50_external_rank_probe": {
+    "ic50_total_rows": 5865,
+    "ic50_zero_overlap_rows_evaluated": 4621,
+    "ic50_excluded_overlap_rows": 1244,
+    "frozen_kd_ki_rf_metrics": {
+      "pearson_r": {
+        "mean": 0.4713,
+        "std": 0.0035
+      },
+      "spearman_rho": {
+        "mean": 0.4333,
+        "std": 0.0034
+      },
+      "rmse": {
+        "mean": 1.3575,
+        "std": 0.0028
+      },
+      "mae": {
+        "mean": 1.0953,
+        "std": 0.0023
+      }
+    },
+    "assay_caveat": "IC50 is assay-dependent (Cheng-Prusoff: IC50 = Ki*(1+[S]/Km)) and not interchangeable with Kd or Ki; Spearman rank rho is the primary metric."
+  }
+}
