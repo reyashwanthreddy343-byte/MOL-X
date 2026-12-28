@@ -143,3 +143,22 @@ cd frontend && npx tsc --noEmit
 | `SELFIES-LSTM` | 2 | `1.0000` | `0.9825` | `0.9903` | `0.9752` | `0.9164` | `0.4694` | `4.6063` | `8.6230` | `26.87%` | `0.2470` |
 
 `*` Derived from `n_unique × novelty_vs_train / 10,000`.
+
+---
+
+## S9. Moved & Supplementary Figures (`F-e`, `F-j`, Contact Schematic, Structure Grids, t-SNE)
+
+![Representative chemical state variations](../scripts/results_v4/figures/fig_fe_rdkit_chemistry.png)  
+**Figure S1.** Representative chemical state variations handled by RDKit standardization (acetic acid vs. acetate, keto–enol tautomerism, L-alanine chiral center, and sodium acetate salt).
+
+![Protein30 cluster size distribution and overlap](../scripts/results_v4/figures/fig_fj_protein30_clusters.png)  
+**Figure S2.** (A) `protein30` cluster-size histogram (`2,144` clusters, log y-axis), and (B) residual ligand SMILES and scaffold overlap counts across seeds `42–46` despite `0` protein-cluster overlap.
+
+![Pocket-contact-feature schematic](../scripts/results_v4/figures/fig04_pocket_contact_schematic.png)  
+**Figure S3.** Schematic: 36 RF-Score-style interaction features (`9` ligand elements × `4` protein elements within `12.0 Å` of co-crystal coordinates).
+
+![RDKit grid of first 12 valid unique molecules](../scripts/results_v4/figures/fig09_rdkit_molecule_grid.png)  
+**Figure S4.** Uncurated RDKit structure grids displaying the **first 12 valid unique molecules in file order** (seed 0; no cherry-picking) with QED and SA scores for (A) SELFIES GRU VAE final, (B) STONED-style baseline, and (C) training reference.
+
+![Qualitative t-SNE of 3 molecular sets](../docs/figures/chemical_space_tsne.png)  
+**Figure S5.** Qualitative Morgan-fingerprint t-SNE projection for training ligands, SELFIES GRU VAE (`v3`), and `STONED-style` baseline (`SMILES-LSTM` and `SELFIES-LSTM` excluded because raw generated SMILES CSVs were not saved to disk). *Qualitative visualization only.*

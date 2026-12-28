@@ -191,3 +191,17 @@ Independently recomputed from individual seed records in `scripts/results_v4/e1_
   - **`fb=0.15, wd=0.0`**: **`KL = 7.9001 ± 0.0068`, `gap = 0.0943 ± 0.0035`, `FCD = 9.7651 ± 0.4895`, `Brenk = 24.34% ± 1.05%`** (non-collapsed, negligible fidelity penalty!).
   - `fb=0.15, wd=0.5` *(reused `v3 final`)*: `KL = 8.1492`, `gap = 0.0910`, `FCD = 13.4986 ± 0.1146`, `Brenk = 19.49% ± 1.07%`.
   - **Stereo fallback counts** (`n_murcko_stereo_fallback`): `fb0.0_wd0.0`: `2, 0`; `fb0.0_wd0.5`: `0, 0`; `fb0.15_wd0.0`: `2, 1`.
+
+---
+
+## 13. v1.2 Final Draft Checks & Figure Generation (`C1–C5`, `F-a–F-o`)
+
+- **C1 (`checks_c1_c2_c3_c5.json`):** `split_sd / mean_model_sd` across all `18` split × model rows: `min = 0.35`, `median = 9.00`, `max = 27.88` (`0.35–0.54×` in `shuffled_pocket_rf` only; `2.62–27.88×` across all unshuffled models).
+- **C2 (`exp17_controls.py`):** `composition_only_rf` = `9` ligand heavy-atom counts (`C, N, O, F, P, S, Cl, Br, I`) + `4` protein pocket contact totals (`C, N, O, S`) summed across the `9×4=36` ligand × protein contact matrix (`<= 12.0 Å`, no pair terms).
+- **C3 (`checks_c1_c2_c3_c5.json`, seed 42, 1,000-resample cluster-bootstrap 95% CI):**
+  - `composition_only − pocket_only`: random `−0.0133 [−0.0298, +0.0020]`; scaffold `−0.0088 [−0.0437, +0.0225]`; **`protein30` `+0.0397 [+0.0131, +0.0653]`**.
+  - `combined − composition_only`: random `+0.0630 [0.0445, 0.0813]`; scaffold `+0.0382 [0.0094, 0.0729]`; `protein30` `+0.0327 [0.0061, 0.0577]`.
+- **C4 (`exp1r_robustness.json`, `exh=32, num_modes=9, seeds 42–44`, `3,306.8s`):** `1X70` `3/3 <2 Å` (`best9: 0.4035, 0.3714, 0.8289`); `1IEP` `3/3` (`0.8925, 0.8486, 0.5437`); `2B8L` `3/3` (`1.1878, 1.1044, 0.4563`); `1HVR` `3/3` `timeout_600s` (symmetry vs. non-symmetry `CalcRMS` not measurable at `exh=32` due to timeout).
+- **C5 (`checks_c1_c2_c3_c5.json`, `exp15_top100/*.csv`):** `random_train` `99.0%` in oracle train (`novelty=0.0100±0.0100`, `novel-only=8.1135±0.1311`, `2/3` seeds); `stoned_search` (`novelty=0.9833`, `novel-only=8.1016±0.2464`); `graphga_style` (`0.9867`, `7.9995±0.2485`); `vae_latent_es` (`1.0000`, `6.6631±0.0168`).
+- **1IEP (`F-d`) RDKit Donor–Acceptor Contacts (`<= 3.5 Å`, `scripts/results_v4/figures/1iep_contacts.json`):** `ILE360:O (2.67 Å)`, `THR315:OG1 (2.88 Å)`, `ASP381:N (2.90 Å)`, `MET318:N (2.90 Å)`, `GLU286:OE2 (3.00 Å)`, `HIS361:O (3.19 Å)`, `MET290:SD (3.31 Å)`.
+- **Figures (`scripts/results_v4/figures/make_figures_final.py`):** `F-a`–`F-o` built (`300 dpi` PNG + PDF). `F-n` plots `QED/SA/FCD/Brenk` across all 5 sets from JSON; 5-set `MW/logP` + t-SNE skipped/logged because `EXP-13` and `EXP-16` did not save raw generated SMILES CSVs (3-set t-SNE placed in Supplementary `Figure S5`).

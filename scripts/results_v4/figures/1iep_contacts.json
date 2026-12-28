@@ -1,0 +1,128 @@
+[
+  {
+    "lig_atom_idx": 6,
+    "lig_elem": "N",
+    "prot_res": "ILE360",
+    "prot_atom": "O",
+    "distance_A": 2.67,
+    "role": "Lig Donor -> Prot Acc",
+    "l_pos": [
+      18.337,
+      46.794,
+      22.821
+    ],
+    "p_pos": [
+      16.429,
+      45.843,
+      24.426
+    ]
+  },
+  {
+    "lig_atom_idx": 3,
+    "lig_elem": "N",
+    "prot_res": "THR315",
+    "prot_atom": "OG1",
+    "distance_A": 2.88,
+    "role": "Lig Donor -> Prot Acc",
+    "l_pos": [
+      14.852,
+      55.627,
+      12.128
+    ],
+    "p_pos": [
+      13.462,
+      54.521,
+      9.857
+    ]
+  },
+  {
+    "lig_atom_idx": 0,
+    "lig_elem": "O",
+    "prot_res": "ASP381",
+    "prot_atom": "N",
+    "distance_A": 2.9,
+    "role": "Lig Acc -> Prot Donor",
+    "l_pos": [
+      14.789,
+      52.612,
+      15.983
+    ],
+    "p_pos": [
+      14.768,
+      53.498,
+      18.745
+    ]
+  },
+  {
+    "lig_atom_idx": 1,
+    "lig_elem": "N",
+    "prot_res": "MET318",
+    "prot_atom": "N",
+    "distance_A": 2.9,
+    "role": "Lig Acc -> Prot Donor",
+    "l_pos": [
+      10.961,
+      60.425,
+      11.216
+    ],
+    "p_pos": [
+      8.543,
+      59.313,
+      10.066
+    ]
+  },
+  {
+    "lig_atom_idx": 5,
+    "lig_elem": "N",
+    "prot_res": "GLU286",
+    "prot_atom": "OE2",
+    "distance_A": 3.0,
+    "role": "Lig Donor -> Prot Acc",
+    "l_pos": [
+      16.6,
+      51.81,
+      14.798
+    ],
+    "p_pos": [
+      19.551,
+      51.355,
+      15.043
+    ]
+  },
+  {
+    "lig_atom_idx": 6,
+    "lig_elem": "N",
+    "prot_res": "HIS361",
+    "prot_atom": "O",
+    "distance_A": 3.19,
+    "role": "Lig Donor -> Prot Acc",
+    "l_pos": [
+      18.337,
+      46.794,
+      22.821
+    ],
+    "p_pos": [
+      17.188,
+      49.124,
+      24.672
+    ]
+  },
+  {
+    "lig_atom_idx": 5,
+    "lig_elem": "N",
+    "prot_res": "MET290",
+    "prot_atom": "SD",
+    "distance_A": 3.31,
+    "role": "Lig Donor -> Prot Acc",
+    "l_pos": [
+      16.6,
+      51.81,
+      14.798
+    ],
+    "p_pos": [
+      16.98,
+      49.135,
+      12.889
+    ]
+  }
+]

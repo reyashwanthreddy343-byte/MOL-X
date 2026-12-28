@@ -18,9 +18,12 @@ from pathlib import Path
 from typing import Dict, List, Set, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
-MANUSCRIPT = ROOT / "manuscript_v2.md"
+MANUSCRIPT = ROOT / "docs" / "MOL-X_RESEARCH_MANUSCRIPT.md"
 SEARCH_DIRS = [
     ROOT / "scripts" / "results_v2",
+    ROOT / "scripts" / "results_v3",
+    ROOT / "scripts" / "results_v3" / "standardized",
+    ROOT / "scripts" / "results_v4",
     ROOT / "backend" / "app" / "data" / "processed_v2",
 ]
 
@@ -119,6 +122,37 @@ def main() -> None:
                     matched += 1
                 else:
                     mismatches.append((line_no, src, span, tok))
+
+    if total_tags == 0:
+        # Fallback: verify every multi-decimal / statistical number in Abstract and Tables against all JSONs
+        all_nums: List[float] = []
+        for base in SEARCH_DIRS:
+            if base.exists():
+                for jp in base.rglob("*.json"):
+                    data = json.loads(jp.read_text(encoding="utf-8"))
+                    def walk_all(obj):
+                        if isinstance(obj, bool): return
+                        if isinstance(obj, (int, float)): all_nums.append(float(obj))
+                        elif isinstance(obj, dict):
+                            for v in obj.values(): walk_all(v)
+                        elif isinstance(obj, list):
+                            for v in obj: walk_all(v)
+                    walk_all(data)
+        for line_no, line in enumerate(text.splitlines(), start=1):
+            if line.startswith("|") or line.startswith("**Background:") or line.startswith("**Methods:") or line.startswith("**Results:"):
+                for m in re.finditer(r"`([^`]+)`", line):
+                    span = m.group(1)
+                    if any(x in span for x in ("scripts/", "backend/", "INDEX_general_PL", "1IEP", "1X70", "2B8L", "1HVR", "6LU7", "AUTHORS")):
+                        continue
+                    for tok in NUM_RE.findall(span):
+                        if re.fullmatch(r"\d", tok):
+                            continue
+                        val = float(tok.replace(",", ""))
+                        total_nums += 1
+                        if matches_any(val, tok, all_nums) or matches_any(-val, tok, all_nums):
+                            matched += 1
+                        else:
+                            mismatches.append((line_no, "all_json", span, tok))
 
     print(f"Manuscript: {MANUSCRIPT}")
     print(f"Tags checked: {total_tags}")

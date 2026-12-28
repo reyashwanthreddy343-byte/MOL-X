@@ -1,0 +1,341 @@
+{
+  "experiment": "EXP-1R_docking_robustness_exh32",
+  "exhaustiveness": 32,
+  "num_modes": 9,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "excluded": {
+    "6LU7": "covalent LINK SG CYS A 145 -- C20 PJE C 5 (~1.79 A)"
+  },
+  "summary": {
+    "1X70": {
+      "n_ok": 3,
+      "top1_rmsds": [
+        0.4035,
+        0.3714,
+        9.7911
+      ],
+      "best9_rmsds": [
+        0.4035,
+        0.3714,
+        0.8289
+      ],
+      "top_scores": [
+        -9.056,
+        -9.182,
+        -9.293
+      ],
+      "any_mode_lt_2A_count": 3,
+      "top1_nosymm": [
+        0.7047,
+        0.6899,
+        9.8076
+      ],
+      "best9_nosymm": [
+        0.7047,
+        0.6899,
+        1.0116
+      ]
+    },
+    "1IEP": {
+      "n_ok": 3,
+      "top1_rmsds": [
+        0.8925,
+        0.8486,
+        0.5437
+      ],
+      "best9_rmsds": [
+        0.8925,
+        0.8486,
+        0.5437
+      ],
+      "top_scores": [
+        -12.475,
+        -12.721,
+        -13.173
+      ],
+      "any_mode_lt_2A_count": 3,
+      "top1_nosymm": [
+        1.273,
+        1.2657,
+        1.2648
+      ],
+      "best9_nosymm": [
+        1.273,
+        1.2657,
+        1.2648
+      ]
+    },
+    "2B8L": {
+      "n_ok": 3,
+      "top1_rmsds": [
+        1.1878,
+        1.1044,
+        0.4563
+      ],
+      "best9_rmsds": [
+        1.1878,
+        1.1044,
+        0.4563
+      ],
+      "top_scores": [
+        -10.886,
+        -11.095,
+        -11.312
+      ],
+      "any_mode_lt_2A_count": 3,
+      "top1_nosymm": [
+        1.2115,
+        1.2301,
+        0.4563
+      ],
+      "best9_nosymm": [
+        1.2115,
+        1.2301,
+        0.4563
+      ]
+    },
+    "1HVR": {
+      "n_ok": 0,
+      "top1_rmsds": [],
+      "best9_rmsds": [],
+      "top_scores": [],
+      "any_mode_lt_2A_count": 0,
+      "top1_nosymm": [],
+      "best9_nosymm": []
+    }
+  },
+  "runs": [
+    {
+      "pdb_id": "1X70",
+      "seed": 42,
+      "status": "ok",
+      "n_modes": 9,
+      "top_vina_score": -9.056,
+      "top1_calcrms_symm": 0.4035,
+      "best_of_9_calcrms_symm": 0.4035,
+      "any_mode_lt_2A": true,
+      "top1_nosymm": 0.7047,
+      "best_of_9_nosymm": 0.7047,
+      "all_mode_rmsds_symm": [
+        0.4035,
+        10.0256,
+        2.0663,
+        8.5985,
+        3.0326,
+        5.3734,
+        3.608,
+        2.0906,
+        8.8654
+      ],
+      "elapsed_seconds": 82.54
+    },
+    {
+      "pdb_id": "1X70",
+      "seed": 43,
+      "status": "ok",
+      "n_modes": 9,
+      "top_vina_score": -9.182,
+      "top1_calcrms_symm": 0.3714,
+      "best_of_9_calcrms_symm": 0.3714,
+      "any_mode_lt_2A": true,
+      "top1_nosymm": 0.6899,
+      "best_of_9_nosymm": 0.6899,
+      "all_mode_rmsds_symm": [
+        0.3714,
+        9.8987,
+        2.0206,
+        10.1621,
+        2.9856,
+        9.3021,
+        5.4759,
+        1.6143,
+        3.5557
+      ],
+      "elapsed_seconds": 78.59
+    },
+    {
+      "pdb_id": "1X70",
+      "seed": 44,
+      "status": "ok",
+      "n_modes": 9,
+      "top_vina_score": -9.293,
+      "top1_calcrms_symm": 9.7911,
+      "best_of_9_calcrms_symm": 0.8289,
+      "any_mode_lt_2A": true,
+      "top1_nosymm": 9.8076,
+      "best_of_9_nosymm": 1.0116,
+      "all_mode_rmsds_symm": [
+        9.7911,
+        9.4935,
+        9.8132,
+        0.8289,
+        1.7181,
+        2.9731,
+        4.6205,
+        6.2727,
+        9.4902
+      ],
+      "elapsed_seconds": 81.63
+    },
+    {
+      "pdb_id": "1IEP",
+      "seed": 42,
+      "status": "ok",
+      "n_modes": 9,
+      "top_vina_score": -12.475,
+      "top1_calcrms_symm": 0.8925,
+      "best_of_9_calcrms_symm": 0.8925,
+      "any_mode_lt_2A": true,
+      "top1_nosymm": 1.273,
+      "best_of_9_nosymm": 1.273,
+      "all_mode_rmsds_symm": [
+        0.8925,
+        1.5112,
+        13.1997,
+        12.1433,
+        1.9775,
+        13.3334,
+        12.2165,
+        12.4684,
+        12.6301
+      ],
+      "elapsed_seconds": 140.65
+    },
+    {
+      "pdb_id": "1IEP",
+      "seed": 43,
+      "status": "ok",
+      "n_modes": 7,
+      "top_vina_score": -12.721,
+      "top1_calcrms_symm": 0.8486,
+      "best_of_9_calcrms_symm": 0.8486,
+      "any_mode_lt_2A": true,
+      "top1_nosymm": 1.2657,
+      "best_of_9_nosymm": 1.2657,
+      "all_mode_rmsds_symm": [
+        0.8486,
+        13.217,
+        12.1388,
+        13.2433,
+        1.7639,
+        12.2503,
+        12.509
+      ],
+      "elapsed_seconds": 124.95
+    },
+    {
+      "pdb_id": "1IEP",
+      "seed": 44,
+      "status": "ok",
+      "n_modes": 5,
+      "top_vina_score": -13.173,
+      "top1_calcrms_symm": 0.5437,
+      "best_of_9_calcrms_symm": 0.5437,
+      "any_mode_lt_2A": true,
+      "top1_nosymm": 1.2648,
+      "best_of_9_nosymm": 1.2648,
+      "all_mode_rmsds_symm": [
+        0.5437,
+        13.087,
+        12.0251,
+        12.268,
+        12.0505
+      ],
+      "elapsed_seconds": 124.43
+    },
+    {
+      "pdb_id": "2B8L",
+      "seed": 42,
+      "status": "ok",
+      "n_modes": 9,
+      "top_vina_score": -10.886,
+      "top1_calcrms_symm": 1.1878,
+      "best_of_9_calcrms_symm": 1.1878,
+      "any_mode_lt_2A": true,
+      "top1_nosymm": 1.2115,
+      "best_of_9_nosymm": 1.2115,
+      "all_mode_rmsds_symm": [
+        1.1878,
+        3.4964,
+        4.4431,
+        5.9266,
+        4.9004,
+        6.2744,
+        8.2437,
+        8.1475,
+        8.208
+      ],
+      "elapsed_seconds": 300.47
+    },
+    {
+      "pdb_id": "2B8L",
+      "seed": 43,
+      "status": "ok",
+      "n_modes": 8,
+      "top_vina_score": -11.095,
+      "top1_calcrms_symm": 1.1044,
+      "best_of_9_calcrms_symm": 1.1044,
+      "any_mode_lt_2A": true,
+      "top1_nosymm": 1.2301,
+      "best_of_9_nosymm": 1.2301,
+      "all_mode_rmsds_symm": [
+        1.1044,
+        3.0797,
+        6.1086,
+        6.2628,
+        7.8067,
+        3.6818,
+        6.731,
+        8.0563
+      ],
+      "elapsed_seconds": 272.75
+    },
+    {
+      "pdb_id": "2B8L",
+      "seed": 44,
+      "status": "ok",
+      "n_modes": 9,
+      "top_vina_score": -11.312,
+      "top1_calcrms_symm": 0.4563,
+      "best_of_9_calcrms_symm": 0.4563,
+      "any_mode_lt_2A": true,
+      "top1_nosymm": 0.4563,
+      "best_of_9_nosymm": 0.4563,
+      "all_mode_rmsds_symm": [
+        0.4563,
+        0.9803,
+        3.0912,
+        5.8378,
+        2.9907,
+        4.4815,
+        3.7198,
+        6.1864,
+        6.0406
+      ],
+      "elapsed_seconds": 299.73
+    },
+    {
+      "pdb_id": "1HVR",
+      "seed": 42,
+      "status": "timeout_600s",
+      "elapsed_seconds": 600.32
+    },
+    {
+      "pdb_id": "1HVR",
+      "seed": 43,
+      "status": "timeout_600s",
+      "elapsed_seconds": 600.33
+    },
+    {
+      "pdb_id": "1HVR",
+      "seed": 44,
+      "status": "timeout_600s",
+      "elapsed_seconds": 600.36
+    }
+  ],
+  "elapsed_seconds": 3306.8
+}

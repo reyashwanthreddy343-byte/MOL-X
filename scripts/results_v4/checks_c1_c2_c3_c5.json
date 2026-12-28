@@ -1,0 +1,385 @@
+{
+  "C1": {
+    "rows": [
+      {
+        "split": "random",
+        "model": "ligand_only_rf",
+        "split_sd": 0.0143,
+        "mean_model_sd": 0.0012,
+        "sd_ratio": 11.92
+      },
+      {
+        "split": "random",
+        "model": "ligand_only_mlp",
+        "split_sd": 0.0123,
+        "mean_model_sd": 0.0047,
+        "sd_ratio": 2.62
+      },
+      {
+        "split": "random",
+        "model": "pocket_only_rf",
+        "split_sd": 0.0124,
+        "mean_model_sd": 0.0018,
+        "sd_ratio": 6.89
+      },
+      {
+        "split": "random",
+        "model": "combined_rf",
+        "split_sd": 0.0097,
+        "mean_model_sd": 0.0016,
+        "sd_ratio": 6.06
+      },
+      {
+        "split": "random",
+        "model": "size_only_rf",
+        "split_sd": 0.0175,
+        "mean_model_sd": 0.0019,
+        "sd_ratio": 9.21
+      },
+      {
+        "split": "random",
+        "model": "shuffled_pocket_rf",
+        "split_sd": 0.0176,
+        "mean_model_sd": 0.0498,
+        "sd_ratio": 0.35
+      },
+      {
+        "split": "scaffold",
+        "model": "ligand_only_rf",
+        "split_sd": 0.0272,
+        "mean_model_sd": 0.0028,
+        "sd_ratio": 9.71
+      },
+      {
+        "split": "scaffold",
+        "model": "ligand_only_mlp",
+        "split_sd": 0.0419,
+        "mean_model_sd": 0.0056,
+        "sd_ratio": 7.48
+      },
+      {
+        "split": "scaffold",
+        "model": "pocket_only_rf",
+        "split_sd": 0.0398,
+        "mean_model_sd": 0.0027,
+        "sd_ratio": 14.74
+      },
+      {
+        "split": "scaffold",
+        "model": "combined_rf",
+        "split_sd": 0.0299,
+        "mean_model_sd": 0.0034,
+        "sd_ratio": 8.79
+      },
+      {
+        "split": "scaffold",
+        "model": "size_only_rf",
+        "split_sd": 0.0564,
+        "mean_model_sd": 0.0047,
+        "sd_ratio": 12.0
+      },
+      {
+        "split": "scaffold",
+        "model": "shuffled_pocket_rf",
+        "split_sd": 0.0458,
+        "mean_model_sd": 0.0846,
+        "sd_ratio": 0.54
+      },
+      {
+        "split": "protein30",
+        "model": "ligand_only_rf",
+        "split_sd": 0.0586,
+        "mean_model_sd": 0.003,
+        "sd_ratio": 19.53
+      },
+      {
+        "split": "protein30",
+        "model": "ligand_only_mlp",
+        "split_sd": 0.0626,
+        "mean_model_sd": 0.0131,
+        "sd_ratio": 4.78
+      },
+      {
+        "split": "protein30",
+        "model": "pocket_only_rf",
+        "split_sd": 0.0549,
+        "mean_model_sd": 0.0026,
+        "sd_ratio": 21.12
+      },
+      {
+        "split": "protein30",
+        "model": "combined_rf",
+        "split_sd": 0.0446,
+        "mean_model_sd": 0.0016,
+        "sd_ratio": 27.88
+      },
+      {
+        "split": "protein30",
+        "model": "size_only_rf",
+        "split_sd": 0.0302,
+        "mean_model_sd": 0.0012,
+        "sd_ratio": 25.17
+      },
+      {
+        "split": "protein30",
+        "model": "shuffled_pocket_rf",
+        "split_sd": 0.0303,
+        "mean_model_sd": 0.0653,
+        "sd_ratio": 0.46
+      }
+    ],
+    "min_ratio": 0.35,
+    "median_ratio": 9.0,
+    "max_ratio": 27.88
+  },
+  "C2": {
+    "ligand_elements": [
+      "C",
+      "N",
+      "O",
+      "F",
+      "P",
+      "S",
+      "Cl",
+      "Br",
+      "I"
+    ],
+    "protein_elements": [
+      "C",
+      "N",
+      "O",
+      "S"
+    ],
+    "pair_feature_direction": "9 ligand elements x 4 protein elements (36 features: ligand atom in LIG_ELS within 12.0 A of protein atom in PROT_ELS)",
+    "composition_only_definition": "13 features = 9 ligand heavy-atom element counts (C, N, O, F, P, S, Cl, Br, I) from ligand SMILES + 4 protein pocket contact totals (C, N, O, S), obtained by summing the 9x4=36 contact matrix across the 9 ligand elements (no pairwise interaction terms)."
+  },
+  "C3": {
+    "random": {
+      "r_poc": 0.7119,
+      "r_comp": 0.6987,
+      "r_comb": 0.7617,
+      "comp_minus_poc": {
+        "delta_r": -0.0133,
+        "ci_low": -0.0298,
+        "ci_high": 0.002
+      },
+      "comb_minus_comp": {
+        "delta_r": 0.063,
+        "ci_low": 0.0445,
+        "ci_high": 0.0813
+      }
+    },
+    "scaffold": {
+      "r_poc": 0.6036,
+      "r_comp": 0.5948,
+      "r_comb": 0.633,
+      "comp_minus_poc": {
+        "delta_r": -0.0088,
+        "ci_low": -0.0437,
+        "ci_high": 0.0225
+      },
+      "comb_minus_comp": {
+        "delta_r": 0.0382,
+        "ci_low": 0.0094,
+        "ci_high": 0.0729
+      }
+    },
+    "protein30": {
+      "r_poc": 0.5043,
+      "r_comp": 0.544,
+      "r_comb": 0.5767,
+      "comp_minus_poc": {
+        "delta_r": 0.0397,
+        "ci_low": 0.0131,
+        "ci_high": 0.0653
+      },
+      "comb_minus_comp": {
+        "delta_r": 0.0327,
+        "ci_low": 0.0061,
+        "ci_high": 0.0577
+      }
+    }
+  },
+  "C5": {
+    "random_train": {
+      "per_seed": [
+        {
+          "seed": 0,
+          "n_total": 100,
+          "n_in_train": 100,
+          "n_novel": 0,
+          "frac_in_train": 1.0,
+          "novelty_vs_oracle_train": 0.0,
+          "top100_mean_all": 8.1211,
+          "top100_mean_novel_only": null
+        },
+        {
+          "seed": 1,
+          "n_total": 100,
+          "n_in_train": 98,
+          "n_novel": 2,
+          "frac_in_train": 0.98,
+          "novelty_vs_oracle_train": 0.02,
+          "top100_mean_all": 8.1838,
+          "top100_mean_novel_only": 8.2062
+        },
+        {
+          "seed": 2,
+          "n_total": 100,
+          "n_in_train": 99,
+          "n_novel": 1,
+          "frac_in_train": 0.99,
+          "novelty_vs_oracle_train": 0.01,
+          "top100_mean_all": 8.1711,
+          "top100_mean_novel_only": 8.0208
+        }
+      ],
+      "summary": {
+        "novelty_mean": 0.01,
+        "novelty_std": 0.01,
+        "frac_in_train_mean": 0.99,
+        "frac_in_train_std": 0.01,
+        "top100_all_mean": 8.1587,
+        "top100_all_std": 0.0331,
+        "top100_novel_only_mean": 8.1135,
+        "top100_novel_only_std": 0.1311,
+        "n_seeds_with_novel": 2
+      }
+    },
+    "stoned_search": {
+      "per_seed": [
+        {
+          "seed": 0,
+          "n_total": 100,
+          "n_in_train": 1,
+          "n_novel": 99,
+          "frac_in_train": 0.01,
+          "novelty_vs_oracle_train": 0.99,
+          "top100_mean_all": 8.3815,
+          "top100_mean_novel_only": 8.379
+        },
+        {
+          "seed": 1,
+          "n_total": 100,
+          "n_in_train": 1,
+          "n_novel": 99,
+          "frac_in_train": 0.01,
+          "novelty_vs_oracle_train": 0.99,
+          "top100_mean_all": 8.0183,
+          "top100_mean_novel_only": 8.0178
+        },
+        {
+          "seed": 2,
+          "n_total": 100,
+          "n_in_train": 3,
+          "n_novel": 97,
+          "frac_in_train": 0.03,
+          "novelty_vs_oracle_train": 0.97,
+          "top100_mean_all": 7.9098,
+          "top100_mean_novel_only": 7.9081
+        }
+      ],
+      "summary": {
+        "novelty_mean": 0.9833,
+        "novelty_std": 0.0115,
+        "frac_in_train_mean": 0.0167,
+        "frac_in_train_std": 0.0115,
+        "top100_all_mean": 8.1032,
+        "top100_all_std": 0.247,
+        "top100_novel_only_mean": 8.1016,
+        "top100_novel_only_std": 0.2464,
+        "n_seeds_with_novel": 3
+      }
+    },
+    "graphga_style": {
+      "per_seed": [
+        {
+          "seed": 0,
+          "n_total": 100,
+          "n_in_train": 1,
+          "n_novel": 99,
+          "frac_in_train": 0.01,
+          "novelty_vs_oracle_train": 0.99,
+          "top100_mean_all": 7.8612,
+          "top100_mean_novel_only": 7.8613
+        },
+        {
+          "seed": 1,
+          "n_total": 100,
+          "n_in_train": 1,
+          "n_novel": 99,
+          "frac_in_train": 0.01,
+          "novelty_vs_oracle_train": 0.99,
+          "top100_mean_all": 7.8598,
+          "top100_mean_novel_only": 7.8509
+        },
+        {
+          "seed": 2,
+          "n_total": 100,
+          "n_in_train": 2,
+          "n_novel": 98,
+          "frac_in_train": 0.02,
+          "novelty_vs_oracle_train": 0.98,
+          "top100_mean_all": 8.2886,
+          "top100_mean_novel_only": 8.2864
+        }
+      ],
+      "summary": {
+        "novelty_mean": 0.9867,
+        "novelty_std": 0.0058,
+        "frac_in_train_mean": 0.0133,
+        "frac_in_train_std": 0.0058,
+        "top100_all_mean": 8.0032,
+        "top100_all_std": 0.2472,
+        "top100_novel_only_mean": 7.9995,
+        "top100_novel_only_std": 0.2485,
+        "n_seeds_with_novel": 3
+      }
+    },
+    "vae_latent_es": {
+      "per_seed": [
+        {
+          "seed": 0,
+          "n_total": 100,
+          "n_in_train": 0,
+          "n_novel": 100,
+          "frac_in_train": 0.0,
+          "novelty_vs_oracle_train": 1.0,
+          "top100_mean_all": 6.6701,
+          "top100_mean_novel_only": 6.6701
+        },
+        {
+          "seed": 1,
+          "n_total": 100,
+          "n_in_train": 0,
+          "n_novel": 100,
+          "frac_in_train": 0.0,
+          "novelty_vs_oracle_train": 1.0,
+          "top100_mean_all": 6.644,
+          "top100_mean_novel_only": 6.644
+        },
+        {
+          "seed": 2,
+          "n_total": 100,
+          "n_in_train": 0,
+          "n_novel": 100,
+          "frac_in_train": 0.0,
+          "novelty_vs_oracle_train": 1.0,
+          "top100_mean_all": 6.6753,
+          "top100_mean_novel_only": 6.6753
+        }
+      ],
+      "summary": {
+        "novelty_mean": 1.0,
+        "novelty_std": 0.0,
+        "frac_in_train_mean": 0.0,
+        "frac_in_train_std": 0.0,
+        "top100_all_mean": 6.6631,
+        "top100_all_std": 0.0168,
+        "top100_novel_only_mean": 6.6631,
+        "top100_novel_only_std": 0.0168,
+        "n_seeds_with_novel": 3
+      }
+    }
+  }
+}
