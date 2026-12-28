@@ -25,8 +25,9 @@
 | `EXP-9` | Protein30 global-identity clustering (30% ID, cov ≥ 0.8) | `scripts/results_v4/exp9_protein30.json` | Completed |
 | `EXP-10` | Canonical affinity re-evaluation + controls | `scripts/results_v4/exp10_affinity_controls.json` | Completed |
 | `EXP-11` | Pose-perturbed docked-pose evaluation (`94/120`) | `scripts/results_v4/exp11_docked_pose_exp4.json` | Completed (`underpowered=false`) |
-| `EXP-12` | Controlled 2×2 VAE ablation | `scripts/results_v4/exp12_vae_2x2.json` | Not completed (running) |
+| `EXP-12` | Controlled 2×2 VAE ablation | `scripts/results_v4/exp12_vae_2x2.json` | Completed (`fb0.15_wd0.0`: `KL 7.90, FCD 9.77`) |
 | `EXP-13` | Character-level SMILES-LSTM baseline (`3` seeds) | `scripts/results_v4/exp13_smiles_lstm.json` | Completed (`FCD 2.53 ± 0.46`) |
+| `EXP-16` | Matched SELFIES-LSTM control (`3` seeds) | `scripts/results_v4/exp16_selfies_lstm.json` | Completed (`FCD 8.38 ± 0.29`, `yield 0.9831`) |
 | `EXP-14` | Matched standardization control (`8,533/835`) | `scripts/results_v4/exp14_matched_standardization.json` | Completed |
 
 ---
@@ -114,3 +115,31 @@ cd frontend && npx tsc --noEmit
 | `2B8L` | `1.1665` | `0.6252` | `−0.5413` | `41/41` / `41/41` | Independent seed-42 re-dock + exact connectivity `CalcRMS` |
 | `1HVR` | `1.9828` | **`3.6249`** | **`+1.6421`** | `46/48` / `46/46` | Meeko `G0:2/CG0:2` pseudo-atoms + legacy Hungarian cross-symmetry atom swaps |
 | `6LU7` | `4.0306` | Excluded | — | `49/44` / covalent | Covalent `LINK SG CYS A 145 --- C20 PJE C 5 (~1.79 Å)` |
+
+---
+
+## S8. Per-Seed Generative Ablation & Representation Control (`EXP-12`, `EXP-13`, `EXP-16`)
+
+### `EXP-12` Controlled 2×2 SELFIES GRU VAE Ablation (`scripts/results_v4/exp12_vae_2x2.json`)
+
+| Cell | Seed | Raw KL | Gap | Val. | Yield | Scaf. Nov. | Stereo Fallback | QED | SA ↓ | FCD ↓ | Brenk |
+| --- | :---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: | ---: | ---: | ---: |
+| `fb0.0_wd0.0` | 0 | `0.0016` | `0.0028` | `1.0000` | `0.9502` | `0.9744` | `2` | `0.4532` | `4.5890` | `9.4620` | `25.75%` |
+| `fb0.0_wd0.0` | 1 | `0.0017` | `0.0028` | `0.9998` | `0.9657` | `0.9779` | `0` | `0.4271` | `4.8084` | `9.6530` | `23.64%` |
+| `fb0.0_wd0.5` | 0 | `0.0053` | `0.0026` | `0.9994` | `0.9696` | `0.9845` | `0` | `0.4041` | `4.8828` | `13.8042` | `19.41%` |
+| `fb0.0_wd0.5` | 1 | `0.0042` | `0.0027` | `0.9995` | `0.9830` | `0.9860` | `0` | `0.4003` | `5.0820` | `13.7370` | `18.73%` |
+| `fb0.15_wd0.0` | 0 | `7.9049` | `0.0968` | `1.0000` | `0.9795` | `0.9752` | `2` | `0.4708` | `4.4685` | `9.4190` | `25.09%` |
+| `fb0.15_wd0.0` | 1 | `7.8953` | `0.0919` | `0.9997` | `0.9788` | `0.9787` | `1` | `0.4499` | `4.6834` | `10.1112` | `23.60%` |
+
+### `EXP-13` SMILES-LSTM vs. `EXP-16` SELFIES-LSTM Per-Seed (`10,000` samples/seed)
+
+| Model | Seed | Val. | Yield | Uniq. | Scaf. Nov. | IntDiv | QED | SA ↓ | FCD ↓ | Brenk | SNN |
+| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `SMILES-LSTM` | 0 | `0.4949` | `0.4644`* | `0.9646` | `0.9127` | `0.9035` | `0.5437` | `3.5887` | `2.1884` | `53.23%` | `0.3360` |
+| `SMILES-LSTM` | 1 | `0.4977` | `0.4763`* | `0.9789` | `0.9243` | `0.8991` | `0.4834` | `3.6140` | `2.3453` | `46.65%` | `0.3343` |
+| `SMILES-LSTM` | 2 | `0.4522` | `0.4215`* | `0.9611` | `0.9053` | `0.9049` | `0.4896` | `3.7641` | `3.0575` | `49.56%` | `0.3450` |
+| `SELFIES-LSTM` | 0 | `0.9999` | `0.9862` | `0.9941` | `0.9772` | `0.9126` | `0.3977` | `4.8380` | `8.4512` | `21.38%` | `0.2519` |
+| `SELFIES-LSTM` | 1 | `0.9998` | `0.9806` | `0.9888` | `0.9782` | `0.9182` | `0.4719` | `4.6567` | `8.0545` | `28.46%` | `0.2460` |
+| `SELFIES-LSTM` | 2 | `1.0000` | `0.9825` | `0.9903` | `0.9752` | `0.9164` | `0.4694` | `4.6063` | `8.6230` | `26.87%` | `0.2470` |
+
+`*` Derived from `n_unique × novelty_vs_train / 10,000`.

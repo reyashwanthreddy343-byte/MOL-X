@@ -1,0 +1,120 @@
+{
+  "experiment": "EXP-16_selfies_lstm_matched_control",
+  "architecture": "SELFIES-token 2-layer LSTM, emb=128, hidden=256, epochs=30",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "n_sample_per_seed": 10000,
+  "fcd_reference": "backend/app/data/processed_v2/generator_smiles.csv (train split; same as EXP-13 and results_v2/standard_metrics.json)",
+  "summary_mean_std": {
+    "validity": {
+      "mean": 0.9999,
+      "std": 0.0001
+    },
+    "uniqueness": {
+      "mean": 0.9911,
+      "std": 0.0027
+    },
+    "novelty_vs_train": {
+      "mean": 0.9921,
+      "std": 0.0002
+    },
+    "yield_valid_unique_novel": {
+      "mean": 0.9831,
+      "std": 0.0028
+    },
+    "scaffold_novelty": {
+      "mean": 0.9769,
+      "std": 0.0015
+    },
+    "internal_diversity": {
+      "mean": 0.9157,
+      "std": 0.0029
+    },
+    "mean_qed": {
+      "mean": 0.4463,
+      "std": 0.0421
+    },
+    "mean_sa": {
+      "mean": 4.7003,
+      "std": 0.1219
+    },
+    "brenk_clean": {
+      "mean": 0.2557,
+      "std": 0.0371
+    },
+    "snn_to_train": {
+      "mean": 0.2483,
+      "std": 0.0032
+    },
+    "fcd": {
+      "mean": 8.3762,
+      "std": 0.2916
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 0,
+      "train_seconds": 1849.6,
+      "n_generated": 10000,
+      "n_valid": 9999,
+      "n_unique": 9940,
+      "n_novel": 9862,
+      "validity": 0.9999,
+      "uniqueness": 0.9941,
+      "novelty_vs_train": 0.9922,
+      "yield_valid_unique_novel": 0.9862,
+      "scaffold_novelty": 0.9772,
+      "n_murcko_stereo_fallback": 1,
+      "internal_diversity": 0.9126,
+      "mean_qed": 0.3977,
+      "mean_sa": 4.838,
+      "brenk_clean": 0.2138,
+      "snn_to_train": 0.2519,
+      "fcd": 8.4512
+    },
+    {
+      "seed": 1,
+      "train_seconds": 24556.4,
+      "n_generated": 10000,
+      "n_valid": 9998,
+      "n_unique": 9886,
+      "n_novel": 9806,
+      "validity": 0.9998,
+      "uniqueness": 0.9888,
+      "novelty_vs_train": 0.9919,
+      "yield_valid_unique_novel": 0.9806,
+      "scaffold_novelty": 0.9782,
+      "n_murcko_stereo_fallback": 1,
+      "internal_diversity": 0.9182,
+      "mean_qed": 0.4719,
+      "mean_sa": 4.6567,
+      "brenk_clean": 0.2846,
+      "snn_to_train": 0.246,
+      "fcd": 8.0545
+    },
+    {
+      "seed": 2,
+      "train_seconds": 1981.3,
+      "n_generated": 10000,
+      "n_valid": 10000,
+      "n_unique": 9903,
+      "n_novel": 9825,
+      "validity": 1.0,
+      "uniqueness": 0.9903,
+      "novelty_vs_train": 0.9921,
+      "yield_valid_unique_novel": 0.9825,
+      "scaffold_novelty": 0.9752,
+      "n_murcko_stereo_fallback": 2,
+      "internal_diversity": 0.9164,
+      "mean_qed": 0.4694,
+      "mean_sa": 4.6063,
+      "brenk_clean": 0.2687,
+      "snn_to_train": 0.247,
+      "fcd": 8.623
+    }
+  ],
+  "elapsed_seconds": 28414.56
+}

@@ -177,3 +177,17 @@ Independently recomputed from individual seed records in `scripts/results_v4/e1_
   - `vae_latent_es`: `top100 = 6.6631 ± 0.0168`, `scaf_div = 0.9167`, `Brenk = 33.33%`.
 - **`LIT-PCBA` reference verified (`[37]`):** `10.1021/acs.jcim.0c00155` (`Tran-Nguyen, Jacquemard, Rognan, JCIM 2020;60(9):4263–4273`).
 - **Tracked files with per-complex PDB IDs + experimental `pAff`:** `scripts/results_v2/scoring_power.json`, `scripts/results_v4/exp11_docked_checkpoints.jsonl` (reported only; not deleted).
+
+---
+
+## 12. Iteration 3 Final Completion (`EXP-16` & `EXP-12`)
+
+- **`EXP-16` (`scripts/results_v4/exp16_selfies_lstm.json`, `28,414.56s`, exit `0`):** Matched 2-layer `SELFIES-LSTM` (`emb=128, hidden=256, 30 epochs`, 3 seeds × 10k samples):
+  - `validity = 0.9999 ± 0.0001`, `yield_valid_unique_novel = 0.9831 ± 0.0028`, `uniqueness = 0.9911 ± 0.0027`, `novelty = 0.9921 ± 0.0002`, `scaffold_novelty = 0.9769 ± 0.0015`, `IntDiv = 0.9157 ± 0.0029`, `QED = 0.4463 ± 0.0421`, `SA = 4.7003 ± 0.1219`, `Brenk clean = 25.57% ± 3.71%`, `SNN = 0.2483 ± 0.0032`, **`FCD = 8.3762 ± 0.2916`**.
+  - Direct comparison vs. `EXP-13` (`SMILES-LSTM`, `FCD = 2.5304 ± 0.4632`, `Brenk = 49.81%`, `SA = 3.6556`, `yield = 0.4541*`) isolates the **SELFIES representation penalty**.
+- **`EXP-12` (`scripts/results_v4/exp12_vae_2x2.json`, `30,316.39s`, exit `0`):** Controlled 2×2 SELFIES GRU VAE factorial ablation (`KL_beta_max=0.1, warmup=15, 30 epochs`, 2 seeds per new cell, 3 seeds reused `v3 final`):
+  - `fb=0.0, wd=0.0`: `KL = 0.0016 ± 0.0001`, `gap = 0.0028 ± 0.0000`, `FCD = 9.5575 ± 0.1351`, `Brenk = 24.70% ± 1.49%` (collapsed).
+  - `fb=0.0, wd=0.5`: `KL = 0.0047 ± 0.0008`, `gap = 0.0027 ± 0.0001`, `FCD = 13.7706 ± 0.0475`, `Brenk = 19.07% ± 0.48%` (collapsed + fidelity penalty).
+  - **`fb=0.15, wd=0.0`**: **`KL = 7.9001 ± 0.0068`, `gap = 0.0943 ± 0.0035`, `FCD = 9.7651 ± 0.4895`, `Brenk = 24.34% ± 1.05%`** (non-collapsed, negligible fidelity penalty!).
+  - `fb=0.15, wd=0.5` *(reused `v3 final`)*: `KL = 8.1492`, `gap = 0.0910`, `FCD = 13.4986 ± 0.1146`, `Brenk = 19.49% ± 1.07%`.
+  - **Stereo fallback counts** (`n_murcko_stereo_fallback`): `fb0.0_wd0.0`: `2, 0`; `fb0.0_wd0.5`: `0, 0`; `fb0.15_wd0.0`: `2, 1`.
