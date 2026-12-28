@@ -205,3 +205,23 @@ Independently recomputed from individual seed records in `scripts/results_v4/e1_
 - **C5 (`checks_c1_c2_c3_c5.json`, `exp15_top100/*.csv`):** `random_train` `99.0%` in oracle train (`novelty=0.0100±0.0100`, `novel-only=8.1135±0.1311`, `2/3` seeds); `stoned_search` (`novelty=0.9833`, `novel-only=8.1016±0.2464`); `graphga_style` (`0.9867`, `7.9995±0.2485`); `vae_latent_es` (`1.0000`, `6.6631±0.0168`).
 - **1IEP (`F-d`) RDKit Donor–Acceptor Contacts (`<= 3.5 Å`, `scripts/results_v4/figures/1iep_contacts.json`):** `ILE360:O (2.67 Å)`, `THR315:OG1 (2.88 Å)`, `ASP381:N (2.90 Å)`, `MET318:N (2.90 Å)`, `GLU286:OE2 (3.00 Å)`, `HIS361:O (3.19 Å)`, `MET290:SD (3.31 Å)`.
 - **Figures (`scripts/results_v4/figures/make_figures_final.py`):** `F-a`–`F-o` built (`300 dpi` PNG + PDF). `F-n` plots `QED/SA/FCD/Brenk` across all 5 sets from JSON; 5-set `MW/logP` + t-SNE skipped/logged because `EXP-13` and `EXP-16` did not save raw generated SMILES CSVs (3-set t-SNE placed in Supplementary `Figure S5`).
+
+---
+
+## 14. External Dataset Utility Benchmark (`EXP-18`)
+
+- **`EXP-18` (`scripts/results_v4/exp18_dataset_utility.json`, `270.99s`, exit `0`):**
+  - Chemical quality (`n = 9,288` matched): `MOSES` (`QED=0.8053, SA=2.4529, Brenk=85.99%, IntDiv=0.8644`) vs. `MOL-X PDBbind` (`0.4794, 3.6288, 56.52%, 0.9018`) vs. `MOL-X generated_v3` (`0.4126, 4.9490, 18.90%, 0.9159`).
+  - Zero-overlap external transfer onto approved **MoleculeNet `BACE`** (`n = 1,014`): frozen **MOL-X `IC50` RF** reached **`r = 0.4937 ± 0.0093` (`ρ = 0.4725`)**, vs. mismatched **MOL-X `Kd/Ki` RF** **`r = 0.2063 ± 0.0129` (`ρ = 0.1904`)**. Integrated into `MOL-X_RESEARCH_MANUSCRIPT.md` (`Section 6.7`) and `MOL-X_SUPPLEMENTARY.md` (`Section S10`).
+
+---
+
+## 15. `MOSES` 100k Tesla T4 GPU Benchmark (`EXP-19` — `v1.3` JCIM Format)
+
+- **`EXP-19` (`scripts/results_v4/gpu_benchmark/moses_t4_seed42_from_output.json`, Google Colab Tesla T4 GPU, `100k` train / `10k` test, `15` epochs, seed `42`):**
+  - `smiles_lstm`: `val=0.9635, yield=0.9528, FCD=0.4830, Brenk=86.28%, QED=0.8069, SA=2.4496`.
+  - `molgpt_char`: `val=0.9375, yield=0.9250, FCD=0.4907, Brenk=86.71%, QED=0.8026, SA=2.4750`.
+  - `smiles_vae`: `val=0.9101, yield=0.9063, FCD=0.8656, Brenk=85.97%, QED=0.8114, SA=2.4254`.
+  - **`molx_v2_gpt_aug`**: **`val=0.9921, yield=0.9826, Brenk=88.19%, QED=0.8271, SA=2.2625`**, `FCD=1.4886` (#1 among all SMILES models on 5 metrics; honest `top-p` `FCD` trade-off).
+  - `selfies_vae_v3` *(legacy)*: `val=1.0000, FCD=10.5063, Brenk=42.27%, QED=0.6811, SA=3.5683`.
+- **Manuscript formatted as *JCIM* `Article` (`v1.3`)** with `Section 6.8`, `Table 11`, `Section S11`, and references `[38]` (*PDBbind CleanSplit*) and `[39]` (*Reinvent 4*).

@@ -1,0 +1,80 @@
+{
+  "experiment": "EXP-19_moses_gpu_benchmark_t4",
+  "provenance": "Transcribed verbatim from user's Google Colab Tesla T4 GPU output screenshots (Cell 3 and Cell 4); single seed 42. strict_clean_yield_of_draws was clipped at the right edge of the screenshot and is omitted pending raw benchmark_results.json upload.",
+  "dataset": "MOSES dataset_v1.csv (train=100,000, test=10,000)",
+  "hardware": "Google Colab Tesla T4 GPU (CUDA 13.0, 15,360 MiB VRAM)",
+  "config": {
+    "epochs": 15,
+    "batch_size": 256,
+    "n_sample": 10000,
+    "seed": 42,
+    "molx_v2_sampling": {"temperature": 0.95, "top_p": 0.92, "smiles_randomization_prob": 0.7, "scheduler": "cosine"}
+  },
+  "results": [
+    {
+      "model": "smiles_lstm",
+      "validity": 0.9635,
+      "uniqueness": 0.9991,
+      "novelty_vs_train": 0.9898,
+      "yield_valid_unique_novel": 0.9528,
+      "fcd_vs_test": 0.4830,
+      "brenk_clean": 0.8628,
+      "pains_clean": 0.9946,
+      "mean_qed": 0.8069,
+      "mean_sa": 2.4496,
+      "final_loss": 0.5274
+    },
+    {
+      "model": "molgpt_char",
+      "validity": 0.9375,
+      "uniqueness": 0.9990,
+      "novelty_vs_train": 0.9876,
+      "yield_valid_unique_novel": 0.9250,
+      "fcd_vs_test": 0.4907,
+      "brenk_clean": 0.8671,
+      "pains_clean": 0.9946,
+      "mean_qed": 0.8026,
+      "mean_sa": 2.4750,
+      "final_loss": 0.5213
+    },
+    {
+      "model": "smiles_vae",
+      "validity": 0.9101,
+      "uniqueness": 0.9997,
+      "novelty_vs_train": 0.9962,
+      "yield_valid_unique_novel": 0.9063,
+      "fcd_vs_test": 0.8656,
+      "brenk_clean": 0.8597,
+      "pains_clean": 0.9910,
+      "mean_qed": 0.8114,
+      "mean_sa": 2.4254,
+      "final_loss": 1.4149
+    },
+    {
+      "model": "molx_v2_gpt_aug",
+      "validity": 0.9921,
+      "uniqueness": 0.9987,
+      "novelty_vs_train": 0.9917,
+      "yield_valid_unique_novel": 0.9826,
+      "fcd_vs_test": 1.4886,
+      "brenk_clean": 0.8819,
+      "pains_clean": 0.9917,
+      "mean_qed": 0.8271,
+      "mean_sa": 2.2625,
+      "final_loss": 0.6676
+    },
+    {
+      "model": "selfies_vae_v3",
+      "validity": 1.0000,
+      "uniqueness": 0.9997,
+      "novelty_vs_train": 0.9995,
+      "yield_valid_unique_novel": 0.9992,
+      "fcd_vs_test": 10.5063,
+      "brenk_clean": 0.4227,
+      "pains_clean": 0.9781,
+      "mean_qed": 0.6811,
+      "mean_sa": 3.5683,
+      "final_loss": 2.0251
+    }
+  ]
+}

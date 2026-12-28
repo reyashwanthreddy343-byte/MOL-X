@@ -1,0 +1,140 @@
+{
+  "experiment": "EXP-18_dataset_utility_vs_approved_benchmarks",
+  "approved_benchmarks": {
+    "MOSES": "https://media.githubusercontent.com/media/molecularsets/moses/master/data/dataset_v1.csv",
+    "MoleculeNet_BACE": "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/bace.csv"
+  },
+  "part_a_chemical_quality": [
+    {
+      "label": "MOSES (approved ZINC Clean Leads)",
+      "n_valid": 9288,
+      "unique_scaffolds": 6590,
+      "mw_mean": 307.18,
+      "mw_std": 28.03,
+      "logp_mean": 2.448,
+      "qed_mean": 0.8053,
+      "sa_mean": 2.4529,
+      "lipinski_pass": 0.9999,
+      "pains_clean": 0.9999,
+      "brenk_clean": 0.8599,
+      "intdiv_500": 0.8644
+    },
+    {
+      "label": "MOL-X PDBbind ligands (curated train)",
+      "n_valid": 9288,
+      "unique_scaffolds": 5360,
+      "mw_mean": 396.54,
+      "mw_std": 152.67,
+      "logp_mean": 1.096,
+      "qed_mean": 0.4794,
+      "sa_mean": 3.6288,
+      "lipinski_pass": 0.7121,
+      "pains_clean": 0.9573,
+      "brenk_clean": 0.5652,
+      "intdiv_500": 0.9018
+    },
+    {
+      "label": "MOL-X generated_v3 (SELFIES GRU VAE)",
+      "n_valid": 9288,
+      "unique_scaffolds": 6100,
+      "mw_mean": 339.81,
+      "mw_std": 154.55,
+      "logp_mean": 1.401,
+      "qed_mean": 0.4126,
+      "sa_mean": 4.949,
+      "lipinski_pass": 0.8008,
+      "pains_clean": 0.9691,
+      "brenk_clean": 0.189,
+      "intdiv_500": 0.9159
+    }
+  ],
+  "part_b_within_dataset_scaffold": [
+    {
+      "label": "Approved MoleculeNet BACE (pIC50, scaffold)",
+      "n_train": 1210,
+      "n_test": 152,
+      "pearson_r_mean": 0.7948,
+      "pearson_r_std": 0.0053,
+      "spearman_rho_mean": 0.7802,
+      "spearman_rho_std": 0.0023,
+      "rmse_mean": 0.7858,
+      "rmse_std": 0.006,
+      "mae_mean": 0.6079,
+      "mae_std": 0.0051
+    },
+    {
+      "label": "MOL-X PDBbind Kd/Ki (pAff, scaffold)",
+      "n_train": 7971,
+      "n_test": 992,
+      "pearson_r_mean": 0.5669,
+      "pearson_r_std": 0.0034,
+      "spearman_rho_mean": 0.5596,
+      "spearman_rho_std": 0.0034,
+      "rmse_mean": 1.5407,
+      "rmse_std": 0.0041,
+      "mae_mean": 1.2248,
+      "mae_std": 0.0027
+    },
+    {
+      "label": "MOL-X PDBbind IC50 (pIC50, scaffold)",
+      "n_train": 4692,
+      "n_test": 587,
+      "pearson_r_mean": 0.6134,
+      "pearson_r_std": 0.0084,
+      "spearman_rho_mean": 0.5979,
+      "spearman_rho_std": 0.0107,
+      "rmse_mean": 1.2777,
+      "rmse_std": 0.006,
+      "mae_mean": 1.0508,
+      "mae_std": 0.005
+    }
+  ],
+  "part_b_cross_dataset_zero_overlap_bace": {
+    "bace_total_rows": 1513,
+    "bace_zero_overlap_rows": 1014,
+    "bace_overlap_removed_rows": 499,
+    "results": [
+      {
+        "label": "Train: MOL-X Kd/Ki -> Test: Zero-overlap BACE (pIC50)",
+        "n_train": 9960,
+        "n_test": 1014,
+        "pearson_r_mean": 0.2063,
+        "pearson_r_std": 0.0129,
+        "spearman_rho_mean": 0.1904,
+        "spearman_rho_std": 0.0083,
+        "rmse_mean": 1.4682,
+        "rmse_std": 0.0038,
+        "mae_mean": 1.1322,
+        "mae_std": 0.0059
+      },
+      {
+        "label": "Train: MOL-X IC50  -> Test: Zero-overlap BACE (pIC50)",
+        "n_train": 5865,
+        "n_test": 1014,
+        "pearson_r_mean": 0.4937,
+        "pearson_r_std": 0.0093,
+        "spearman_rho_mean": 0.4725,
+        "spearman_rho_std": 0.0095,
+        "rmse_mean": 1.3382,
+        "rmse_std": 0.0058,
+        "mae_mean": 1.0206,
+        "mae_std": 0.0056
+      },
+      {
+        "label": "In-domain ref: BACE train -> BACE zero-overlap test",
+        "n_train": 1210,
+        "n_test": 106,
+        "pearson_r_mean": 0.795,
+        "pearson_r_std": 0.0058,
+        "spearman_rho_mean": 0.7743,
+        "spearman_rho_std": 0.0052,
+        "rmse_mean": 0.7756,
+        "rmse_std": 0.008,
+        "mae_mean": 0.6003,
+        "mae_std": 0.0069
+      }
+    ]
+  },
+  "caveat": "BACE is a single-target human BACE-1 pIC50 benchmark, whereas PDBbind Kd/Ki and IC50 are multi-target datasets; cross-dataset transfer tests out-of-distribution generalization across both target and assay protocol.",
+  "elapsed_seconds": 270.99
+}

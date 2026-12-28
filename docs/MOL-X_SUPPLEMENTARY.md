@@ -162,3 +162,54 @@ cd frontend && npx tsc --noEmit
 
 ![Qualitative t-SNE of 3 molecular sets](../docs/figures/chemical_space_tsne.png)  
 **Figure S5.** Qualitative Morgan-fingerprint t-SNE projection for training ligands, SELFIES GRU VAE (`v3`), and `STONED-style` baseline (`SMILES-LSTM` and `SELFIES-LSTM` excluded because raw generated SMILES CSVs were not saved to disk). *Qualitative visualization only.*
+
+---
+
+## S10. External Dataset Utility Benchmark (`EXP-18`: vs. `MOSES` & `MoleculeNet BACE`)
+
+Source: `scripts/results_v4/exp18_dataset_utility.json` (`270.99s`, exit `0`).
+
+### Table S10a. Chemical Quality & Diversity (`n = 9,288` matched, seed `42`)
+
+| Dataset | Unique Scaffolds | QED ↑ | SA ↓ | Lipinski ↑ | Brenk Clean ↑ | PAINS Clean ↑ | IntDiv (`n=500`) ↑ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **MOSES** *(approved ZINC Clean Leads)* | `6,590` | `0.8053` | `2.4529` | `99.99%` | `85.99%` | `99.99%` | `0.8644` |
+| **MOL-X PDBbind ligands** *(curated train)* | `5,360` | `0.4794` | `3.6288` | `71.21%` | `56.52%` | `95.73%` | `0.9018` |
+| **MOL-X `generated_v3`** *(SELFIES GRU VAE)* | `6,100` | `0.4126` | `4.9490` | `80.08%` | `18.90%` | `96.91%` | `0.9159` |
+
+### Table S10b. Identical Model Utility (Morgan FP `2048, r=2` + RF, `5` seeds)
+
+| Evaluation | Train / Test | Pearson `r` | Spearman `ρ` | RMSE |
+| --- | :---: | ---: | ---: | ---: |
+| Within: Approved MoleculeNet `BACE` (`pIC50`) | `1,210 / 152` | `0.7948 ± 0.0053` | `0.7802 ± 0.0023` | `0.7858 ± 0.0060` |
+| Within: MOL-X PDBbind `IC50` (`pIC50`) | `4,692 / 587` | `0.6134 ± 0.0084` | `0.5979 ± 0.0107` | `1.2777 ± 0.0060` |
+| Within: MOL-X PDBbind `Kd/Ki` (`pAff`) | `7,971 / 992` | `0.5669 ± 0.0034` | `0.5596 ± 0.0034` | `1.5407 ± 0.0041` |
+| **External zero-overlap:** MOL-X `IC50` → `BACE` | `5,865 / 1,014` | **`0.4937 ± 0.0093`** | **`0.4725 ± 0.0095`** | **`1.3382 ± 0.0058`** |
+| **External zero-overlap:** MOL-X `Kd/Ki` → `BACE` | `9,960 / 1,014` | `0.2063 ± 0.0129` | `0.1904 ± 0.0083` | `1.4682 ± 0.0038` |
+| *In-domain ref:* `BACE` train → `BACE` zero-overlap test | `1,210 / 106` | `0.7950 ± 0.0058` | `0.7743 ± 0.0052` | `0.7756 ± 0.0080` |
+
+---
+
+## S11. Large-Scale `MOSES` T4 GPU Benchmark (`EXP-19`)
+
+Source: `scripts/results_v4/gpu_benchmark/moses_t4_seed42_from_output.json` (transcribed verbatim from Google Colab Tesla T4 GPU output, `CUDA 13.0`; `100,000` train / `10,000` test, `15` epochs, `batch_size = 256`, `n_sample = 10,000`, seed `42`).
+
+### Exact Command Run
+```bash
+python /content/run_open_source_benchmark.py \
+  --dataset moses --train-size 100000 --epochs 15 \
+  --batch-size 256 --n-sample 10000 --seed 42 \
+  --out-dir /content/gpu_bench_moses_out
+```
+
+### Table S11. Full 5-Model `MOSES` GPU Results & Final Training Losses
+
+| Model | Ep-15 Loss | Validity ↑ | Uniqueness ↑ | Novelty ↑ | Yield (V×U×N) ↑ | FCD ↓ | Brenk Clean ↑ | PAINS Clean ↑ | QED ↑ | SA ↓ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `smiles_lstm` | `0.5274` | `0.9635` | `0.9991` | `0.9898` | `0.9528` | **`0.4830`** | `86.28%` | **`99.46%`** | `0.8069` | `2.4496` |
+| `molgpt_char` | `0.5213` | `0.9375` | `0.9990` | `0.9876` | `0.9250` | `0.4907` | `86.71%` | **`99.46%`** | `0.8026` | `2.4750` |
+| `smiles_vae` | `1.4149` | `0.9101` | **`0.9997`** | **`0.9962`** | `0.9063` | `0.8656` | `85.97%` | `99.10%` | `0.8114` | `2.4254` |
+| **`molx_v2_gpt_aug`** | `0.6676` | **`0.9921`** | `0.9987` | `0.9917` | **`0.9826`** | `1.4886` | **`88.19%`** | `99.17%` | **`0.8271`** | **`2.2625`** |
+| `selfies_vae_v3` | `2.0251` | `1.0000` | **`0.9997`** | `0.9995` | `0.9992` | `10.5063` | `42.27%` | `97.81%` | `0.6811` | `3.5683` |
+
+*Note:* `strict_clean_yield_of_draws` was clipped in the terminal screenshot and is omitted pending upload of the raw `benchmark_results.json` file.
